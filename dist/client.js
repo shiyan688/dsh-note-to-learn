@@ -4343,6 +4343,9 @@
     "\u7EB8\u9762\u5305\u542B\u624B\u5199\u7B14\u8FF9\uFF0C\u53EF\u5728 PDF \u6216\u53EF\u7F16\u8F91\u5907\u4EFD\u4E2D\u67E5\u770B\u3002": "This page contains handwriting. View it in the PDF or editable backup.",
     "\u5BFC\u5165\u7B14\u8BB0": "Imported note",
     "\u7B14\u8BB0\u76EE\u5F55": "Notebook navigation",
+    "\u9605\u8BFB\u7FFB\u9875": "Reading navigation",
+    "\u4E0A\u4E00\u9875": "Previous page",
+    "\u4E0B\u4E00\u9875": "Next page",
     "\u76EE\u5F55": "Browse",
     "\u5207\u6362\u7B14\u8BB0\u76EE\u5F55": "Toggle notebook navigation",
     "\u65B0\u5EFA\u7B14\u8BB0\u672C": "New notebook",
@@ -4460,6 +4463,13 @@
     "\u65E0\u6CD5\u751F\u6210\u7EB8\u9762\u56FE\u7247": "Could not create the page image",
     "\u7B14\u8BB0\u7EB8\u9762": "Note canvas",
     "\u7B14\u8BB0\u7EB8\u9762\u5DE5\u5177": "Canvas tools",
+    "\u7F16\u8F91": "Edit",
+    "\u5B8C\u6210": "Done",
+    "\u7F16\u8F91\u7B14\u8BB0": "Edit note",
+    "\u5B8C\u6210\u7F16\u8F91": "Finish editing",
+    "\u70B9\u300C\u7F16\u8F91\u300D\u540E\u53EF\u653E\u7F6E {0} \u9879\u6458\u5F55\u3002": "Choose Edit to place {0} excerpts.",
+    "\u7B14\u8BB0\u9875 ID\uFF1A{0}": "Note page ID: {0}",
+    "\u5185\u5BB9\u5757 ID\uFF1A{0}": "Note block ID: {0}",
     "\u6587\u5B57\u683C\u5F0F": "Text formatting",
     "\u7F16\u8F91\u516C\u5F0F": "Edit formula",
     "LaTeX \u6E90\u7801": "LaTeX source",
@@ -4467,8 +4477,13 @@
     "\u4E24\u5F20\u5361\u7247": "Two cards",
     "\u63D2\u5165\u4E24\u5F20\u5361\u7247": "Insert Two Cards",
     "\u63D2\u5165\u53EF\u70B9\u51FB\u6D41\u7A0B\u56FE": "Insert clickable flow diagram",
+    "\u63D2\u5165\u79D1\u7814\u56FE": "Insert scientific plot",
     "\u63D2\u5165\u4EA4\u4E92\u6761\u5F62\u56FE": "Insert interactive bar chart",
     "\u6D41\u7A0B\u6B65\u9AA4": "Process steps",
+    "\u4E0B\u4E00\u6B65 {0}": "Next steps: {0}",
+    "\u9009\u62E9\u6570\u636E\u7CFB\u5217": "Select a data series",
+    "\u8BFB\u6570\u4F4D\u7F6E": "Data point",
+    "\u8303\u56F4 {0}\u2013{1}": "Range {0}\u2013{1}",
     "\u6BD4\u8F83\u6761\u4EF6": "Compare scenarios",
     "\u5171\u540C\u523B\u5EA6 0\u2013{0}": "Shared scale 0\u2013{0}",
     "\u56FE\u793A\u6570\u636E\u6709\u8BEF\uFF0C\u8BF7\u5728 Markdown \u6E90\u7801\u4E2D\u4FEE\u6B63\u3002": "Fix the figure data in the Markdown source.",
@@ -19885,11 +19900,16 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const pages = source.page ? t("\uFF0C\u7B2C {0} \u9875", source.endPage > source.page ? `${source.page}\u2013${source.endPage}` : source.page) : "";
     return label3 + location2 + pages;
   }
-  function insertQuote(binding, text3, source) {
+  function noteLocation(target) {
+    if (!target?.pageId) return "";
+    const page = t("\u7B14\u8BB0\u9875 ID\uFF1A{0}", target.pageId);
+    return target.blockId ? page + "\n" + t("\u5185\u5BB9\u5757 ID\uFF1A{0}", target.blockId) : page;
+  }
+  function insertQuote(binding, text3, source, location2) {
     const title = sourceLabel(source);
-    const details = title ? t("\u6765\u6E90\uFF1A") + title + "\n\n" : "";
-    const summary = title ? { label: source?.title || title, title, body: text3 } : void 0;
-    return binding.inputActions.insertQuote(details + text3, summary);
+    const details = [title && t("\u6765\u6E90\uFF1A") + title, location2].filter(Boolean).join("\n");
+    const summary = title ? { label: source?.title || title, title, body: text3 || location2 } : void 0;
+    return binding.inputActions.insertQuote([details, text3].filter(Boolean).join("\n\n"), summary);
   }
   function pasteImage(document2, target, file) {
     const view = document2.defaultView;
@@ -20092,11 +20112,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     async function add(clip2, sessionId, { quote = true } = {}) {
       const binding = getBinding(sessionId);
       clearSuggestion(sessionId);
+      const location2 = noteLocation(clip2.noteTarget);
       if (clip2.kind === "text") {
         if (!clip2.text?.trim()) throw new Error(t("\u6CA1\u6709\u53EF\u52A0\u5165\u5BF9\u8BDD\u7684\u6587\u5B57\u3002"));
         const span = await prepareTextInsertion(binding, sessionId);
         const current = getBinding(sessionId);
-        const accepted = quote ? insertQuote(current, clip2.text.trim(), clip2.source) : current.inputActions.insertText(clip2.text, span.start === span.end ? span : { ...span, start: span.end });
+        const accepted = quote ? insertQuote(current, clip2.text.trim(), clip2.source, location2) : current.inputActions.insertText(
+          location2 ? location2 + "\n\n" + clip2.text : clip2.text,
+          span.start === span.end ? span : { ...span, start: span.end }
+        );
         if (!accepted) throw new Error(t("\u5F53\u524D\u8349\u7A3F\u6682\u4E0D\u53EF\u7F16\u8F91\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002"));
         return;
       }
@@ -20107,6 +20131,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const name2 = clip2.blob.type === PNG2 ? t("\u5B66\u4E60\u622A\u56FE.png") : clip2.blob.name || t("\u5B66\u4E60\u56FE\u7247");
       const file = new document2.defaultView.File([clip2.blob], name2, { type: clip2.blob.type || PNG2 });
       await waitForAttachment(binding, target, file, sessionId);
+      if (location2) {
+        await prepareTextInsertion(getBinding(sessionId), sessionId);
+        if (!insertQuote(getBinding(sessionId), "", clip2.source, location2)) {
+          throw new Error(t("\u5F53\u524D\u8349\u7A3F\u6682\u4E0D\u53EF\u7F16\u8F91\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002"));
+        }
+      }
     }
     function dispose() {
       if (disposed) return;
@@ -63906,15 +63936,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     return result;
   }
-  function mapDomain(domain, callback) {
-    const parts = domain.split("@");
+  function mapDomain(domain2, callback) {
+    const parts = domain2.split("@");
     let result = "";
     if (parts.length > 1) {
       result = parts[0] + "@";
-      domain = parts[1];
+      domain2 = parts[1];
     }
-    domain = domain.replace(regexSeparators, ".");
-    const labels = domain.split(".");
+    domain2 = domain2.replace(regexSeparators, ".");
+    const labels = domain2.split(".");
     const encoded = map(labels, callback).join(".");
     return result + encoded;
   }
@@ -68094,8 +68124,37 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     };
   }
 
+  // lib/figure-canvas.js
+  var painters = /* @__PURE__ */ new WeakMap();
+  var FIGURE_CANVAS = "canvas.nl-figure-canvas";
+  function createFigureCanvas(surface, draw) {
+    const { ownerDocument: doc } = surface;
+    const canvas = doc.createElement("canvas");
+    canvas.className = "nl-figure-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    surface.prepend(canvas);
+    function redraw() {
+      const width = surface.clientWidth, height = surface.clientHeight;
+      if (!width || !height) return;
+      const ratio = Math.min(2, doc.defaultView.devicePixelRatio || 1);
+      const pixelWidth = Math.ceil(width * ratio), pixelHeight = Math.ceil(height * ratio);
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      draw(ctx, width, height);
+    }
+    painters.set(canvas, redraw);
+    return redraw;
+  }
+  function redrawFigureCanvases(root) {
+    for (const canvas of root.querySelectorAll(FIGURE_CANVAS)) painters.get(canvas)?.();
+  }
+
   // lib/paper-card.js
-  function renderTwoCard(doc, value, { onChange, onFinish, onAsk, listener }) {
+  function renderTwoCard(doc, value, { onChange, onFinish, onAsk, listener, editable }) {
     const make = (tag, className, label3) => {
       const element4 = doc.createElement(tag);
       if (className) element4.className = className;
@@ -68147,7 +68206,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       explanation.textContent = card.rule === "independent" ? t("\u6BCF\u79CD\u7ED3\u679C\u90FD\u662F 25%\u3002AA \u548C BB \u5408\u8BA1\u5360\u4E00\u534A\u3002") : t("\u53EA\u6709 AB \u548C BA\uFF0C\u6982\u7387\u5404\u4E3A 50%\u3002");
     }
     function field(key, caption2) {
-      const label3 = make("label", "nl-card-field");
+      if (!editable && !card[key]) return null;
+      const label3 = make(editable ? "label" : "div", "nl-card-field");
+      label3.append(make("span", "", t(caption2)));
+      if (!editable) {
+        label3.append(make("p", "", card[key]));
+        return label3;
+      }
       const input = make("textarea");
       input.rows = 2;
       input.maxLength = CARD_TEXT_LIMIT;
@@ -68157,7 +68222,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         onChange(card, true);
       }, listener);
       input.addEventListener("blur", onFinish, listener);
-      label3.append(make("span", "", t(caption2)), input);
+      label3.append(input);
       return label3;
     }
     draw();
@@ -68167,8 +68232,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       rules,
       graph,
       explanation,
-      field("summary", "\u6211\u7684\u603B\u7ED3"),
-      field("question", "\u6211\u7684\u7591\u95EE")
+      ...[field("summary", "\u6211\u7684\u603B\u7ED3"), field("question", "\u6211\u7684\u7591\u95EE")].filter(Boolean)
     );
     if (onAsk) {
       const ask = make("button", "nl-paper-button nl-card-ask", t("\u52A0\u5165 DSH \u8349\u7A3F"));
@@ -68179,58 +68243,511 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     return root;
   }
 
-  // lib/paper-figure.js
+  // lib/note-figures.js
+  var DIAGRAM_EXAMPLE = {
+    type: "diagram",
+    title: "Review a result",
+    nodes: [
+      { id: "draft", label: "Draft" },
+      { id: "check", label: "Check the evidence" },
+      { id: "publish", label: "Save the result" },
+      { id: "revise", label: "Revise the draft" }
+    ],
+    edges: [
+      { from: "draft", to: "check" },
+      { from: "check", to: "publish", label: "Pass" },
+      { from: "check", to: "revise", label: "Revise" },
+      { from: "revise", to: "check", feedback: true }
+    ]
+  };
+  var PLOT_EXAMPLE = {
+    type: "plot",
+    mode: "line",
+    title: "Response over time",
+    caption: "Illustrative values.",
+    x: { label: "Time", unit: "s" },
+    y: { label: "Response", unit: "%" },
+    series: [
+      { label: "Condition A", points: [[0, 0], [1, 38, 31, 45], [2, 63, 57, 69], [3, 78]] },
+      { label: "Condition B", points: [[0, 0], [1, 22], [2, 41], [3, 52]] }
+    ]
+  };
   function caption(value, limit) {
     if (typeof value !== "string") return null;
     const text3 = value.trim();
     return text3 && text3.length <= limit ? text3 : null;
+  }
+  function optionalText(value, limit) {
+    if (value === void 0) return "";
+    return typeof value === "string" && value.trim().length <= limit ? value.trim() : null;
   }
   function items(value, min, max, read) {
     if (!Array.isArray(value) || value.length < min || value.length > max) return null;
     const result = value.map(read);
     return result.includes(null) ? null : result;
   }
-  function parseFigure(source) {
-    if (source.length > 12e3) return null;
+  function requireValue(value, detail) {
+    if (!value) throw new Error(detail);
+    return value;
+  }
+  function flow(input) {
+    const steps2 = items(input.steps, 2, 8, (step) => {
+      const label3 = caption(step?.label, 64);
+      const explanation = caption(step?.explanation, 480);
+      return label3 && explanation ? { label: label3, explanation } : null;
+    });
+    return { steps: requireValue(steps2, "A flow needs 2\u20138 steps, each with a label and explanation.") };
+  }
+  function bar(input) {
+    const labels = items(input.labels, 1, 8, (label3) => caption(label3, 48));
+    const unit = optionalText(input.unit, 16);
+    requireValue(labels && unit !== null, "A bar chart needs 1\u20138 labels and an optional unit up to 16 characters.");
+    const scenarios = items(input.scenarios, 1, 4, (entry) => {
+      const label3 = caption(entry?.label, 64);
+      const explanation = optionalText(entry?.explanation, 480);
+      const values2 = items(entry?.values, labels.length, labels.length, (value) => Number.isFinite(value) && value >= 0 ? value : null);
+      return label3 && values2 && explanation !== null ? { label: label3, values: values2, explanation } : null;
+    });
+    requireValue(scenarios, "Every scenario needs a label and one nonnegative finite value for every category.");
+    const highest = Math.max(...scenarios.flatMap((scenario) => scenario.values));
+    const max = input.max ?? (highest || 1);
+    requireValue(
+      Number.isFinite(max) && max > 0 && max >= highest,
+      "The shared bar scale must be positive and at least as large as every bar."
+    );
+    return { labels, scenarios, unit, max };
+  }
+  function diagram(input) {
+    const nodes = items(input.nodes, 2, 16, (node) => {
+      const id2 = caption(node?.id, 48);
+      const label3 = caption(node?.label, 64);
+      const explanation = optionalText(node?.explanation, 480);
+      return id2 && label3 && explanation !== null ? { id: id2, label: label3, explanation } : null;
+    });
+    requireValue(nodes, "A diagram needs 2\u201316 nodes with id and label. Node explanations are optional.");
+    const ids = new Set(nodes.map((node) => node.id));
+    requireValue(ids.size === nodes.length, "Each diagram node needs a unique id.");
+    const edges = items(input.edges, 1, 40, (edge) => {
+      const from = caption(edge?.from, 48);
+      const to = caption(edge?.to, 48);
+      const label3 = optionalText(edge?.label, 32);
+      if (!ids.has(from) || !ids.has(to) || label3 === null || edge.feedback !== void 0 && typeof edge.feedback !== "boolean") return null;
+      return { from, to, label: label3, ...edge.feedback ? { feedback: true } : {} };
+    });
+    requireValue(edges, "A diagram needs 1\u201340 edges. Each edge must connect existing node ids and may specify a label and feedback.");
+    return { nodes, edges };
+  }
+  function axis(value) {
+    const label3 = caption(value?.label, 64);
+    const unit = optionalText(value?.unit, 16);
+    return label3 && unit !== null ? { label: label3, unit } : null;
+  }
+  function plot(input) {
+    const x2 = axis(input.x), y = axis(input.y);
+    requireValue(x2 && y, "Specify x and y axes with labels and optional units.");
+    const mode = input.mode ?? "line";
+    requireValue(["line", "scatter"].includes(mode), "Plot mode must be line or scatter.");
+    if (Array.isArray(input.series)) requireValue(
+      input.series.every((entry) => entry?.mode === void 0),
+      "Set the top-level mode to line or scatter. Each series supplies its label and points."
+    );
+    const series = items(input.series, 1, 6, (entry) => {
+      const label3 = caption(entry?.label, 64);
+      const points = items(entry?.points, 1, 250, (point) => {
+        if (!Array.isArray(point) || ![2, 4].includes(point.length) || !point.every(Number.isFinite)) return null;
+        return point.length === 2 || point[2] <= point[1] && point[1] <= point[3] ? point : null;
+      });
+      return label3 && points ? { label: label3, points: mode === "line" ? points.toSorted((a, b) => a[0] - b[0]) : points } : null;
+    });
+    requireValue(series, "Add 1\u20136 named series of [x,y] or [x,y,low,high] points. Use finite values with low \u2264 y \u2264 high.");
+    requireValue(new Set(series.map((entry) => entry.label)).size === series.length, "Give each series a distinct label.");
+    return { x: x2, y, mode, series };
+  }
+  var readers = /* @__PURE__ */ new Map([["flow", flow], ["bar", bar], ["diagram", diagram], ["plot", plot]]);
+  function readNoteFigure(source) {
+    if (typeof source !== "string" || source.length > 12e3) return { error: "Figure JSON must fit within 12,000 characters." };
     let input;
     try {
       input = JSON.parse(source);
     } catch {
-      return null;
+      return { error: "The figure fence must contain valid JSON." };
     }
-    const title = caption(input?.title, 100);
-    if (!title) return null;
-    if (input.type === "flow") {
-      const steps2 = items(input.steps, 2, 8, (step) => {
-        const label3 = caption(step?.label, 64);
-        const explanation = caption(step?.explanation, 480);
-        return label3 && explanation ? { label: label3, explanation } : null;
-      });
-      return steps2 && { type: "flow", title, steps: steps2 };
+    try {
+      const read = requireValue(readers.get(input?.type), "Use type diagram, plot, flow, or bar.");
+      const title = requireValue(caption(input.title, 100), "Give the figure a title up to 100 characters.");
+      const description = optionalText(input.caption, 480);
+      requireValue(description !== null, "The optional figure caption must contain up to 480 characters.");
+      return { figure: { type: input.type, title, ...read(input), ...description ? { caption: description } : {} } };
+    } catch (cause) {
+      return { error: cause.message };
     }
-    if (input.type !== "bar") return null;
-    const labels = items(input.labels, 1, 8, (label3) => caption(label3, 48));
-    const unit = input.unit === void 0 ? "" : caption(input.unit, 16);
-    if (!labels || unit === null) return null;
-    const scenarios = items(input.scenarios, 1, 4, (entry) => {
-      const label3 = caption(entry?.label, 64);
-      const explanation = entry?.explanation === void 0 ? "" : caption(entry.explanation, 480);
-      const values2 = items(entry?.values, labels.length, labels.length, (value) => Number.isFinite(value) && value >= 0 ? value : null);
-      return label3 && values2 && explanation !== null ? { label: label3, values: values2, explanation } : null;
-    });
-    if (!scenarios) return null;
-    const highest = Math.max(...scenarios.flatMap((scenario) => scenario.values));
-    const max = input.max ?? (highest || 1);
-    if (!Number.isFinite(max) || max <= 0 || max < highest) return null;
-    return { type: "bar", title, labels, scenarios, unit, max };
   }
+  function noteFigureMarkdown(figure) {
+    return ["```" + NOTE_FIGURE_FENCE, JSON.stringify(figure), "```"].join("\n");
+  }
+
+  // lib/paper-diagram.js
+  function layersFor({ nodes, edges }) {
+    const outgoing = new Map(nodes.map((node) => [node.id, []]));
+    const feedback = /* @__PURE__ */ new Set();
+    for (const edge of edges) {
+      outgoing.get(edge.from).push(edge);
+      if (edge.feedback) feedback.add(edge);
+    }
+    const active2 = /* @__PURE__ */ new Set(), done = /* @__PURE__ */ new Set(), order = [];
+    function visit(id2) {
+      if (done.has(id2)) return;
+      active2.add(id2);
+      for (const edge of outgoing.get(id2)) {
+        if (active2.has(edge.to)) feedback.add(edge);
+        if (!feedback.has(edge)) visit(edge.to);
+      }
+      active2.delete(id2);
+      done.add(id2);
+      order.push(id2);
+    }
+    for (const node of nodes) visit(node.id);
+    const level = new Map(nodes.map((node) => [node.id, 0]));
+    for (const id2 of order.reverse()) {
+      for (const edge of outgoing.get(id2)) {
+        if (!feedback.has(edge)) level.set(edge.to, Math.max(level.get(edge.to), level.get(id2) + 1));
+      }
+    }
+    const layers = [];
+    for (const node of nodes) (layers[level.get(node.id)] ??= []).push(node);
+    return { layers, level, outgoing, feedback };
+  }
+  function drawEdge(ctx, from, to, { side, feedback, active: active2, lane }) {
+    const color = active2 ? "#22666b" : "#829099";
+    ctx.lineWidth = active2 ? 1.9 : 1.35;
+    ctx.strokeStyle = ctx.fillStyle = color;
+    ctx.setLineDash(feedback ? [5, 3] : []);
+    ctx.beginPath();
+    let x2, y, labelX, labelY;
+    if (side) {
+      const start = from === to ? from.midY + 8 : from.midY;
+      x2 = to.right;
+      y = from === to ? to.midY - 8 : to.midY;
+      ctx.moveTo(from.right, start);
+      ctx.lineTo(lane, start);
+      ctx.lineTo(lane, y);
+      ctx.lineTo(x2, y);
+      labelX = lane - 8;
+      labelY = (start + y) / 2;
+    } else {
+      const middle = (from.bottom + to.top) / 2;
+      x2 = to.midX;
+      y = to.top;
+      ctx.moveTo(from.midX, from.bottom);
+      ctx.bezierCurveTo(from.midX, middle, x2, middle, x2, y);
+      labelX = (from.midX + x2) / 2;
+      labelY = middle;
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(x2, y);
+    if (side) {
+      ctx.lineTo(x2 + 8, y - 4);
+      ctx.lineTo(x2 + 8, y + 4);
+    } else {
+      ctx.lineTo(x2 - 4, y - 8);
+      ctx.lineTo(x2 + 4, y - 8);
+    }
+    ctx.closePath();
+    ctx.fill();
+    return { labelX, labelY };
+  }
+  function mountDiagram(root, figure) {
+    const doc = root.ownerDocument;
+    const { layers, level, outgoing, feedback } = layersFor(figure);
+    const surface = doc.createElement("div");
+    surface.className = "nl-diagram-surface";
+    surface.setAttribute("role", "group");
+    surface.setAttribute("aria-label", t("\u6D41\u7A0B\u6B65\u9AA4"));
+    const routes = new Set(figure.edges.filter((edge) => feedback.has(edge) || level.get(edge.to) > level.get(edge.from) + 1));
+    surface.toggleAttribute("data-side-routes", routes.size > 0);
+    const buttons = /* @__PURE__ */ new Map();
+    const labels = new Map(figure.nodes.map((node) => [node.id, node.label]));
+    let selected = figure.nodes[0].id;
+    const detail = doc.createElement("div");
+    detail.className = "nl-figure-detail";
+    detail.setAttribute("aria-live", "polite");
+    const title = doc.createElement("strong");
+    const explanation = doc.createElement("p");
+    const connections = doc.createElement("p");
+    connections.className = "nl-diagram-connections";
+    detail.append(title, explanation, connections);
+    for (const layer of layers) {
+      const row = doc.createElement("div");
+      row.className = "nl-diagram-level";
+      for (const node of layer) {
+        const button3 = doc.createElement("button");
+        button3.type = "button";
+        button3.className = "nl-paper-button nl-figure-control nl-diagram-node";
+        button3.textContent = node.label;
+        button3.addEventListener("click", () => choose(node));
+        buttons.set(node.id, button3);
+        row.append(button3);
+      }
+      surface.append(row);
+    }
+    const redraw = createFigureCanvas(surface, (ctx, width, height) => {
+      const rect = surface.getBoundingClientRect();
+      const sx2 = width / rect.width, sy2 = height / rect.height;
+      const boxes = new Map([...buttons].map(([id2, button3]) => {
+        const box = button3.getBoundingClientRect();
+        return [id2, {
+          right: (box.right - rect.left) * sx2,
+          top: (box.top - rect.top) * sy2,
+          bottom: (box.bottom - rect.top) * sy2,
+          midX: (box.left + box.width / 2 - rect.left) * sx2,
+          midY: (box.top + box.height / 2 - rect.top) * sy2
+        }];
+      }));
+      const notes = [];
+      figure.edges.forEach((edge, index) => {
+        const position = drawEdge(ctx, boxes.get(edge.from), boxes.get(edge.to), {
+          side: routes.has(edge),
+          feedback: feedback.has(edge),
+          active: edge.from === selected,
+          lane: width - 7 - 7 * (index % 3)
+        });
+        if (edge.label) notes.push({ ...position, label: edge.label });
+      });
+      ctx.font = "14px system-ui, sans-serif";
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "center";
+      for (const { labelX, labelY, label: label3 } of notes) {
+        const textWidth = Math.max(1, Math.min(width - 10, 148, Math.ceil(ctx.measureText(label3).width)));
+        const x2 = Math.max(textWidth / 2 + 4, Math.min(width - textWidth / 2 - 4, labelX));
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(x2 - textWidth / 2 - 3, labelY - 9, textWidth + 6, 18);
+        ctx.fillStyle = "#475660";
+        ctx.fillText(label3, x2, labelY, textWidth);
+      }
+    });
+    function choose(node) {
+      selected = node.id;
+      for (const [id2, button3] of buttons) button3.setAttribute("aria-pressed", String(id2 === selected));
+      title.textContent = node.label;
+      explanation.textContent = node.explanation;
+      explanation.hidden = !node.explanation;
+      const targets = outgoing.get(node.id).map((edge) => edge.label ? edge.label + " \u2192 " + labels.get(edge.to) : labels.get(edge.to));
+      connections.textContent = targets.length ? t("\u4E0B\u4E00\u6B65 {0}", targets.join(" \xB7 ")) : "";
+      connections.hidden = !targets.length;
+      redraw();
+    }
+    root.append(surface, detail);
+    choose(figure.nodes[0]);
+  }
+
+  // lib/paper-plot.js
+  var seriesColors = ["#257478", "#516bb5", "#ab5d31", "#775292", "#8a6a26", "#446779"];
+  var seriesDashes = [[], [7, 3], [2, 3], [10, 3, 2, 3], [5, 4], [3, 3, 7, 3]];
+  function roundedDomain(min, max, count) {
+    const rough = (max - min) / (count - 1);
+    if (!Number.isFinite(rough) || rough <= 0) return null;
+    const magnitude = 10 ** Math.floor(Math.log10(rough));
+    const step = [1, 2, 2.5, 5, 10].find((value) => value * magnitude >= rough) * magnitude;
+    const first = Math.floor(min / step), last2 = Math.ceil(max / step);
+    const start = first * step;
+    const span = (last2 - first) * step;
+    if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last2) || first >= last2 || last2 - first > count + 1 || !Number.isFinite(start + span) || !Number.isFinite(span)) return null;
+    const ticks = Array.from({ length: last2 - first + 1 }, (_, i5) => ({
+      relative: i5 / (last2 - first),
+      value: (first + i5) * step
+    }));
+    return { ticks, scale: (value) => (value - start) / span };
+  }
+  function domain(values2, count) {
+    const min = Math.min(...values2), max = Math.max(...values2);
+    const rounded = roundedDomain(min, max, count);
+    if (rounded) return rounded;
+    const magnitude = Math.max(Math.abs(min), Math.abs(max)) || 1;
+    let low = min / magnitude, high = max / magnitude;
+    if (low === high) {
+      low -= 0.1;
+      high += 0.1;
+    }
+    const span = high - low;
+    const ticks = Array.from({ length: count }, (_, index) => {
+      const relative = index / (count - 1);
+      const value = (low + span * relative) * magnitude;
+      return { relative, value: Number.isFinite(value) ? value : Math.sign(value) * Number.MAX_VALUE };
+    });
+    return { ticks, scale: (value) => (value / magnitude - low) / span };
+  }
+  function axisLabel({ label: label3, unit }) {
+    return unit ? label3 + " (" + unit + ")" : label3;
+  }
+  function inkLine(ctx, x0, y0, x1, y1) {
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+  }
+  function drawPlot(ctx, width, height, figure, selected, pointIndex, format2) {
+    const points = figure.series.flatMap((series) => series.points);
+    const x2 = domain(points.map((point) => point[0]), width < 360 ? 3 : 5);
+    const y = domain(points.flatMap((point) => point.slice(1)), 5);
+    ctx.font = "15px system-ui, sans-serif";
+    const left = Math.min(width * 0.38, Math.max(...y.ticks.map((tick) => ctx.measureText(format2(tick.value)).width)) + 12);
+    const right = width - 19, top = 12, bottom = height - 26;
+    const xAt = (value) => left + x2.scale(value) * (right - left);
+    const yAt = (value) => bottom - y.scale(value) * (bottom - top);
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "right";
+    ctx.lineWidth = 1;
+    for (const tick of y.ticks) {
+      const position = bottom - tick.relative * (bottom - top);
+      ctx.strokeStyle = "#e2e7ea";
+      inkLine(ctx, left, position, right, position);
+      ctx.fillStyle = "#59646d";
+      ctx.fillText(format2(tick.value), left - 6, position, left - 7);
+    }
+    ctx.strokeStyle = "#8a969d";
+    inkLine(ctx, left, top, left, bottom);
+    inkLine(ctx, left, bottom, right, bottom);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#59646d";
+    for (const tick of x2.ticks) {
+      const position = left + tick.relative * (right - left);
+      inkLine(ctx, position, bottom, position, bottom + 4);
+      const label3 = format2(tick.value);
+      const half = Math.min(42, ctx.measureText(label3).width / 2);
+      const textX = Math.max(half, Math.min(width - half, position));
+      ctx.fillText(label3, textX, bottom + 15, half * 2);
+    }
+    const [pointX, pointY] = figure.series[selected].points[pointIndex];
+    const cursorX = xAt(pointX), cursorY = yAt(pointY);
+    ctx.strokeStyle = "#a9b9bb";
+    ctx.setLineDash([3, 3]);
+    inkLine(ctx, cursorX, top, cursorX, bottom);
+    ctx.setLineDash([]);
+    const order = figure.series.map((_, index) => index).filter((index) => index !== selected);
+    order.push(selected);
+    for (const index of order) {
+      const series = figure.series[index];
+      ctx.strokeStyle = ctx.fillStyle = seriesColors[index];
+      ctx.globalAlpha = index === selected ? 1 : 0.64;
+      ctx.lineWidth = index === selected ? 2.2 : 1.8;
+      if (figure.mode === "line" && series.points.length > 1) {
+        ctx.setLineDash(seriesDashes[index]);
+        ctx.beginPath();
+        series.points.forEach(([x3, y2], i5) => {
+          if (i5 === 0) ctx.moveTo(xAt(x3), yAt(y2));
+          else ctx.lineTo(xAt(x3), yAt(y2));
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      for (const [x3, y2, low, high] of series.points) {
+        const px2 = xAt(x3);
+        if (low !== void 0) {
+          const lo = yAt(low), hi = yAt(high);
+          inkLine(ctx, px2, lo, px2, hi);
+          inkLine(ctx, px2 - 4, lo, px2 + 4, lo);
+          inkLine(ctx, px2 - 4, hi, px2 + 4, hi);
+        }
+        if (figure.mode === "scatter" || series.points.length === 1 || low !== void 0) {
+          ctx.beginPath();
+          ctx.arc(px2, yAt(y2), 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = seriesColors[selected];
+    ctx.strokeStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(cursorX, cursorY, 4.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  function mountPlot(root, figure) {
+    const doc = root.ownerDocument;
+    const normal = new Intl.NumberFormat(getLanguage(), { maximumSignificantDigits: 5, useGrouping: false });
+    const scientific = new Intl.NumberFormat(getLanguage(), { notation: "scientific", maximumSignificantDigits: 4 });
+    const format2 = (value) => Math.abs(value) >= 1e5 || value !== 0 && Math.abs(value) < 1e-3 ? scientific.format(value) : normal.format(value);
+    const axes = [figure.x, figure.y].map((axis2, index) => {
+      const label3 = doc.createElement("p");
+      label3.className = index === 0 ? "nl-plot-axis nl-plot-axis-x" : "nl-plot-axis";
+      label3.textContent = axisLabel(axis2);
+      return label3;
+    });
+    const legend = doc.createElement("div");
+    legend.className = "nl-figure-controls nl-plot-legend";
+    legend.setAttribute("role", "group");
+    legend.setAttribute("aria-label", t("\u9009\u62E9\u6570\u636E\u7CFB\u5217"));
+    const surface = doc.createElement("div");
+    surface.className = "nl-plot-surface";
+    const probe = doc.createElement("label");
+    probe.className = "nl-plot-probe";
+    const indexLabel = doc.createElement("span");
+    indexLabel.textContent = t("\u8BFB\u6570\u4F4D\u7F6E");
+    const slider = doc.createElement("input");
+    slider.type = "range";
+    slider.min = "0";
+    slider.step = "1";
+    probe.append(indexLabel, slider);
+    const readout = doc.createElement("output");
+    readout.className = "nl-figure-detail nl-plot-readout";
+    readout.setAttribute("aria-live", "polite");
+    let selected = 0, pointIndex = 0;
+    const redraw = createFigureCanvas(
+      surface,
+      (ctx, width, height) => drawPlot(ctx, width, height, figure, selected, pointIndex, format2)
+    );
+    const buttons = figure.series.map((series, index) => {
+      const button3 = doc.createElement("button");
+      button3.type = "button";
+      button3.className = "nl-paper-button nl-figure-control nl-plot-series";
+      const swatch = doc.createElement("span");
+      swatch.className = "nl-plot-key";
+      swatch.style.backgroundColor = seriesColors[index];
+      swatch.setAttribute("aria-hidden", "true");
+      button3.append(swatch, doc.createTextNode(series.label));
+      button3.addEventListener("click", () => selectSeries(index));
+      legend.append(button3);
+      return button3;
+    });
+    const unitValue = (value, axis2) => format2(value) + (axis2.unit === "%" ? "%" : axis2.unit ? " " + axis2.unit : "");
+    function update() {
+      const { label: label3, points } = figure.series[selected];
+      const [x2, y, low, high] = points[pointIndex];
+      const interval = low === void 0 ? "" : " \xB7 " + t("\u8303\u56F4 {0}\u2013{1}", unitValue(low, figure.y), unitValue(high, figure.y));
+      readout.textContent = label3 + " \xB7 " + figure.x.label + " " + unitValue(x2, figure.x) + " \xB7 " + figure.y.label + " " + unitValue(y, figure.y) + interval;
+      slider.setAttribute("value", String(pointIndex));
+      slider.setAttribute("aria-valuetext", readout.textContent);
+      redraw();
+    }
+    function selectSeries(index) {
+      selected = index;
+      const last2 = figure.series[index].points.length - 1;
+      pointIndex = Math.min(pointIndex, last2);
+      slider.max = String(last2);
+      slider.value = String(pointIndex);
+      slider.disabled = last2 === 0;
+      buttons.forEach((button3, i5) => button3.setAttribute("aria-pressed", String(i5 === index)));
+      update();
+    }
+    slider.addEventListener("input", () => {
+      pointIndex = Number(slider.value);
+      update();
+    });
+    root.append(legend, axes[1], surface, axes[0], probe, readout);
+    selectSeries(0);
+  }
+
+  // lib/paper-figure.js
   function create(doc, tag, className, label3) {
     const node = doc.createElement(tag);
     if (className) node.className = className;
     if (label3 !== void 0) node.textContent = label3;
     return node;
   }
-  function controls(doc, options, label3, select, flow = false) {
+  function controls(doc, options, label3, select, flow2 = false) {
     const group = create(doc, "div", "nl-figure-controls");
     group.setAttribute("role", "group");
     group.setAttribute("aria-label", label3);
@@ -68238,7 +68755,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const button3 = create(doc, "button", "nl-paper-button nl-figure-control", option.label);
       button3.type = "button";
       const item = create(doc, "span", "nl-figure-option");
-      if (flow && index > 0) {
+      if (flow2 && index > 0) {
         const arrow = create(doc, "span", "nl-figure-arrow", "\u2192");
         arrow.setAttribute("aria-hidden", "true");
         item.append(arrow);
@@ -68299,21 +68816,49 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   }
   function mountNoteFigures(preview) {
     const doc = preview.ownerDocument;
+    const renderers = { flow: flowFigure, bar: barFigure, diagram: mountDiagram, plot: mountPlot };
     for (const code3 of preview.querySelectorAll("pre > code.language-" + NOTE_FIGURE_FENCE)) {
-      const figure = parseFigure(code3.textContent);
+      const { figure, error: error3 } = readNoteFigure(code3.textContent);
       if (!figure) {
-        code3.parentElement.before(create(doc, "p", "nl-figure-error", t("\u56FE\u793A\u6570\u636E\u6709\u8BEF\uFF0C\u8BF7\u5728 Markdown \u6E90\u7801\u4E2D\u4FEE\u6B63\u3002")));
+        const warning = create(doc, "p", "nl-figure-error", t("\u56FE\u793A\u6570\u636E\u6709\u8BEF\uFF0C\u8BF7\u5728 Markdown \u6E90\u7801\u4E2D\u4FEE\u6B63\u3002"));
+        warning.dataset.detail = error3;
+        code3.parentElement.before(warning);
         continue;
       }
       const root = create(doc, "section", "nl-note-figure");
+      root.dataset.figure = figure.type;
       root.setAttribute("aria-label", figure.title);
       root.append(create(doc, "h3", "", figure.title));
-      if (figure.type === "flow") flowFigure(root, figure);
-      else barFigure(root, figure);
+      renderers[figure.type](root, figure);
+      if (figure.caption) root.append(create(doc, "p", "nl-figure-caption", figure.caption));
       code3.parentElement.replaceWith(root);
     }
   }
   function sampleFigureMarkdown(type) {
+    if (type === "diagram") {
+      if (getLanguage() === "en") return noteFigureMarkdown(DIAGRAM_EXAMPLE);
+      const labels = ["\u8D77\u8349", "\u6838\u5BF9\u8BC1\u636E", "\u4FDD\u5B58\u7ED3\u679C", "\u4FEE\u6B63\u5185\u5BB9"];
+      return noteFigureMarkdown({
+        ...DIAGRAM_EXAMPLE,
+        title: "\u6838\u5BF9\u540E\u4FDD\u5B58\u7ED3\u679C",
+        nodes: DIAGRAM_EXAMPLE.nodes.map((node, index) => ({ ...node, label: labels[index] })),
+        edges: DIAGRAM_EXAMPLE.edges.map((edge) => ({
+          ...edge,
+          ...edge.label ? { label: edge.to === "publish" ? "\u901A\u8FC7" : "\u9700\u4FEE\u6539" } : {}
+        }))
+      });
+    }
+    if (type === "plot") {
+      if (getLanguage() === "en") return noteFigureMarkdown(PLOT_EXAMPLE);
+      return noteFigureMarkdown({
+        ...PLOT_EXAMPLE,
+        title: "\u54CD\u5E94\u968F\u65F6\u95F4\u53D8\u5316",
+        caption: "\u6559\u5B66\u793A\u610F\u6570\u636E\u3002",
+        x: { label: "\u65F6\u95F4", unit: "s" },
+        y: { label: "\u54CD\u5E94", unit: "%" },
+        series: PLOT_EXAMPLE.series.map((series, index) => ({ ...series, label: index === 0 ? "\u6761\u4EF6 A" : "\u6761\u4EF6 B" }))
+      });
+    }
     const figure = type === "flow" ? {
       type,
       title: t("\u4E24\u6B21\u62BD\u6837\u7684\u8FC7\u7A0B"),
@@ -68344,14 +68889,37 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   // lib/paper-flow.js
   var blockGap = 24;
   var bottomMargin = 36;
+  var readingInset = 38;
+  var defaultPageHeight = 1120;
   function horizontallyOverlaps(a, b) {
     return a.x < b.x + b.width && b.x < a.x + a.width;
   }
   function isLegacyAppend(block2, page) {
     return block2.placement === void 0 && block2.x === 38 && block2.width === Math.max(200, page.width - 76) && (block2.kind === "text" && typeof block2.markdown === "string" || block2.kind === "card");
   }
+  function isReadingBlock(block2, page) {
+    return !page.background && block2.x === readingInset && block2.width === Math.max(200, page.width - 2 * readingInset) && (block2.kind === "card" || block2.kind === "text" && typeof block2.markdown === "string");
+  }
+  function isReadingPage(page) {
+    return !page.strokes?.length && page.blocks.length > 0 && page.blocks.every((block2) => block2.placement === "flow" && isReadingBlock(block2, page));
+  }
+  function readingLayout(page, ordered, measureHeight) {
+    const bounds = /* @__PURE__ */ new Map();
+    let nextY = readingInset;
+    let savedBottom = defaultPageHeight;
+    for (const { id: id2, x: x2, y, width, height: height2 } of ordered) {
+      const measured = measureHeight(id2) || height2;
+      bounds.set(id2, { x: x2, y: nextY, width, height: measured });
+      nextY += measured + blockGap;
+      savedBottom = Math.max(savedBottom, y + height2 + bottomMargin);
+    }
+    const extra = Math.max(0, page.height - savedBottom);
+    const height = Math.max(defaultPageHeight, nextY - blockGap + bottomMargin) + extra;
+    return { bounds, height: Math.ceil(height) };
+  }
   function measurePaperLayout(page, measureHeight) {
     const ordered = page.blocks.toSorted((a, b) => (a.y ?? 0) - (b.y ?? 0) || (a.x ?? 0) - (b.x ?? 0));
+    if (isReadingPage(page)) return readingLayout(page, ordered, measureHeight);
     const bounds = /* @__PURE__ */ new Map();
     const fixed = [];
     const flowing = [];
@@ -68391,19 +68959,51 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   // lib/paper-layout.js
   var markdown = new MarkdownItCallable({ html: false, breaks: true, linkify: true });
   markdown.renderer.rules.image = (tokens, index) => markdown.utils.escapeHtml(tokens[index].content);
+  function compileMarkdownMath(latex, display) {
+    let message = "The formula is empty.";
+    try {
+      if (latex.trim()) return renderMath(latex, display, true);
+    } catch (error3) {
+      if (error3.name !== "ParseError") throw error3;
+      message = error3.message;
+    }
+    const escape4 = markdown.utils.escapeHtml;
+    return '<span class="katex-error" title="' + escape4(message) + '">' + escape4(latex || "$$") + "</span>";
+  }
   function mathRule(display) {
     return (tokens, index, _options, env) => {
       const { content } = tokens[index];
-      if (!env.mathSource) return renderMath(content, display);
+      if (!env.mathSource) {
+        const math2 = compileMarkdownMath(content, display);
+        return display ? '<span class="nl-paper-display-math">' + math2 + "</span>" : math2;
+      }
       const latex = markdown.utils.escapeHtml(content);
       return display ? "<div>$$\n" + latex + "\n$$</div>" : "\\(" + latex + "\\)";
     };
   }
   markdown.renderer.rules.math_inline = mathRule(false);
   markdown.renderer.rules.math_block = mathRule(true);
+  markdown.renderer.rules.note_math_delimiter_error = (tokens, index, _options, env) => {
+    const { content, meta } = tokens[index];
+    const literal = markdown.utils.escapeHtml(content);
+    return env.mathSource ? literal : '<span class="nl-paper-math-delimiter-error" data-source="' + markdown.utils.escapeHtml(meta) + '">' + literal + "</span>";
+  };
   markdown.inline.ruler.before("escape", "note_math", (state, silent) => {
+    if (state.src[state.pos] !== "$" && state.src[state.pos] !== "\\") return false;
     const match = readMath(state.src, state.pos, state.posMax);
-    if (!match) return false;
+    if (!match) {
+      const start = state.src.slice(state.pos, Math.min(state.posMax, state.pos + 180)).split("\n", 1)[0];
+      const delimiter2 = /^(\$\$|\\\(|\\\[|\$(?=\\[A-Za-z]+|[A-Za-z][_{^]))/.exec(start);
+      if (!delimiter2) return false;
+      const [opening] = delimiter2;
+      if (!silent) {
+        const token = state.push("note_math_delimiter_error", "", 0);
+        token.content = opening;
+        token.meta = start;
+      }
+      state.pos += opening.length;
+      return true;
+    }
     if (!silent) state.push(match.display ? "math_block" : "math_inline", "", 0).content = match.latex;
     state.pos = match.end;
     return true;
@@ -68503,6 +69103,154 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   };
   function renderPaperLayout(source, layout) {
     return markdown.render(source, { noteLayout: layout, mathSource: true });
+  }
+
+  // lib/paper-review.js
+  var maxIssues = 16;
+  var maxFigureSuggestions = 6;
+  var maxPreviewWidth = 820;
+  var previewHeight = 1320;
+  var overlap = 84;
+  var diagramTopics = /流程|架构|分支|并行路径|回环|反馈回路|\b(?:pipeline|workflow|architecture|branches|feedback loop|data flow)\b/iu;
+  var plotTopics = /曲线|收敛|时间序列|趋势|误差范围|散点|随时间|\b(?:convergence|training curve|trajectory|trend|over time|time series|scatter)\b/iu;
+  function visualSections(editor, adjacentFigure) {
+    const nodes = Array.from(editor.children);
+    return nodes.flatMap((heading2, index) => {
+      if (!heading2.matches("h2, h3")) return [];
+      const title = heading2.textContent.trim();
+      const type = diagramTopics.test(title) ? "diagram" : plotTopics.test(title) ? "plot" : "";
+      if (!type) return [];
+      const end = nodes.findIndex((node, i5) => i5 > index && node.matches(heading2.tagName === "H2" ? "h1, h2" : "h1, h2, h3"));
+      const body = nodes.slice(index + 1, end === -1 ? nodes.length : end);
+      if (end === -1 && adjacentFigure || !body.some((node) => node.textContent.trim()) || body.some((node) => node.matches(".nl-note-figure") || node.querySelector(".nl-note-figure"))) return [];
+      return [{ type, title, heading: heading2 }];
+    });
+  }
+  function paperReviewSlice(width, height, part) {
+    const scale2 = Math.min(1, maxPreviewWidth / width);
+    const sliceHeight = Math.floor(previewHeight / scale2);
+    const step = sliceHeight - Math.ceil(overlap / scale2);
+    const partCount = 1 + Math.max(0, Math.ceil((height - sliceHeight) / step));
+    const top = (part - 1) * step;
+    return { part, partCount, step, top, height: Math.max(0, Math.min(sliceHeight, height - top)), scale: scale2 };
+  }
+  function inspectPaper(sheet, slice, supplemental) {
+    const edge = sheet.getBoundingClientRect();
+    const scale2 = edge.width / sheet.offsetWidth;
+    const result = { renderedFormulas: 0, figures: 0, issueCount: 0, issues: [] };
+    const figureSuggestions = [];
+    function partFor(node) {
+      const y = (node.getBoundingClientRect().top - edge.top) / scale2;
+      return Math.max(1, Math.min(slice.partCount, 1 + Math.floor(y / slice.step)));
+    }
+    function noteIssue(block2, node, kind, detail, source = "") {
+      result.issueCount++;
+      if (result.issues.length >= maxIssues) return;
+      result.issues.push({
+        blockId: block2.dataset.id,
+        kind,
+        detail: detail.slice(0, 260),
+        ...source ? { source: source.trim().slice(0, 180) } : {},
+        part: partFor(node)
+      });
+    }
+    function checkMath(block2, editor, formulas, visible) {
+      for (const failed of formulas.querySelectorAll(".katex-error, merror, .nl-paper-math-delimiter-error")) {
+        const node = visible ? failed : editor;
+        if (failed.matches(".nl-paper-math-delimiter-error")) {
+          noteIssue(block2, node, "math_delimiter", "Close the LaTeX delimiter.", failed.dataset.source);
+        } else {
+          noteIssue(
+            block2,
+            node,
+            "formula_error",
+            failed.getAttribute("title") || "The formula could not render as math.",
+            failed.textContent
+          );
+        }
+      }
+    }
+    for (const block2 of sheet.querySelectorAll(".nl-paper-block")) {
+      const editor = block2.querySelector(".nl-paper-edit:not([hidden]), .nl-two-card");
+      if (!editor) continue;
+      result.renderedFormulas += editor.querySelectorAll("math:not(:has(merror))").length;
+      result.figures += editor.querySelectorAll(".nl-note-figure").length + Number(editor.matches(".nl-two-card"));
+      checkMath(block2, editor, editor, true);
+      const sourcePreview = supplemental.get(block2.dataset.id);
+      if (sourcePreview) checkMath(block2, editor, sourcePreview, false);
+      for (const failed of editor.querySelectorAll(".nl-figure-error")) {
+        noteIssue(block2, failed, "figure_error", failed.dataset.detail || "Fix the note-figure JSON so the interactive figure can render.");
+      }
+      if (figureSuggestions.length < maxFigureSuggestions) {
+        const adjacentFigure = block2.nextElementSibling?.querySelector(".nl-paper-markdown-preview:not([hidden])")?.firstElementChild?.matches(".nl-note-figure");
+        for (const { type, title, heading: heading2 } of visualSections(editor, adjacentFigure).slice(0, maxFigureSuggestions - figureSuggestions.length)) {
+          figureSuggestions.push({ type, blockId: block2.dataset.id, heading: title.slice(0, 180), part: partFor(heading2) });
+        }
+      }
+      for (const wrapper of editor.querySelectorAll('.nl-paper-display-math, .nl-paper-formula[data-display="block"]')) {
+        if (wrapper.scrollWidth <= wrapper.clientWidth + 2) continue;
+        const source = wrapper.querySelector("annotation")?.textContent ?? wrapper.textContent;
+        noteIssue(block2, wrapper, "formula_overflow", "Split the display equation across lines with an aligned environment.", source);
+      }
+      if (editor.scrollWidth > editor.clientWidth + 2) {
+        noteIssue(block2, editor, "content_overflow", "Some content extends past the text column. Check wide formulas, code, and tables.");
+      }
+      const bounds = editor.getBoundingClientRect();
+      if (bounds.bottom > edge.bottom + 2 || bounds.right > edge.right + 2 || bounds.left < edge.left - 2) {
+        noteIssue(block2, editor, "content_overflow", "The paper clips part of this content block.");
+      }
+    }
+    if (figureSuggestions.length) result.figureSuggestions = figureSuggestions;
+    return result;
+  }
+  async function capturePaperView(sheet, css, slice, ink) {
+    const doc = sheet.ownerDocument;
+    const win = doc.defaultView;
+    const { offsetWidth: width, offsetHeight: height } = sheet;
+    const clone = sheet.cloneNode(true);
+    clone.style.transform = "none";
+    const drawings = sheet.querySelectorAll(FIGURE_CANVAS);
+    clone.querySelectorAll(FIGURE_CANVAS).forEach((canvas2, index) => {
+      const image3 = doc.createElement("img");
+      image3.className = canvas2.className;
+      image3.setAttribute("aria-hidden", "true");
+      image3.alt = "";
+      image3.src = drawings[index].toDataURL();
+      canvas2.replaceWith(image3);
+    });
+    clone.querySelectorAll(".nl-paper-move, .nl-paper-resize, .nl-paper-markdown-toggle, .nl-paper-selection, [hidden]").forEach((node) => node.remove());
+    const inkLayer = clone.querySelector(".nl-paper-ink");
+    if (ink) {
+      const image3 = doc.createElement("img");
+      image3.className = inkLayer.className;
+      image3.src = ink.toDataURL();
+      inkLayer.replaceWith(image3);
+    } else inkLayer.remove();
+    const values2 = sheet.querySelectorAll("textarea:not([hidden])");
+    clone.querySelectorAll("textarea").forEach((field, index) => {
+      field.textContent = values2[index].value;
+    });
+    const root = doc.createElement("div");
+    root.className = "nl-paper";
+    const style = doc.createElement("style");
+    style.textContent = css;
+    root.append(style, clone);
+    const html = new win.XMLSerializer().serializeToString(root);
+    const outWidth = Math.ceil(width * slice.scale);
+    const outHeight = Math.ceil(slice.height * slice.scale);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + outWidth + '" height="' + outHeight + '" viewBox="0 ' + slice.top + " " + width + " " + slice.height + '" preserveAspectRatio="none"><foreignObject width="' + width + '" height="' + height + '">' + html + "</foreignObject></svg>";
+    const image2 = new win.Image();
+    image2.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    await image2.decode();
+    const canvas = doc.createElement("canvas");
+    canvas.width = outWidth;
+    canvas.height = outHeight;
+    const context = canvas.getContext("2d");
+    context.drawImage(image2, 0, 0);
+    if (!context.getImageData(0, 0, 1, 1).data[3]) throw new Error("Empty paper preview");
+    return new Promise((resolve, reject) => {
+      canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Could not encode the paper preview")), "image/png");
+    });
   }
 
   // lib/paper.js
@@ -68739,7 +69487,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   function colorFor(text3, fallback) {
     return /^#[\da-f]{6}$/i.test(text3 ?? "") ? text3 : fallback;
   }
-  function mountPaper(root, { page: initialPage, controlsRoot, onChange = () => {
+  function mountPaper(root, { page: initialPage, controlsRoot, editable = true, onChange = () => {
   }, onAsk, onError, onSource } = {}) {
     const doc = root.ownerDocument;
     const win = doc.defaultView;
@@ -68748,6 +69496,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     let page = normalizedPage(initialPage ?? { id: identifier(), title: "" });
     let paperHeight = page.height;
     let blockBounds = /* @__PURE__ */ new Map();
+    let editing = editable;
+    let editVersion = 0;
     let mode = "select";
     let showFormat = false;
     let currentId = null;
@@ -68766,6 +69516,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const undoStack = [];
     const redoStack = [];
     const blockNodes = /* @__PURE__ */ new Map();
+    const cardViews = /* @__PURE__ */ new Map();
     const layoutBaseline = /* @__PURE__ */ new WeakMap();
     const container = element3(doc, "section", "nl-paper");
     container.setAttribute("aria-label", t("\u7B14\u8BB0\u7EB8\u9762"));
@@ -68875,7 +69626,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const zoomIn = button3(zoomGroup, "+", () => setZoom(scale2 * 1.18), t("\u653E\u5927\u7EB8\u9762"));
     zoomOut.setAttribute("aria-label", t("\u7F29\u5C0F\u7EB8\u9762"));
     zoomIn.setAttribute("aria-label", t("\u653E\u5927\u7EB8\u9762"));
-    button3(zoomGroup, t("\u52A0\u957F\u7EB8\u9762"), extendPage, t("\u5728\u81EA\u7531\u753B\u5E03\u4E0B\u65B9\u589E\u52A0\u7A7A\u95F4"));
+    const extendButton = button3(zoomGroup, t("\u52A0\u957F\u7EB8\u9762"), extendPage, t("\u5728\u81EA\u7531\u753B\u5E03\u4E0B\u65B9\u589E\u52A0\u7A7A\u95F4"));
     controlsRoot?.append(zoomGroup);
     toolbar.append(tools, editActions);
     const formatting = [
@@ -68932,11 +69683,21 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     container.append(toolbar, penSettings, formatBar, linkBox, viewport, live, fileInput);
     root.replaceChildren(container);
     function selectTool(tool) {
+      if (!editing) {
+        if (tool !== "select" && tool !== "lasso") return;
+        if (tool === "lasso" && mode === "lasso") tool = "select";
+        currentId = null;
+        polygon = [];
+      }
       if (gesture) cancelGesture();
       flushEdits();
       focusedEditor?.blur();
       if (mode !== tool) showFormat = tool === "text";
       mode = tool;
+      if (mode === "lasso") {
+        const selection = win.getSelection();
+        if (selection && objects.contains(selection.anchorNode)) selection.removeAllRanges();
+      }
       if (mode !== "select" && mode !== "lasso") {
         polygon = [];
         currentId = null;
@@ -68951,22 +69712,29 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       drawInk();
     }
     function updateControls() {
-      for (const [key, control] of toolButtons) control.setAttribute("aria-pressed", String(mode === key));
+      container.dataset.mode = editing ? "edit" : "read";
+      toolbar.hidden = !editing && !onAsk;
+      shapes.hidden = !editing;
+      for (const [key, control] of toolButtons) {
+        control.hidden = !editing && key !== "lasso";
+        control.setAttribute("aria-pressed", String(mode === key));
+      }
       const isShape = SHAPES.some(([key]) => mode === key);
       shapesSummary.dataset.active = String(isShape);
       sheet.dataset.tool = mode;
       objects.inert = mode !== "select" && mode !== "text";
-      formatToggle.hidden = objects.inert;
-      formatBar.hidden = objects.inert || !showFormat;
+      formatToggle.hidden = !editing || objects.inert;
+      formatBar.hidden = !editing || objects.inert || !showFormat;
       formatToggle.setAttribute("aria-expanded", String(!formatBar.hidden));
-      penSettings.hidden = !isShape && !["pen", "highlight", "eraser"].includes(mode);
+      penSettings.hidden = !editing || !isShape && !["pen", "highlight", "eraser"].includes(mode);
       color.value = mode === "highlight" ? highlighterColor : penColor;
       size.value = String(mode === "highlight" ? highlighterSize : mode === "eraser" ? eraserSize : penSize);
       color.disabled = mode === "eraser";
       undoButton.disabled = !undoStack.length;
       redoButton.disabled = !redoStack.length;
       removeButton.disabled = !currentId && polygon.length < 3;
-      if (askButton) askButton.disabled = !currentId && polygon.length < 3 && !selectedText();
+      for (const control of [attach, undoButton, redoButton, removeButton, extendButton]) control.hidden = !editing;
+      if (askButton) askButton.disabled = !currentId && polygon.length < 3 && (mode === "lasso" || !selectedExcerpt());
       for (const [id2, node] of blockNodes) node.classList.toggle("is-selected", id2 === currentId);
     }
     function setZoom(value) {
@@ -68996,6 +69764,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         if (canvas.width !== width) canvas.width = width;
         if (canvas.height !== height) canvas.height = height;
       }
+      redrawFigureCanvases(objects);
       drawInk();
     }
     function drawInk() {
@@ -69050,27 +69819,32 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       node.style.left = `${block2.x}px`;
       node.style.top = `${block2.y}px`;
       node.style.width = `${block2.width}px`;
-      node.style.minHeight = `${block2.height}px`;
+      node.style.setProperty("--nl-paper-block-min-height", `${block2.height}px`);
+      node.dataset.placement = block2.placement ?? "";
     }
     function renderBlocks() {
       focusedEditor = null;
       editId = null;
       blockNodes.clear();
+      cardViews.clear();
       blockObserver.disconnect();
       const fragment = doc.createDocumentFragment();
       for (const block2 of page.blocks) {
         const item = element3(doc, "article", "nl-paper-block");
         item.dataset.kind = block2.kind;
         item.dataset.id = block2.id;
+        item.classList.toggle("nl-paper-reading-block", isReadingBlock(block2, page));
         const markdownPreview = block2.kind === "text" && typeof block2.markdown === "string" && (!NOTE_LAYOUTS.includes(block2.layout) || hasPaperFigures(block2.markdown));
-        if (block2.kind !== "text" || markdownPreview) item.tabIndex = 0;
+        if (block2.kind !== "text" || editing && markdownPreview) item.tabIndex = 0;
         position(item, block2);
-        const move = element3(doc, "button", "nl-paper-move", "\u283F");
-        move.type = "button";
-        move.setAttribute("aria-label", t("\u79FB\u52A8\u5BF9\u8C61\uFF08\u7528\u65B9\u5411\u952E\u5FAE\u8C03\uFF09"));
-        move.dataset.move = "";
-        move.addEventListener("keydown", (event) => nudge(event, block2.id), listener);
-        item.append(move);
+        if (editing) {
+          const move = element3(doc, "button", "nl-paper-move", "\u283F");
+          move.type = "button";
+          move.setAttribute("aria-label", t("\u79FB\u52A8\u5BF9\u8C61\uFF08\u7528\u65B9\u5411\u952E\u5FAE\u8C03\uFF09"));
+          move.dataset.move = "";
+          move.addEventListener("keydown", (event) => nudge(event, block2.id), listener);
+          item.append(move);
+        }
         if (markdownPreview) {
           renderMarkdownBlock(item, block2);
         } else if (block2.kind === "text") {
@@ -69078,8 +69852,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         } else if (block2.kind === "card" && block2.card?.type === TWO_CARD) {
           item.append(renderTwoCard(doc, block2.card, {
             listener,
+            editable: editing,
             onChange(card, typing) {
-              if (destroyed) return;
+              cardViews.set(block2.id, card);
+              if (destroyed || !editing) return;
               const old = page.blocks.find((candidate) => candidate.id === block2.id);
               if (!old) return;
               const checkpoint = !typing || editId !== old.id;
@@ -69090,7 +69866,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
             onFinish() {
               if (editId === block2.id) editId = null;
             },
-            onAsk: onAsk && ((card) => Promise.resolve(onAsk([cardMaterial(card)])).catch(report))
+            onAsk: onAsk && ((card) => Promise.resolve(onAsk([cardMaterial(card, block2.id)])).catch(report))
           }));
           item.addEventListener("focusin", () => {
             if (currentId !== block2.id) selectBlock(block2.id);
@@ -69135,12 +69911,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           original.append(element3(doc, "summary", "", t("\u6458\u5F55\u539F\u6587")), element3(doc, "p", "", block2.originalText));
           item.append(original);
         }
-        const resizer = element3(doc, "button", "nl-paper-resize");
-        resizer.type = "button";
-        resizer.title = t("\u62D6\u52A8\u8C03\u6574\u5927\u5C0F");
-        resizer.setAttribute("aria-label", t("\u8C03\u6574\u5BF9\u8C61\u5927\u5C0F"));
-        resizer.dataset.resize = "";
-        item.append(resizer);
+        if (editing) {
+          const resizer = element3(doc, "button", "nl-paper-resize");
+          resizer.type = "button";
+          resizer.title = t("\u62D6\u52A8\u8C03\u6574\u5927\u5C0F");
+          resizer.setAttribute("aria-label", t("\u8C03\u6574\u5BF9\u8C61\u5927\u5C0F"));
+          resizer.dataset.resize = "";
+          item.append(resizer);
+        }
         fragment.append(item);
         blockNodes.set(block2.id, item);
       }
@@ -69156,6 +69934,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     function fitContent() {
       if (destroyed || gesture) return false;
+      sheet.toggleAttribute("data-reading", isReadingPage(page));
       const { bounds, height } = measurePaperLayout(page, (id2) => blockNodes.get(id2)?.offsetHeight ?? 0);
       blockBounds = bounds;
       for (const [id2, box] of bounds) {
@@ -69167,17 +69946,22 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       return changed;
     }
     function renderTextBlock(item, block2) {
-      const edit = element3(doc, "div", "nl-paper-edit");
-      edit.contentEditable = "true";
-      edit.setAttribute("role", "textbox");
-      edit.setAttribute("aria-multiline", "true");
-      edit.setAttribute("aria-label", t("\u7F16\u8F91\u7B14\u8BB0\u6587\u5B57"));
-      edit.dataset.editor = block2.id;
+      const edit = element3(doc, "div", item.classList.contains("nl-paper-reading-block") ? "nl-paper-edit nl-paper-prose" : "nl-paper-edit");
       const structured = NOTE_LAYOUTS.includes(block2.layout);
       if (block2.html || structured && typeof block2.html === "string") edit.innerHTML = sanitizePaperHtml(doc, block2.html);
       else if (structured) edit.innerHTML = sanitizePaperHtml(doc, renderPaperLayout(block2.markdown ?? block2.text ?? "", block2.layout));
       else edit.textContent = block2.text || "";
       renderRichMath(edit);
+      item.append(edit);
+      if (!editing) {
+        makeReadOnly(edit);
+        return;
+      }
+      edit.contentEditable = "true";
+      edit.setAttribute("role", "textbox");
+      edit.setAttribute("aria-multiline", "true");
+      edit.setAttribute("aria-label", t("\u7F16\u8F91\u7B14\u8BB0\u6587\u5B57"));
+      edit.dataset.editor = block2.id;
       if (structured) layoutBaseline.set(edit, sanitizePaperHtml(doc, edit.innerHTML));
       edit.addEventListener("focus", () => {
         focusedEditor = edit;
@@ -69231,7 +70015,6 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         event.preventDefault();
         editFormula(edit, event.target);
       }, listener);
-      item.append(edit);
     }
     function editFormula(editor, formula) {
       const original = formulaSource(formula);
@@ -69275,7 +70058,23 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       input.select();
     }
     function renderMarkdownBlock(item, block2) {
-      const preview = element3(doc, "div", "nl-paper-edit nl-paper-markdown-preview");
+      const preview = element3(doc, "div", "nl-paper-edit nl-paper-markdown-preview nl-paper-prose");
+      const layout = NOTE_LAYOUTS.includes(block2.layout) ? block2.layout : void 0;
+      function updatePreview(source) {
+        preview.innerHTML = renderPaperMarkdown(source, layout);
+        for (const link2 of preview.querySelectorAll("a[href]")) {
+          if (!safeLink(link2.getAttribute("href"))) continue;
+          link2.target = "_blank";
+          link2.rel = "noopener noreferrer";
+        }
+        mountNoteFigures(preview);
+      }
+      updatePreview(block2.markdown);
+      if (!editing) {
+        makeReadOnly(preview);
+        item.append(preview);
+        return;
+      }
       const toggle = element3(doc, "button", "nl-paper-markdown-toggle", t("\u7F16\u8F91 Markdown"));
       toggle.type = "button";
       const editor = element3(doc, "textarea", "nl-paper-markdown-source");
@@ -69283,11 +70082,6 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       editor.setAttribute("aria-label", t("\u7F16\u8F91 Markdown \u6E90\u7801"));
       editor.spellcheck = false;
       editor.value = block2.markdown;
-      function updatePreview() {
-        const layout = NOTE_LAYOUTS.includes(block2.layout) ? block2.layout : void 0;
-        preview.innerHTML = renderPaperMarkdown(editor.value, layout);
-        mountNoteFigures(preview);
-      }
       function saveMarkdown() {
         const old = page.blocks.find((candidate) => candidate.id === block2.id);
         if (!old || editor.value === old.markdown) return;
@@ -69301,16 +70095,17 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         );
       }
       toggle.addEventListener("click", () => {
-        const editing = editor.hidden;
-        if (!editing) {
+        const editing2 = editor.hidden;
+        if (!editing2) {
           saveMarkdown();
-          updatePreview();
+          updatePreview(editor.value);
         }
-        preview.hidden = editing;
-        editor.hidden = !editing;
-        toggle.textContent = editing ? t("\u9884\u89C8 Markdown") : t("\u7F16\u8F91 Markdown");
-        if (editing) editor.focus();
+        preview.hidden = editing2;
+        editor.hidden = !editing2;
+        toggle.textContent = editing2 ? t("\u9884\u89C8 Markdown") : t("\u7F16\u8F91 Markdown");
+        if (editing2) editor.focus();
         else if (fitContent()) resize();
+        else redrawFigureCanvases(preview);
       }, listener);
       preview.addEventListener("dblclick", (event) => {
         if (!event.target.closest?.("a, .nl-note-figure")) toggle.click();
@@ -69320,14 +70115,26 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         saveMarkdown();
         editId = null;
       }, listener);
-      updatePreview();
       item.append(toggle, editor, preview);
     }
+    function makeReadOnly(editor) {
+      for (const checkbox of editor.querySelectorAll('input[type="checkbox"]')) checkbox.disabled = true;
+      for (const formula of editor.querySelectorAll(PAPER_FORMULA)) {
+        formula.removeAttribute("tabindex");
+        formula.removeAttribute("title");
+      }
+    }
     function replacePage(next, { repaint = true, checkpoint = true } = {}) {
+      if (!editing || destroyed) return;
       if (checkpoint) {
         undoStack.push(page);
         if (undoStack.length > MAX_UNDO) undoStack.shift();
         redoStack.length = 0;
+      }
+      if (isReadingPage(page) && !isReadingPage(next)) {
+        const previous = new Map(page.blocks.map((block2) => [block2.id, block2]));
+        next = { ...next, height: Math.max(next.height, paperHeight), blocks: next.blocks.map((block2) => previous.get(block2.id) === block2 ? { ...block2, ...blockGeometry(block2) } : block2) };
+        repaint = true;
       }
       page = next;
       if (repaint) render3();
@@ -69335,7 +70142,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         if (fitContent()) resize();
         updateControls();
       }
-      if (paperHeight > page.height) page = { ...page, height: paperHeight };
+      if (paperHeight > page.height && !isReadingPage(page)) page = { ...page, height: paperHeight };
       onChange(page);
     }
     function changeBlocks(blocks, options) {
@@ -69387,7 +70194,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     function extendPage() {
       if (page.background) return notify(t("PDF \u6279\u6CE8\u9875\u91C7\u7528\u539F\u6587\u4EF6\u7684\u7EB8\u9762\u6BD4\u4F8B"));
       const height = Math.min(MAX_SIDE, paperHeight + 440);
-      if (height > paperHeight) replacePage({ ...page, height });
+      if (height > paperHeight) {
+        replacePage({ ...page, height: isReadingPage(page) ? page.height + (height - paperHeight) : height });
+      }
     }
     function format2(command, value) {
       if (!focusedEditor?.isConnected) {
@@ -69453,12 +70262,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       event.clipboardData.setData("text/html", sanitizePaperHtml(doc, fragment.innerHTML));
       if (event.type === "cut") format2("delete");
     }
-    async function insertFiles(files, point) {
-      return insert(await Promise.all(files.map(async (file) => ({
+    function insertFiles(files, point) {
+      return insert(files.map((file) => ({
         kind: ["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif", "image/bmp"].includes(file.type) ? "image" : "file",
         name: file.name,
-        dataUrl: await readData(file, win)
-      }))), point);
+        file
+      })), point);
     }
     function downloadFile(block2) {
       const data = typeof block2.dataUrl === "string" && /^data:[^,]*;base64,/i.test(block2.dataUrl) ? block2.dataUrl.slice(block2.dataUrl.indexOf(",") + 1) : "";
@@ -69469,7 +70278,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       anchor.click();
     }
     async function insert(items2, point) {
-      if (destroyed) return [];
+      if (!editing || destroyed) return [];
+      const version3 = editVersion;
       const targetPageId = page.id;
       const materials = Array.isArray(items2) ? items2 : [items2];
       const last2 = page.blocks.at(-1);
@@ -69526,7 +70336,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         y = block2.y + block2.height + (block2.source ? 24 : 10) + 14;
         newBlocks.push(block2);
       }
-      if (!newBlocks.length || destroyed) return [];
+      if (!newBlocks.length || destroyed || version3 !== editVersion) return [];
       if (page.id !== targetPageId) throw new Error(t("\u5DF2\u5207\u6362\u7B14\u8BB0\u9875\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u5185\u5BB9\u7684\u843D\u70B9"));
       const needed = Math.max(...newBlocks.map((block2) => block2.y + block2.height)) + 40;
       const height = page.background ? page.height : Math.max(page.height, Math.min(MAX_SIDE, needed));
@@ -69566,19 +70376,20 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (mode === "select") {
         if (block2) {
           selectBlock(block2.id);
+          if (!editing) return;
           const moving = event.target.closest("[data-move]");
           const resizing = event.target.closest("[data-resize]");
           if (!moving && !resizing) return;
           beginGesture(event, {
             tool: moving ? "move" : "resize",
             origin: point,
-            block: { ...block2, y: blockGeometry(block2).y },
+            block: { ...block2, ...blockGeometry(block2) },
             node: item
           });
           return;
         }
         selectBlock(null);
-        nextInsertion = point;
+        if (editing) nextInsertion = point;
         return;
       }
       if (mode === "text") {
@@ -69701,10 +70512,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (!direction) return;
       event.preventDefault();
       const amount = event.shiftKey ? 12 : 2;
+      const box = blockBounds.get(id2);
       const blocks = page.blocks.map((block2) => block2.id === id2 ? {
         ...block2,
+        ...box,
         x: clamp(block2.x + direction[0] * amount, 0, Math.max(0, page.width - block2.width)),
-        y: clamp(blockGeometry(block2).y + direction[1] * amount, 0, Math.max(0, paperHeight - block2.height)),
+        y: clamp((box?.y ?? block2.y) + direction[1] * amount, 0, Math.max(0, paperHeight - (box?.height ?? block2.height))),
         placement: "fixed"
       } : block2);
       changeBlocks(blocks);
@@ -69727,18 +70540,25 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         replacePage({ ...page, blocks, strokes });
       }
     }
-    function selectedText() {
+    function selectedExcerpt() {
       const active2 = doc.activeElement;
       if (active2?.matches(".nl-paper-markdown-source, .nl-paper-formula-source") && objects.contains(active2) && active2.selectionStart !== active2.selectionEnd) {
-        return active2.value.slice(active2.selectionStart, active2.selectionEnd).trim();
+        const text4 = active2.value.slice(active2.selectionStart, active2.selectionEnd).trim();
+        return text4 ? { text: text4, blockId: active2.closest(".nl-paper-block").dataset.id } : null;
       }
       const selection = win.getSelection();
-      if (!selection || selection.isCollapsed || !selection.rangeCount) return "";
+      if (!selection || selection.isCollapsed || !selection.rangeCount) return null;
       const range2 = selection.getRangeAt(0);
-      if (!objects.contains(range2.startContainer) || !objects.contains(range2.endContainer)) return "";
+      if (!objects.contains(range2.startContainer) || !objects.contains(range2.endContainer)) return null;
+      const blockAt = (node) => (node.nodeType === 1 ? node : node.parentElement)?.closest(".nl-paper-block");
+      const start2 = blockAt(range2.startContainer);
+      const blockId = start2 === blockAt(range2.endContainer) ? start2?.dataset.id : void 0;
       const selected = range2.cloneContents();
       const formulas = selected.querySelectorAll(PAPER_FORMULA + ", math");
-      if (!formulas.length) return selection.toString().trim();
+      if (!formulas.length) {
+        const text4 = selection.toString().trim();
+        return text4 ? { text: text4, blockId } : null;
+      }
       for (const equation2 of formulas) {
         const source = formulaSource(equation2);
         if (source !== null) {
@@ -69751,7 +70571,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           equation2.replaceWith(doc.createTextNode(multiline ? "$$" + latex + "$$" : "\\(" + latex + "\\)"));
         }
       }
-      return paperSourceText(selected).trim();
+      const text3 = paperSourceText(selected).trim();
+      return text3 ? { text: text3, blockId } : null;
     }
     function noteSource() {
       return {
@@ -69762,12 +70583,16 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         pageNumber: page.background?.pageNumber
       };
     }
-    function cardMaterial(card) {
+    function noteTarget(blockId) {
+      return { pageId: page.id, ...blockId ? { blockId } : {} };
+    }
+    function cardMaterial(card, blockId) {
       const data = twoCard(card);
       return {
         kind: "text",
         text: twoCardMarkdown(data, t),
         source: noteSource(),
+        noteTarget: noteTarget(blockId),
         editableDraft: true,
         suggestedQuestion: data.question.trim() ? "" : t("\u4E3A\u4EC0\u4E48\u4E24\u79CD\u62BD\u6837\u89C4\u5219\u7684\u8054\u5408\u5206\u5E03\u4E0D\u540C\uFF1F")
       };
@@ -69822,12 +70647,26 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     function renderText(ctx, node, origin, bounds) {
       if (!node) return;
-      for (const part of node.querySelectorAll(".nl-note-figure, .nl-figure-control, .nl-figure-detail, .nl-figure-graph .nl-card-track, .nl-figure-graph .nl-card-fill")) {
+      for (const figure of node.querySelectorAll(".nl-note-figure")) paintBackground(ctx, figure, origin, bounds);
+      for (const drawing of node.querySelectorAll(FIGURE_CANVAS)) {
+        const rect = lineRect(drawing.getBoundingClientRect(), origin, scale2);
+        if (rect.width > 0 && rect.height > 0 && intersects(rect, bounds)) {
+          ctx.drawImage(drawing, rect.x, rect.y, rect.width, rect.height);
+        }
+      }
+      for (const part of node.querySelectorAll(".nl-figure-control, .nl-figure-detail, .nl-figure-graph .nl-card-track, .nl-figure-graph .nl-card-fill, .nl-plot-key")) {
         paintBackground(ctx, part, origin, bounds);
       }
       for (const cell of node.querySelectorAll('td, th, input[type="checkbox"]')) {
         const rect = lineRect(cell.getBoundingClientRect(), origin, scale2);
         if (!intersects(rect, bounds)) continue;
+        if (cell.tagName !== "INPUT" && node.classList.contains("nl-paper-prose")) {
+          const style = win.getComputedStyle(cell);
+          const border = parseFloat(style.borderBottomWidth);
+          ctx.fillStyle = style.borderBottomColor;
+          ctx.fillRect(rect.x, rect.y + rect.height - border, rect.width, border);
+          continue;
+        }
         ctx.lineWidth = 1;
         ctx.strokeStyle = "#788b9e";
         ctx.strokeRect(rect.x, rect.y, rect.width, rect.height);
@@ -69905,6 +70744,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       await Promise.all(imageNodes.map((image2) => image2.decode?.().catch(() => {
       })));
       if (destroyed || target !== page) throw new Error(t("\u7EB8\u9762\u5DF2\u53D8\u66F4\uFF0C\u8BF7\u91CD\u65B0\u622A\u53D6\u5F53\u524D\u9009\u533A"));
+      redrawFigureCanvases(objects);
       const factor = Math.min(2, 4096 / Math.max(bounds.width, bounds.height));
       const canvas = element3(doc, "canvas");
       canvas.width = Math.max(1, Math.ceil(bounds.width * factor));
@@ -69912,7 +70752,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error(t("\u5F53\u524D\u5E94\u7528\u65E0\u6CD5\u751F\u6210\u753B\u5E03\u56FE\u7247"));
       ctx.setTransform(factor, 0, 0, factor, -bounds.x * factor, -bounds.y * factor);
-      ctx.fillStyle = "#fffef9";
+      ctx.fillStyle = win.getComputedStyle(sheet).backgroundColor;
       ctx.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
       if (clip2?.length > 2) {
         ctx.beginPath();
@@ -69954,9 +70794,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     async function captureSelection() {
       if (destroyed) return [];
       flushEdits();
-      const text3 = selectedText();
+      const excerpt = mode === "lasso" ? null : selectedExcerpt();
       const source = noteSource();
-      if (text3) return [{ kind: "text", text: text3, source }];
+      if (excerpt) return [{ kind: "text", text: excerpt.text, source, noteTarget: noteTarget(excerpt.blockId) }];
       if (polygon.length > 2) {
         const clip2 = [...polygon];
         const bounds = selectionBounds(clip2, page.width, paperHeight);
@@ -69967,13 +70807,23 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           blob,
           dataUrl: await readData(blob, win),
           name: t("\u7B14\u8BB0\u9009\u533A.png"),
-          source: { ...source, region: bounds }
+          source: { ...source, region: bounds },
+          noteTarget: noteTarget()
         }];
       }
       const block2 = page.blocks.find((candidate) => candidate.id === currentId);
-      if (block2?.kind === "card" && block2.card?.type === TWO_CARD) return [cardMaterial(block2.card)];
+      if (block2?.kind === "card" && block2.card?.type === TWO_CARD) {
+        return [cardMaterial(cardViews.get(block2.id) ?? block2.card, block2.id)];
+      }
       if (block2?.kind === "text" && block2.text?.trim()) {
-        return [{ kind: "text", text: block2.text, html: block2.html, markdown: block2.markdown, source: block2.source ?? source }];
+        return [{
+          kind: "text",
+          text: block2.text,
+          html: block2.html,
+          markdown: block2.markdown,
+          source: block2.source ?? source,
+          noteTarget: noteTarget(block2.id)
+        }];
       }
       if (block2?.kind === "image" && block2.dataUrl) {
         return [{
@@ -69981,7 +70831,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           blob: imageBlob(block2.dataUrl, win),
           dataUrl: block2.dataUrl,
           name: block2.name,
-          source: block2.source ?? source
+          source: block2.source ?? source,
+          noteTarget: noteTarget(block2.id)
         }];
       }
       return [];
@@ -69996,11 +70847,55 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (fitContent()) resize();
       return renderPng({ x: 0, y: 0, width: page.width, height: paperHeight });
     }
+    async function reviewPage({ part = 1, image: image2 = true, css }) {
+      await backgroundPending;
+      await doc.fonts?.ready;
+      if (fitContent()) resize();
+      else redrawFigureCanvases(objects);
+      const slice = paperReviewSlice(page.width, paperHeight, part);
+      const supplemental = /* @__PURE__ */ new Map();
+      for (const block2 of page.blocks) {
+        const rich = blockNodes.get(block2.id)?.querySelector(".nl-paper-edit:not(.nl-paper-markdown-preview)");
+        if (!rich || !block2.markdown) continue;
+        const template = element3(doc, "template");
+        template.innerHTML = renderPaperMarkdown(block2.markdown, block2.layout);
+        supplemental.set(block2.id, template.content);
+      }
+      const review = inspectPaper(sheet, slice, supplemental);
+      let blob;
+      if (image2 && part <= slice.partCount) {
+        try {
+          blob = await capturePaperView(sheet, css, slice, page.strokes.length ? ink : null);
+        } catch {
+        }
+      }
+      return { blob, part, partCount: slice.partCount, review };
+    }
+    function setEditing(enabled) {
+      if (destroyed || editing === enabled) return;
+      if (editing) {
+        if (objects.contains(doc.activeElement)) doc.activeElement.blur();
+        flushEdits();
+      }
+      cancelGesture();
+      editing = enabled;
+      editVersion++;
+      mode = "select";
+      currentId = null;
+      polygon = [];
+      nextInsertion = void 0;
+      showFormat = false;
+      linkBox.hidden = true;
+      linkSelection = null;
+      shapes.open = false;
+      render3();
+    }
     function setPage(next) {
       if (!next || destroyed || next === page) return;
       flushEdits();
       cancelGesture();
       const sameDocument = next.id === page.id && next.blocks === page.blocks && next.strokes === page.strokes;
+      const differentPage = next.id !== page.id;
       page = normalizedPage(next);
       if (sameDocument) {
         refreshBackground();
@@ -70013,14 +70908,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       nextInsertion = void 0;
       currentId = null;
       polygon = [];
-      viewport.scrollTo?.(0, 0);
+      if (differentPage) viewport.scrollTo?.(0, 0);
       render3();
     }
     function keyDown(event) {
       const target = event.target;
       if (target.closest?.('input, textarea, [contenteditable="true"]')) return;
       const key = event.key.toLowerCase();
-      if (event.ctrlKey || event.metaKey) {
+      if (editing && (event.ctrlKey || event.metaKey)) {
         if (key === "z") {
           event.preventDefault();
           if (event.shiftKey) redo();
@@ -70029,12 +70924,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           event.preventDefault();
           redo();
         }
-      } else if (key === "delete" && (currentId || polygon.length > 2)) {
+      } else if (editing && key === "delete" && (currentId || polygon.length > 2)) {
         event.preventDefault();
         removeSelected();
       } else if (key === "escape") {
-        cancelGesture();
-        selectBlock(null);
+        if (!editing && mode === "lasso") selectTool("select");
+        else {
+          cancelGesture();
+          selectBlock(null);
+        }
       }
     }
     color.addEventListener("input", () => {
@@ -70058,13 +70956,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     sheet.addEventListener("pointercancel", cancelGesture, listener);
     sheet.addEventListener("lostpointercapture", cancelGesture, listener);
     sheet.addEventListener("dragover", (event) => {
-      if (Array.from(event.dataTransfer?.types ?? []).includes("Files")) event.preventDefault();
+      if (!Array.from(event.dataTransfer?.types ?? []).includes("Files")) return;
+      event.preventDefault();
+      if (!editing) event.dataTransfer.dropEffect = "none";
     }, listener);
     sheet.addEventListener("drop", (event) => {
       const files = Array.from(event.dataTransfer?.files ?? []);
       if (!files.length) return;
       event.preventDefault();
-      insertFiles(files, pointFor(event)).catch(report);
+      if (editing) insertFiles(files, pointFor(event)).catch(report);
     }, listener);
     container.addEventListener("keydown", keyDown, listener);
     doc.addEventListener("selectionchange", updateControls, listener);
@@ -70076,9 +70976,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     render3();
     return {
       setPage,
+      setEditing,
       insert,
       captureSelection,
       exportPage,
+      reviewPage,
       matchesPaper,
       pointFromEvent: pointFor,
       isInteracting() {
@@ -70105,7 +71007,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
     };
   }
-  async function exportPaperPage(doc, page) {
+  async function withOffscreenPaper(doc, page, render3) {
     const scratch = element3(doc, "div", "nl-paper-export");
     scratch.setAttribute("aria-hidden", "true");
     scratch.inert = true;
@@ -70118,13 +71020,19 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       pointerEvents: "none"
     });
     doc.body.append(scratch);
-    const editor = mountPaper(scratch, { page });
+    const editor = mountPaper(scratch, { page, editable: false });
     try {
-      return await editor.exportPage();
+      return await render3(editor);
     } finally {
       editor.destroy();
       scratch.remove();
     }
+  }
+  function exportPaperPage(doc, page) {
+    return withOffscreenPaper(doc, page, (editor) => editor.exportPage());
+  }
+  function reviewPaperPage(doc, page, options) {
+    return withOffscreenPaper(doc, page, (editor) => editor.reviewPage(options));
   }
 
   // lib/notebook-view.js
@@ -70133,6 +71041,17 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var notebookRoot = (title, notebookId = id()) => ({ id: notebookId, title });
   var sectionRoot = (title, notebookId, kind = "section", parentId = null) => ({ id: id(), notebookId, title, parentId, kind });
   var blank = (sectionId, title, parentId = null) => ({ id: id(), sectionId, title, parentId, tags: [], blocks: [], strokes: [] });
+  function* treeRows(entries, maxDepth) {
+    const children = Map.groupBy(entries, (item) => item.parentId ?? null);
+    function* visit(parentId, depth) {
+      if (depth > maxDepth) return;
+      for (const item of children.get(parentId) ?? []) {
+        yield { item, depth };
+        yield* visit(item.id, depth + 1);
+      }
+    }
+    yield* visit(null, 0);
+  }
   function mountNotebook(root, { library, preview, getPending, setPending, openSource, openWeb, subscribePending, startupPageId, onPageChange }) {
     root.classList.add("ntl-notebook");
     const view = root.ownerDocument.defaultView;
@@ -70143,10 +71062,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const body = element2("section", { className: "ntl-document" });
     const titlebar = element2("div", { className: "ntl-pagebar" });
     const paperRoot = element2("div", { className: "ntl-paper-root" });
+    const pageTurns = element2("nav", { className: "ntl-page-turns", "aria-label": t("\u9605\u8BFB\u7FFB\u9875"), hidden: "" });
     const placement = element2("div", { className: "ntl-placement", hidden: "" });
     const status = element2("div", { className: "ntl-status", role: "status", "aria-atomic": "true" });
     const paperControls = element2("div", { className: "ntl-paper-controls" });
-    const footer = element2("footer", { className: "ntl-workspace-footer" }, status, paperControls);
+    const footerControls = element2("div", { className: "ntl-footer-controls" }, pageTurns, paperControls);
+    const footer = element2("footer", { className: "ntl-workspace-footer" }, status, footerControls);
     const navigationToggle = button2(element2("span", { "aria-hidden": "true", className: "ntl-icon-library" }), () => {
       setLibraryVisible(navigation.hidden);
       if (!compact) wideLibraryVisible = !navigation.hidden;
@@ -70167,6 +71088,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     body.append(titlebar, placement, paperRoot);
     root.replaceChildren(toolbar, grid, footer);
     let notebookId, sectionId, pageId, paper, mountedPage;
+    let editing = false;
     let compact;
     let wideLibraryVisible = true;
     let query = "";
@@ -70176,10 +71098,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     let applying = false;
     let busy = "";
     function setLibraryVisible(visible) {
-      const hidesFocus = !visible && navigation.contains(document.activeElement) || compact && visible && body.contains(document.activeElement);
+      const focused = document.activeElement;
+      const hidesFocus = !visible && navigation.contains(focused) || compact && visible && (body.contains(focused) || footerControls.contains(focused));
       navigation.hidden = !visible;
       body.hidden = Boolean(compact && visible);
-      paperControls.hidden = body.hidden;
+      footerControls.hidden = body.hidden;
       root.dataset.library = visible ? "open" : "closed";
       navigationToggle.setAttribute("aria-expanded", String(visible));
       if (hidesFocus) navigationToggle.focus({ preventScroll: true });
@@ -70363,35 +71286,30 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         if (!matching.length) container.append(element2("p", { className: "ntl-muted" }, t("\u6CA1\u6709\u5339\u914D\u9875\u9762\u3002")));
         return;
       }
-      const pages = Map.groupBy(active(library.data.pages).filter((page) => page.sectionId === sectionId), (page) => page.parentId ?? null);
-      function add(parentId, depth = 0) {
-        if (depth > 10) return;
-        for (const page of pages.get(parentId) ?? []) {
-          const title = element2("span", { className: "ntl-row-title", dir: "auto" }, page.title);
-          const row = button2(title, () => select(page), { className: "ntl-tree ntl-page-row", "data-ntl-nav-key": `page:${page.id}`, "aria-current": page.id === pageId ? "page" : null, draggable: "true", title: page.title });
-          row.style.setProperty("--ntl-indent", `${Math.min(depth, 5) * 12}px`);
-          row.addEventListener("dragstart", (event) => {
-            dragId = page.id;
-            event.dataTransfer.setData("text/plain", page.id);
-            event.dataTransfer.effectAllowed = "move";
-          });
-          row.addEventListener("dragend", () => {
-            dragId = void 0;
-          });
-          row.addEventListener("dragover", (event) => {
-            if (dragId && dragId !== page.id) event.preventDefault();
-          });
-          row.addEventListener("drop", run((event) => {
-            if (!dragId || dragId === page.id) return;
-            event.preventDefault();
-            library.edit((state) => movePage(state, dragId, { sectionId, parentId: page.parentId, beforeId: page.id }), root);
-            dragId = void 0;
-          }));
-          container.append(row);
-          add(page.id, depth + 1);
-        }
+      const pages = active(library.data.pages).filter((page) => page.sectionId === sectionId);
+      for (const { item: page, depth } of treeRows(pages, 10)) {
+        const title = element2("span", { className: "ntl-row-title", dir: "auto" }, page.title);
+        const row = button2(title, () => select(page), { className: "ntl-tree ntl-page-row", "data-ntl-nav-key": `page:${page.id}`, "aria-current": page.id === pageId ? "page" : null, draggable: "true", title: page.title });
+        row.style.setProperty("--ntl-indent", `${Math.min(depth, 5) * 12}px`);
+        row.addEventListener("dragstart", (event) => {
+          dragId = page.id;
+          event.dataTransfer.setData("text/plain", page.id);
+          event.dataTransfer.effectAllowed = "move";
+        });
+        row.addEventListener("dragend", () => {
+          dragId = void 0;
+        });
+        row.addEventListener("dragover", (event) => {
+          if (dragId && dragId !== page.id) event.preventDefault();
+        });
+        row.addEventListener("drop", run((event) => {
+          if (!dragId || dragId === page.id) return;
+          event.preventDefault();
+          library.edit((state) => movePage(state, dragId, { sectionId, parentId: page.parentId, beforeId: page.id }), root);
+          dragId = void 0;
+        }));
+        container.append(row);
       }
-      add(null);
     }
     function renderNavigation() {
       const data = library.data;
@@ -70418,23 +71336,18 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       });
       const sectionControls = [];
       const sections = active(data.sections).filter((entry) => entry.notebookId === notebookId);
-      function addSections(parent = null, depth = 0) {
-        if (depth > 8) return;
-        for (const section of sections.filter((item) => (item.parentId ?? null) === parent)) {
-          const title = element2("span", { className: "ntl-row-title", dir: "auto" }, section.title);
-          const row = button2(title, () => {
-            sectionId = section.id;
-            pageId = void 0;
-            reconcileSelection();
-            renderNavigation();
-            renderPage(true);
-          }, { className: "ntl-tree ntl-section-row", "data-ntl-nav-key": `section:${section.id}`, "data-kind": section.kind, "aria-current": section.id === sectionId ? "true" : null, title: section.title });
-          row.style.setProperty("--ntl-indent", `${Math.min(depth, 5) * 10}px`);
-          sectionControls.push(row);
-          addSections(section.id, depth + 1);
-        }
+      for (const { item: section, depth } of treeRows(sections, 8)) {
+        const title = element2("span", { className: "ntl-row-title", dir: "auto" }, section.title);
+        const row = button2(title, () => {
+          sectionId = section.id;
+          pageId = void 0;
+          reconcileSelection();
+          renderNavigation();
+          renderPage(true);
+        }, { className: "ntl-tree ntl-section-row", "data-ntl-nav-key": `section:${section.id}`, "data-kind": section.kind, "aria-current": section.id === sectionId ? "true" : null, title: section.title });
+        row.style.setProperty("--ntl-indent", `${Math.min(depth, 5) * 10}px`);
+        sectionControls.push(row);
       }
-      addSections();
       const currentSection = sections.find((item) => item.id === sectionId);
       const bookMenu = [[t("\u65B0\u5EFA\u7B14\u8BB0\u672C"), addNotebook], [t("\u65B0\u5EFA\u5206\u533A"), () => addSection("section", currentSection?.kind === "group" ? currentSection.id : null)], [t("\u65B0\u5EFA\u5206\u533A\u7EC4"), () => addSection("group", currentSection?.kind === "group" ? currentSection.id : null)]];
       if (book) bookMenu.push([t("\u91CD\u547D\u540D\u7B14\u8BB0\u672C"), () => rename("notebooks", book)], [t("\u56DE\u6536\u7B14\u8BB0\u672C"), () => trash("notebooks", book)]);
@@ -70471,28 +71384,23 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const list2 = getPending();
       if (!list2.length) return;
       placement.hidden = false;
-      placement.replaceChildren(
-        element2("span", { className: "ntl-placement-hint" }, t("\u70B9\u51FB\u7EB8\u9762\u653E\u7F6E {0} \u9879", list2.length)),
-        button2(t("\u8FFD\u52A0\u5230\u9875\u9762"), run(() => dropMaterials()), { className: "ntl-primary" }),
-        button2(t("\u53D6\u6D88"), () => setPending([]))
-      );
+      const hint = editing ? t("\u70B9\u51FB\u7EB8\u9762\u653E\u7F6E {0} \u9879", list2.length) : t("\u70B9\u300C\u7F16\u8F91\u300D\u540E\u53EF\u653E\u7F6E {0} \u9879\u6458\u5F55\u3002", list2.length);
+      placement.replaceChildren(element2("span", { className: "ntl-placement-hint" }, hint), ...editing ? [button2(t("\u8FFD\u52A0\u5230\u9875\u9762"), run(() => dropMaterials()), { className: "ntl-primary" })] : [], button2(t("\u53D6\u6D88"), () => setPending([])));
     }
     async function dropMaterials(point) {
       const materials = getPending();
-      if (!materials.length || !paper || applying) return;
+      if (!editing || !materials.length || !paper || applying) return;
       applying = true;
       const destination = paper;
       try {
-        const ready = await Promise.all(materials.map(async (item) => item.kind === "image" && !item.dataUrl && item.blob ? { ...item, dataUrl: await dataUrl(item.blob) } : item));
-        if (paper !== destination) return;
-        await destination.insert(ready, point);
-        setPending([]);
+        const placed = await destination.insert(materials, point);
+        if (placed.length) setPending(getPending().filter((item) => !materials.includes(item)));
       } finally {
         applying = false;
       }
     }
     const onPlace = run((event) => {
-      if (!getPending().length || !paper?.matchesPaper(event.target)) return;
+      if (!editing || !getPending().length || !paper?.matchesPaper(event.target)) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       return dropMaterials(paper.pointFromEvent(event));
@@ -70638,28 +71546,59 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         renderStatus();
       }
     };
-    function renderPage(force = false) {
-      onPageChange?.(pageId);
-      const page = selected();
-      if (!page) {
-        paper?.destroy();
-        paper = void 0;
-        mountedPage = void 0;
-        titlebar.replaceChildren();
-        paperRoot.replaceChildren(element2(
-          "div",
-          { className: "ntl-empty" },
-          element2("span", { className: "ntl-empty-sheet", "aria-hidden": "true" }),
-          element2("h2", {}, t("\u8FD9\u91CC\u8FD8\u6CA1\u6709\u9875\u9762")),
-          element2("p", {}, getPending().length ? t("\u65B0\u5EFA\u9875\u9762\u540E\u5373\u53EF\u653E\u7F6E\u6458\u5F55\u3002") : t("\u521B\u5EFA\u9875\u9762\uFF0C\u6216\u4ECE\u7F51\u9875\u548C PDF \u6458\u5F55\u5185\u5BB9\u3002"))
-        ));
-        placement.hidden = true;
-        return;
+    async function toggleEditing() {
+      if (!paper || !selected()) return;
+      editing = !editing;
+      paper.setEditing(editing);
+      renderPageBar(selected());
+      renderPageTurns(selected());
+      updatePlacement();
+      titlebar.querySelector(".ntl-mode-toggle").focus({ preventScroll: true });
+      if (!editing) await library.save();
+    }
+    function renderPageTurns(page) {
+      pageTurns.hidden = true;
+      pageTurns.replaceChildren();
+      if (!page || editing) return;
+      const { sections, pages } = library.data;
+      const bookSections = active(sections).filter((section) => section.notebookId === notebookId);
+      const bySection = Map.groupBy(active(pages), (item) => item.sectionId);
+      const ordered = [];
+      for (const { item: section } of treeRows(bookSections, 8)) {
+        if (section.kind === "group") continue;
+        for (const { item } of treeRows(bySection.get(section.id) ?? [], 10)) ordered.push(item);
       }
-      if (mountedPage === page.id && !force) return;
-      const actions = [
+      const index = ordered.findIndex((item) => item.id === page.id);
+      if (index < 0 || ordered.length < 2) return;
+      function turn(label3, arrow, direction, target) {
+        const content = element2(
+          "span",
+          { className: "ntl-page-turn-label" },
+          element2("span", { className: "ntl-page-turn-arrow", "aria-hidden": "true" }, arrow),
+          element2("span", { className: "ntl-page-turn-text" }, label3)
+        );
+        return button2(content, () => {
+          select(target);
+          titlebar.querySelector("h2")?.focus({ preventScroll: true });
+        }, {
+          className: "ntl-page-turn",
+          "data-direction": direction,
+          "aria-label": label3,
+          title: target?.title,
+          disabled: !target
+        });
+      }
+      pageTurns.append(
+        turn(t("\u4E0A\u4E00\u9875"), "\u2039", "previous", ordered[index - 1]),
+        turn(t("\u4E0B\u4E00\u9875"), "\u203A", "next", ordered[index + 1])
+      );
+      pageTurns.hidden = false;
+    }
+    function renderPageBar(page) {
+      const actions = editing ? [
         [t("\u63D2\u5165\u4E24\u5F20\u5361\u7247"), () => paper.insert({ kind: "card", card: twoCard() })],
-        [t("\u63D2\u5165\u53EF\u70B9\u51FB\u6D41\u7A0B\u56FE"), () => paper.insert({ kind: "text", layout: "auto", markdown: sampleFigureMarkdown("flow") })],
+        [t("\u63D2\u5165\u53EF\u70B9\u51FB\u6D41\u7A0B\u56FE"), () => paper.insert({ kind: "text", layout: "auto", markdown: sampleFigureMarkdown("diagram") })],
+        [t("\u63D2\u5165\u79D1\u7814\u56FE"), () => paper.insert({ kind: "text", layout: "auto", markdown: sampleFigureMarkdown("plot") })],
         [t("\u63D2\u5165\u4EA4\u4E92\u6761\u5F62\u56FE"), () => paper.insert({ kind: "text", layout: "auto", markdown: sampleFigureMarkdown("bar") })],
         [t("\u91CD\u547D\u540D"), () => rename("pages", page)],
         [t("\u65B0\u5EFA\u5B50\u9875"), () => addPage(page.id)],
@@ -70688,14 +71627,16 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         }],
         [t("\u8BC6\u522B\u56FE\u7247\u6216\u626B\u63CF\u9875\u6587\u5B57"), () => ocr(page)],
         [t("\u9875\u9762\u5386\u53F2"), () => history(page)],
+        [t("\u79FB\u5230\u56DE\u6536\u7AD9"), () => trash("pages", page)]
+      ] : [];
+      actions.push(
         [t("\u5BFC\u51FA\u6B64\u9875 PDF"), () => exportPdf([selected()], page.title)],
         [t("\u5BFC\u51FA\u5206\u533A PDF"), () => exportPdf(active(library.data.pages).filter((item) => item.sectionId === page.sectionId), library.data.sections.find((item) => item.id === page.sectionId)?.title ?? t("\u7B14\u8BB0"))],
-        [t("\u5BFC\u51FA Markdown"), () => exportMarkdown(selected())],
-        [t("\u79FB\u5230\u56DE\u6536\u7AD9"), () => trash("pages", page)]
-      ];
+        [t("\u5BFC\u51FA Markdown"), () => exportMarkdown(selected())]
+      );
       if (page.background?.text) actions.unshift([t("\u9009\u53D6 PDF \u672C\u9875\u6587\u5B57"), async () => {
         const selection = await openDialog(t("\u9009\u53D6 PDF \u672C\u9875\u6587\u5B57"), ({ body: content, actions: actions2, leave }) => {
-          const input = element2("textarea", { rows: 12, value: page.background.text, "aria-label": t("PDF \u672C\u9875\u6587\u5B57") });
+          const input = element2("textarea", { rows: 12, value: page.background.text, readonly: "", "aria-label": t("PDF \u672C\u9875\u6587\u5B57") });
           content.append(input);
           actions2.append(button2(t("\u53D6\u6D88"), () => leave()), button2(t("\u9884\u89C8\u9009\u533A"), () => {
             const text3 = input.value.slice(input.selectionStart, input.selectionEnd).trim();
@@ -70703,10 +71644,22 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
             else toast(t("\u8BF7\u5148\u9009\u4E2D\u8981\u5F15\u7528\u7684\u6587\u5B57\u3002"), true);
           }, { className: "ntl-primary" }));
         });
-        if (selection && alive) preview([{ kind: "text", text: selection, source: page.background.source }], "context");
+        if (selection && alive) preview([{
+          kind: "text",
+          text: selection,
+          source: page.background.source,
+          noteTarget: { pageId: page.id }
+        }], "context");
       }]);
       const section = library.data.sections.find((item) => item.id === page.sectionId);
       const tags = (page.tags ?? []).map((tag) => element2("span", { className: "ntl-tag", title: tag, dir: "auto" }, tag));
+      const modeLabel = editing ? t("\u5B8C\u6210\u7F16\u8F91") : t("\u7F16\u8F91\u7B14\u8BB0");
+      const toggle = button2(editing ? t("\u5B8C\u6210") : t("\u7F16\u8F91"), run(toggleEditing), {
+        className: "ntl-mode-toggle",
+        "aria-label": modeLabel,
+        title: modeLabel,
+        "data-editing": editing ? "" : null
+      });
       titlebar.replaceChildren(
         element2(
           "div",
@@ -70715,13 +71668,37 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           element2("h2", { title: page.title, dir: "auto", tabindex: "-1" }, page.title),
           tags.length ? element2("div", { className: "ntl-page-tags" }, ...tags) : null
         ),
-        menu(t("\u9875\u9762\u64CD\u4F5C"), actions, "ntl-page-menu")
+        element2("div", { className: "ntl-page-actions" }, toggle, menu(t("\u9875\u9762\u64CD\u4F5C"), actions, "ntl-page-menu"))
       );
+    }
+    function renderPage(force = false) {
+      onPageChange?.(pageId);
+      const page = selected();
+      if (!page) {
+        paper?.destroy();
+        paper = void 0;
+        mountedPage = void 0;
+        editing = false;
+        titlebar.replaceChildren();
+        renderPageTurns();
+        paperRoot.replaceChildren(element2(
+          "div",
+          { className: "ntl-empty" },
+          element2("span", { className: "ntl-empty-sheet", "aria-hidden": "true" }),
+          element2("h2", {}, t("\u8FD9\u91CC\u8FD8\u6CA1\u6709\u9875\u9762")),
+          element2("p", {}, getPending().length ? t("\u65B0\u5EFA\u9875\u9762\u540E\u5373\u53EF\u653E\u7F6E\u6458\u5F55\u3002") : t("\u521B\u5EFA\u9875\u9762\uFF0C\u6216\u4ECE\u7F51\u9875\u548C PDF \u6458\u5F55\u5185\u5BB9\u3002"))
+        ));
+        placement.hidden = true;
+        return;
+      }
+      if (mountedPage === page.id && !force) return;
       if (mountedPage !== page.id) {
         paper?.destroy();
+        editing = false;
         paper = mountPaper(paperRoot, {
           page,
           controlsRoot: paperControls,
+          editable: editing,
           onChange(next) {
             try {
               savePage(next);
@@ -70747,6 +71724,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         });
         mountedPage = page.id;
       } else paper.setPage(page);
+      const restoreModeFocus = document.activeElement?.classList.contains("ntl-mode-toggle") && titlebar.contains(document.activeElement);
+      renderPageBar(page);
+      renderPageTurns(page);
+      if (restoreModeFocus) titlebar.querySelector(".ntl-mode-toggle").focus({ preventScroll: true });
       updatePlacement();
     }
     function renderStatus(update = {}) {
@@ -70836,7 +71817,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   }
 
   // lib/note-preview-client.js
-  function connectNotePreviews(document2, mounted) {
+  function connectNotePreviews(document2, mounted, css) {
     let disconnect;
     function connect() {
       disconnect?.();
@@ -70858,12 +71839,19 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           const job = await response.json();
           if (!job || signal.aborted) return;
           const result = new URLSearchParams({ session, id: job.id });
-          let blob;
+          let body;
           try {
-            blob = await exportPaperPage(document2, job.page);
+            const { blob, ...metadata } = await reviewPaperPage(document2, job.page, {
+              part: job.part,
+              image: job.image,
+              css
+            });
+            body = new FormData();
+            body.set("metadata", JSON.stringify(metadata));
+            if (blob) body.set("image", blob, "note-preview.png");
           } catch {
           }
-          if (!signal.aborted) await fetchPreview("preview-result", result, { method: "POST", body: blob });
+          if (!signal.aborted) await fetchPreview("preview-result", result, { method: "POST", body });
         } catch {
         } finally {
           if (!signal.aborted) timer = setTimeout(poll, 2e3);
@@ -70902,10 +71890,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   }
 
   // lib/paper.css
-  var paper_default = '.nl-paper {\n  --nl-paper-ink: #26394f;\n  --nl-paper-page: #fffef9;\n  --nl-paper-faint: #e0e7ef;\n  --nl-paper-blue: #245fa2;\n  --nl-paper-mat: var(--ntl-mat, #edf1f5);\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n  background: var(--nl-paper-mat);\n  color: var(--ntl-ink, var(--nl-paper-ink));\n  font: 13px/1.45 var(--ntl-font, system-ui, "Microsoft YaHei", sans-serif);\n}\n\n.nl-paper *, .nl-paper *::before, .nl-paper *::after { box-sizing: border-box; }\n.nl-paper [hidden] { display: none; }\n\n.nl-paper-toolbar, .nl-paper-format, .nl-paper-pen, .nl-paper-link-form {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 3px 7px;\n  padding: 5px 9px;\n  background: var(--ntl-surface, #fff);\n  border-bottom: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n\n.nl-paper-toolbar { position: relative; z-index: 5; justify-content: space-between; }\n.nl-paper-format, .nl-paper-pen, .nl-paper-link-form { background: var(--ntl-rail, #f8fafc); }\n\n.nl-paper-tools, .nl-paper-actions, .nl-paper-zoom {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 2px;\n  min-width: 0;\n}\n\n.nl-paper-toolbar .nl-paper-shapes > summary,\n.nl-paper-button {\n  min-width: 27px;\n  min-height: 28px;\n  padding: 3px 5px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n}\n\n.nl-paper-button:hover {\n  background: var(--ntl-hover, #edf3fb);\n}\n\n.nl-paper-shapes[open] > summary,\n.nl-paper-shapes > summary[data-active="true"],\n.nl-paper-button:is([aria-pressed="true"], [aria-expanded="true"]) {\n  background: var(--ntl-tint, #e7f1fe);\n  color: var(--ntl-ink, var(--nl-paper-blue));\n  font-weight: 600;\n}\n\n.nl-paper-shapes > summary::after { width: 5px; height: 5px; }\n.nl-paper-shapes .ntl-menu-items { min-width: 94px; }\n\n.nl-paper-history { font-size: 16px; line-height: 1; }\n\n.nl-paper-delete {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n}\n\n.nl-paper-delete::before {\n  width: 9px;\n  height: 10px;\n  margin-top: 3px;\n  border: 1px solid currentColor;\n  border-radius: 0 0 2px 2px;\n  content: "";\n}\n\n.nl-paper-delete::after {\n  position: absolute;\n  inset-block-start: 7px;\n  width: 12px;\n  height: 1px;\n  background: currentColor;\n  content: "";\n}\n\n.nl-paper-ask:not(:disabled) {\n  padding-inline: 7px;\n  background: var(--ntl-fill, #245fa2);\n  color: var(--ntl-on-accent, #fff);\n  font-weight: 600;\n}\n\n.nl-paper-ask:not(:disabled):hover { background: var(--ntl-fill-hover, #184d92); }\n\n.nl-paper-button:disabled { opacity: .46; cursor: default; }\n.nl-paper-button:disabled:hover { background: transparent; }\n\n.nl-paper-button:focus-visible, .nl-paper :is(input, summary, .nl-paper-move, .nl-paper-resize):focus-visible {\n  outline: 2px solid var(--ntl-accent, var(--nl-paper-blue));\n  outline-offset: 1px;\n}\n\n.nl-paper-color {\n  width: 24px;\n  height: 24px;\n  padding: 2px;\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  background: var(--ntl-surface, #fff);\n}\n\n.nl-paper-size { width: 50px; accent-color: var(--ntl-accent, var(--nl-paper-blue)); }\n\n.nl-paper-link-form input {\n  min-width: 0;\n  color: inherit;\n  background: var(--ntl-surface, #fff);\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  padding: 5px 7px;\n  font: inherit;\n}\n\n.nl-paper-viewport {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 18px;\n}\n\n.nl-paper-sheet-frame {\n  position: relative;\n  margin-inline: auto;\n  overflow: hidden;\n  box-shadow: 0 0 0 1px #5a6a8126, 0 3px 10px #23344e14;\n}\n\n@container (max-width: 450px) {\n  .nl-paper-toolbar { padding-inline: 5px; gap: 2px 6px; }\n  .nl-paper-viewport { padding: 11px; }\n}\n.nl-paper-sheet {\n  position: relative;\n  isolation: isolate;\n  transform-origin: top left;\n  background: var(--nl-paper-page);\n  color: var(--nl-paper-ink);\n  overflow: hidden;\n}\n.nl-paper-sheet[data-tool="text"] { cursor: text; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) {\n  cursor: crosshair;\n  touch-action: none;\n  user-select: none;\n}\n.nl-paper-background, .nl-paper-ink, .nl-paper-objects, .nl-paper-selection {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.nl-paper-background {\n  object-fit: fill;\n  pointer-events: none;\n  user-select: none;\n}\n.nl-paper-ink, .nl-paper-selection { pointer-events: none; }\n.nl-paper-objects { z-index: 1; }\n.nl-paper-ink { z-index: 2; }\n.nl-paper-selection { z-index: 3; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-objects { pointer-events: none; }\n.nl-paper-block {\n  position: absolute;\n  border: 1px solid transparent;\n  min-width: 0;\n  color: var(--nl-paper-ink);\n}\n.nl-paper-block:is(:hover, :focus-within, .is-selected) { border-color: #94b3d9; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-block { border-color: transparent; }\n.nl-paper-edit {\n  outline: none;\n  min-height: 38px;\n  padding: 6px 8px;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  overflow-x: auto;\n  font: 18px/1.5 system-ui, "Microsoft YaHei", sans-serif;\n}\n.nl-paper-edit h2, .nl-paper-edit h3 { margin-block: 0.25em; font-weight: 700; line-height: 1.25; }\n.nl-paper-edit h2 { font-size: 1.35em; }\n.nl-paper-edit h3 { font-size: 1.15em; }\n.nl-paper-edit p { margin-block: 0.2em; }\n.nl-paper-edit ol, .nl-paper-edit ul { margin-block: 0.2em; padding-left: 1.45em; }\n.nl-paper-edit ol { list-style: decimal outside; }\n.nl-paper-edit ul { list-style: disc outside; }\n.nl-paper-edit a, .nl-paper-reference:is(a, button) { color: var(--nl-paper-blue); text-decoration: underline; }\n.nl-paper-edit table { border-collapse: collapse; max-width: 100%; }\n.nl-paper-edit th, .nl-paper-edit td {\n  min-width: 5em;\n  overflow-wrap: break-word;\n  padding: 3px 7px;\n  border: 1px solid #a2b4c7;\n}\n.nl-paper-edit th { font-weight: 700; }\n.nl-paper-edit input[type="checkbox"] { accent-color: var(--nl-paper-blue); cursor: pointer; }\n.nl-note-original {\n  padding: 4px 8px;\n  color: #526174;\n  font-size: 14px;\n}\n.nl-note-original summary { cursor: pointer; }\n.nl-note-original p {\n  max-height: 11em;\n  margin: .35em 0 0;\n  overflow: auto;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.nl-two-card {\n  display: grid;\n  gap: 8px;\n  padding: 13px 15px;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n  font-size: 18px;\n}\n.nl-two-card h3 { margin: 0; font-size: 1.18em; }\n.nl-two-card p { margin: 0; }\n.nl-card-description, .nl-card-explanation { color: #526174; font-size: .9em; }\n.nl-card-rules { display: flex; gap: 5px; flex-wrap: wrap; }\n.nl-two-card .nl-paper-button { font-size: .9em; border-color: #c8d7e5; }\n.nl-two-card .nl-paper-button[aria-pressed="true"] { background: #dceaf9; color: #173e70; }\n.nl-card-graph { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }\n.nl-card-row { display: grid; grid-template-columns: 2em minmax(0, 1fr) 3em; gap: 8px; align-items: center; }\n.nl-card-percent { text-align: end; }\n.nl-card-track { display: block; height: .56em; border-radius: 4px; background: #e0e8f0; }\n.nl-card-fill { display: block; height: 100%; border-radius: inherit; background: #346bab; }\n.nl-card-field { display: grid; gap: 3px; font-size: .9em; font-weight: 600; }\n.nl-card-field textarea {\n  width: 100%;\n  min-width: 0;\n  padding: 3px 6px;\n  border: 1px solid #c8d7e5;\n  border-radius: 4px;\n  background: #fff;\n  color: inherit;\n  font: inherit;\n  font-weight: 400;\n  resize: vertical;\n}\n.nl-card-ask { justify-self: start; }\n.nl-note-figure {\n  display: grid;\n  gap: .55em;\n  margin-block: .7em;\n  padding: .7em .85em;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n}\n.nl-note-figure h3, .nl-note-figure p { margin: 0; }\n.nl-figure-controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: .35em .45em;\n}\n.nl-figure-option {\n  display: flex;\n  align-items: center;\n  gap: .45em;\n  min-width: 0;\n  max-width: 100%;\n}\n.nl-figure-arrow { color: #52719b; }\n.nl-figure-control.nl-paper-button {\n  border-color: #b6c9de;\n  color: #25496d;\n  background: #fff;\n  font-size: .88em;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n.nl-figure-control.nl-paper-button[aria-pressed="true"] {\n  border-color: #759bc9;\n  color: #173e70;\n  background: #dceaf9;\n}\n.nl-figure-detail {\n  padding: .45em .6em;\n  border-radius: 4px;\n  background: #eaf2fa;\n  font-size: .9em;\n}\n.nl-figure-scale { color: #526174; font-size: .8em; }\n.nl-figure-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(1em, 3fr) minmax(0, 1fr);\n  gap: .45em;\n  align-items: center;\n  font-size: .9em;\n}\n.nl-figure-value { text-align: end; }\n.nl-figure-error { color: #a92d39; }\n.nl-paper-formula {\n  display: inline-block;\n  max-width: 100%;\n  vertical-align: baseline;\n  border-radius: 3px;\n  cursor: text;\n}\n.nl-paper-formula[data-display="block"] {\n  display: block;\n  margin-block: .35em;\n  overflow: auto;\n}\n.nl-paper-formula:has(math):hover { background: #edf4fd; }\n.nl-paper-formula:focus-visible {\n  outline: 2px solid var(--nl-paper-blue);\n  outline-offset: 2px;\n}\n.nl-paper-formula-source {\n  display: inline-block;\n  width: min(20em, 100%);\n  min-width: 5em;\n  max-width: 100%;\n  padding: 2px 4px;\n  border: 1px solid #94b3d9;\n  border-radius: 4px;\n  background: #f4f8fd;\n  color: var(--nl-paper-ink);\n  resize: none;\n  vertical-align: middle;\n  font: 15px/1.4 Consolas, monospace;\n}\n.nl-paper-formula[data-display="block"] .nl-paper-formula-source {\n  display: block;\n  width: 100%;\n  resize: vertical;\n}\n.nl-paper-markdown-toggle {\n  display: block;\n  margin: 2px 4px 0 auto;\n  padding: 2px 6px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--nl-paper-blue);\n  font: inherit;\n  cursor: pointer;\n}\n.nl-paper-markdown-toggle:focus-visible, .nl-paper-markdown-toggle:hover { background: #e7f1fe; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-markdown-toggle {\n  visibility: hidden;\n}\n.nl-paper-markdown-source {\n  width: 100%;\n  min-height: 122px;\n  display: block;\n  resize: vertical;\n  padding: 6px 8px;\n  color: var(--nl-paper-ink);\n  background: #f4f8fd;\n  border: 0;\n  outline: 0;\n  font: 16px/1.5 Consolas, monospace;\n}\n.nl-paper-markdown-preview { white-space: normal; }\n.nl-paper-markdown-preview math[display="block"] {\n  margin-block: .45em;\n  overflow-x: auto;\n  max-width: 100%;\n}\n.nl-paper-edit pre {\n  padding: 5px 7px;\n  background: #eef3f8;\n  white-space: pre-wrap;\n}\n.nl-paper-move, .nl-paper-resize {\n  position: absolute;\n  display: none;\n  color: var(--nl-paper-blue);\n  background: #eff6ff;\n  border: 1px solid #94b3d9;\n  z-index: 4;\n  padding: 0;\n  touch-action: none;\n}\n.nl-paper-move {\n  left: -1px;\n  top: -22px;\n  height: 22px;\n  min-width: 26px;\n  border-radius: 4px 4px 0 0;\n  cursor: grab;\n}\n.nl-paper-resize {\n  right: -3px;\n  bottom: -3px;\n  width: 13px;\n  height: 13px;\n  border-radius: 3px;\n  cursor: nwse-resize;\n}\n.nl-paper-sheet[data-tool="select"] .nl-paper-block:is(.is-selected, :hover, :focus-within) :is(.nl-paper-move, .nl-paper-resize) {\n  display: block;\n}\n.nl-paper-object-image { display: block; width: 100%; object-fit: fill; user-select: none; }\n.nl-paper-file {\n  appearance: none;\n  display: block;\n  max-width: 100%;\n  margin: 4px;\n  padding: 5px 9px;\n  border: 1px solid var(--nl-paper-faint);\n  border-radius: 6px;\n  color: var(--nl-paper-blue);\n  background: #f4f7ff;\n  font: 15px/1.4 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}\n.nl-paper-reference {\n  display: block;\n  width: fit-content;\n  max-width: 100%;\n  margin: 1px 8px 4px;\n  color: #526b84;\n  font: 13px/1.35 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n}\n.nl-paper-reference:is(button) {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  text-align: start;\n  cursor: pointer;\n}\n.nl-paper-live:not(:empty) {\n  margin: 0;\n  padding: 5px 9px;\n  color: var(--ntl-muted, #45617f);\n  background: var(--ntl-rail, #f8fafc);\n  border-top: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n.nl-paper-live:empty { display: none; }\n';
+  var paper_default = '.nl-paper {\n  --nl-paper-ink: #26394f;\n  --nl-paper-page: #fffef9;\n  --nl-paper-faint: #e0e7ef;\n  --nl-paper-blue: #245fa2;\n  --nl-paper-mat: var(--ntl-mat, #edf1f5);\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n  background: var(--nl-paper-mat);\n  color: var(--ntl-ink, var(--nl-paper-ink));\n  font: 13px/1.45 var(--ntl-font, system-ui, "Microsoft YaHei", sans-serif);\n}\n\n.nl-paper *, .nl-paper *::before, .nl-paper *::after { box-sizing: border-box; }\n.nl-paper [hidden] { display: none; }\n\n.nl-paper-toolbar, .nl-paper-format, .nl-paper-pen, .nl-paper-link-form {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 3px 7px;\n  padding: 5px 9px;\n  background: var(--ntl-surface, #fff);\n  border-bottom: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n\n.nl-paper-toolbar { position: relative; z-index: 5; justify-content: space-between; }\n.nl-paper[data-mode="read"] .nl-paper-toolbar { justify-content: flex-end; }\n.nl-paper-format, .nl-paper-pen, .nl-paper-link-form { background: var(--ntl-rail, #f8fafc); }\n\n.nl-paper-tools, .nl-paper-actions, .nl-paper-zoom {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 2px;\n  min-width: 0;\n}\n\n.nl-paper-toolbar .nl-paper-shapes > summary,\n.nl-paper-button {\n  min-width: 27px;\n  min-height: 28px;\n  padding: 3px 5px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n}\n\n.nl-paper-button:hover {\n  background: var(--ntl-hover, #edf3fb);\n}\n\n.nl-paper-shapes[open] > summary,\n.nl-paper-shapes > summary[data-active="true"],\n.nl-paper-button:is([aria-pressed="true"], [aria-expanded="true"]) {\n  background: var(--ntl-tint, #e7f1fe);\n  color: var(--ntl-ink, var(--nl-paper-blue));\n  font-weight: 600;\n}\n\n.nl-paper-shapes > summary::after { width: 5px; height: 5px; }\n.nl-paper-shapes .ntl-menu-items { min-width: 94px; }\n\n.nl-paper-history { font-size: 16px; line-height: 1; }\n\n.nl-paper-delete {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n}\n\n.nl-paper-delete::before {\n  width: 9px;\n  height: 10px;\n  margin-top: 3px;\n  border: 1px solid currentColor;\n  border-radius: 0 0 2px 2px;\n  content: "";\n}\n\n.nl-paper-delete::after {\n  position: absolute;\n  inset-block-start: 7px;\n  width: 12px;\n  height: 1px;\n  background: currentColor;\n  content: "";\n}\n\n.nl-paper-ask:not(:disabled) {\n  padding-inline: 7px;\n  background: var(--ntl-fill, #245fa2);\n  color: var(--ntl-on-accent, #fff);\n  font-weight: 600;\n}\n\n.nl-paper-ask:not(:disabled):hover { background: var(--ntl-fill-hover, #184d92); }\n\n.nl-paper-button:disabled { opacity: .46; cursor: default; }\n.nl-paper-button:disabled:hover { background: transparent; }\n\n.nl-paper-button:focus-visible, .nl-paper :is(input, summary, .nl-paper-move, .nl-paper-resize):focus-visible {\n  outline: 2px solid var(--ntl-accent, var(--nl-paper-blue));\n  outline-offset: 1px;\n}\n\n.nl-paper-color {\n  width: 24px;\n  height: 24px;\n  padding: 2px;\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  background: var(--ntl-surface, #fff);\n}\n\n.nl-paper-size { width: 50px; accent-color: var(--ntl-accent, var(--nl-paper-blue)); }\n\n.nl-paper-link-form input {\n  min-width: 0;\n  color: inherit;\n  background: var(--ntl-surface, #fff);\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  padding: 5px 7px;\n  font: inherit;\n}\n\n.nl-paper-viewport {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 18px;\n}\n\n.nl-paper-sheet-frame {\n  position: relative;\n  margin-inline: auto;\n  overflow: hidden;\n  box-shadow: 0 0 0 1px #5a6a8126, 0 3px 10px #23344e14;\n}\n\n@container (max-width: 450px) {\n  .nl-paper-toolbar { padding-inline: 5px; gap: 2px 6px; }\n  .nl-paper-viewport { padding: 11px; }\n}\n.nl-paper-sheet {\n  position: relative;\n  isolation: isolate;\n  transform-origin: top left;\n  background: var(--nl-paper-page);\n  color: var(--nl-paper-ink);\n  overflow: hidden;\n}\n.nl-paper-sheet[data-reading] { --nl-paper-page: #fff; }\n.nl-paper-sheet[data-tool="text"] { cursor: text; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) {\n  cursor: crosshair;\n  touch-action: none;\n  user-select: none;\n}\n.nl-paper-background, .nl-paper-ink, .nl-paper-objects, .nl-paper-selection {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.nl-paper-background {\n  object-fit: fill;\n  pointer-events: none;\n  user-select: none;\n}\n.nl-paper-ink, .nl-paper-selection { pointer-events: none; }\n.nl-paper-objects { z-index: 1; }\n.nl-paper-ink { z-index: 2; }\n.nl-paper-selection { z-index: 3; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-objects { pointer-events: none; }\n.nl-paper-block {\n  position: absolute;\n  border: 1px solid transparent;\n  min-width: 0;\n  min-height: var(--nl-paper-block-min-height, 0);\n  color: var(--nl-paper-ink);\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:not([data-placement="fixed"]) { min-height: 0; }\n.nl-paper[data-mode="edit"] .nl-paper-block:is(:hover, :focus-within, .is-selected),\n.nl-paper[data-mode="read"] .nl-paper-block.is-selected[data-kind="image"] { border-color: #94b3d9; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-block { border-color: transparent; }\n.nl-paper-edit {\n  outline: none;\n  min-height: 38px;\n  padding: 6px 8px;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  overflow-x: auto;\n  font: 18px/1.5 system-ui, "Microsoft YaHei", sans-serif;\n}\n.nl-paper-edit h2, .nl-paper-edit h3 { margin-block: 0.25em; font-weight: 700; line-height: 1.25; }\n.nl-paper-edit h2 { font-size: 1.35em; }\n.nl-paper-edit h3 { font-size: 1.15em; }\n.nl-paper-edit p { margin-block: 0.2em; }\n.nl-paper-edit ol, .nl-paper-edit ul { margin-block: 0.2em; padding-left: 1.45em; }\n.nl-paper-edit ol { list-style: decimal outside; }\n.nl-paper-edit ul { list-style: disc outside; }\n.nl-paper-edit a, .nl-paper-reference:is(a, button) { color: var(--nl-paper-blue); text-decoration: underline; }\n.nl-paper-edit table { border-collapse: collapse; max-width: 100%; }\n.nl-paper-edit th, .nl-paper-edit td {\n  min-width: 5em;\n  overflow-wrap: break-word;\n  padding: 3px 7px;\n  border: 1px solid #a2b4c7;\n}\n.nl-paper-edit th { font-weight: 700; }\n.nl-paper-edit input[type="checkbox"] { accent-color: var(--nl-paper-blue); cursor: pointer; }\n.nl-paper-edit input[type="checkbox"]:disabled { cursor: default; }\n.nl-note-original {\n  padding: 4px 8px;\n  color: #526174;\n  font-size: 14px;\n}\n.nl-note-original summary { cursor: pointer; }\n.nl-note-original p {\n  max-height: 11em;\n  margin: .35em 0 0;\n  overflow: auto;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.nl-two-card {\n  display: grid;\n  gap: 8px;\n  padding: 13px 15px;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n  font-size: 18px;\n}\n.nl-two-card h3 { margin: 0; font-size: 1.18em; }\n.nl-two-card p { margin: 0; }\n.nl-card-description, .nl-card-explanation { color: #526174; font-size: .9em; }\n.nl-card-rules { display: flex; gap: 5px; flex-wrap: wrap; }\n.nl-two-card .nl-paper-button { font-size: .9em; border-color: #c8d7e5; }\n.nl-two-card .nl-paper-button[aria-pressed="true"] { background: #dceaf9; color: #173e70; }\n.nl-card-graph { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }\n.nl-card-row { display: grid; grid-template-columns: 2em minmax(0, 1fr) 3em; gap: 8px; align-items: center; }\n.nl-card-percent { text-align: end; }\n.nl-card-track { display: block; height: .56em; border-radius: 4px; background: #e0e8f0; }\n.nl-card-fill { display: block; height: 100%; border-radius: inherit; background: #346bab; }\n.nl-card-field { display: grid; gap: 3px; font-size: .9em; font-weight: 600; }\n.nl-card-field p { white-space: pre-wrap; font-weight: 400; }\n.nl-card-field textarea {\n  width: 100%;\n  min-width: 0;\n  padding: 3px 6px;\n  border: 1px solid #c8d7e5;\n  border-radius: 4px;\n  background: #fff;\n  color: inherit;\n  font: inherit;\n  font-weight: 400;\n  resize: vertical;\n}\n.nl-card-ask { justify-self: start; }\n.nl-note-figure {\n  display: grid;\n  gap: .55em;\n  margin-block: .7em;\n  padding: .7em .85em;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n}\n.nl-note-figure h3, .nl-note-figure p { margin: 0; }\n.nl-figure-controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: .35em .45em;\n}\n.nl-figure-option {\n  display: flex;\n  align-items: center;\n  gap: .45em;\n  min-width: 0;\n  max-width: 100%;\n}\n.nl-figure-arrow { color: #52719b; }\n.nl-figure-control.nl-paper-button {\n  border-color: #b6c9de;\n  color: #25496d;\n  background: #fff;\n  font-size: .88em;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n.nl-figure-control.nl-paper-button[aria-pressed="true"] {\n  border-color: #759bc9;\n  color: #173e70;\n  background: #dceaf9;\n}\n.nl-figure-detail {\n  padding: .45em .6em;\n  border-radius: 4px;\n  background: #eaf2fa;\n  font-size: .9em;\n}\n.nl-figure-scale { color: #526174; font-size: .8em; }\n.nl-figure-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(1em, 3fr) minmax(0, 1fr);\n  gap: .45em;\n  align-items: center;\n  font-size: .9em;\n}\n.nl-figure-value { text-align: end; }\n.nl-figure-error { color: #a92d39; }\n.nl-figure-canvas {\n  position: absolute;\n  inset: 0;\n  display: block;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n.nl-diagram-surface, .nl-plot-surface { position: relative; min-width: 0; }\n.nl-diagram-surface {\n  display: grid;\n  gap: 1.9em;\n  padding: .22em .55em;\n}\n.nl-diagram-surface[data-side-routes] { padding-inline-end: 1.85em; }\n.nl-diagram-level {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  align-items: stretch;\n  gap: .58em .8em;\n}\n.nl-note-figure .nl-diagram-node {\n  flex: 1 1 8.2em;\n  min-height: 2.55em;\n  max-width: 14.5em;\n  border-radius: 7px;\n}\n.nl-diagram-connections, .nl-figure-caption {\n  color: var(--nl-note-muted, #526174);\n  font-size: .85em;\n}\n.nl-plot-surface { height: clamp(172px, 11em, 285px); }\n.nl-plot-axis, .nl-plot-probe {\n  color: var(--nl-note-muted, #526174);\n  font-size: .88em;\n}\n.nl-plot-axis-x { text-align: center; }\n.nl-plot-legend .nl-plot-series { display: inline-flex; align-items: center; gap: .45em; }\n.nl-plot-key { flex: none; width: .62em; height: .62em; border-radius: 50%; }\n.nl-plot-probe { display: flex; align-items: center; gap: .7em; }\n.nl-plot-probe input { flex: 1; min-width: 0; accent-color: #2b777a; }\n.nl-plot-readout { display: block; font-variant-numeric: tabular-nums; }\n.nl-paper-formula {\n  display: inline-block;\n  max-width: 100%;\n  vertical-align: baseline;\n  border-radius: 3px;\n  cursor: text;\n}\n.nl-paper-formula[data-display="block"] {\n  display: block;\n  margin-block: .35em;\n  overflow: auto;\n}\n.nl-paper[data-mode="edit"] .nl-paper-formula:has(math):hover { background: #edf4fd; }\n.nl-paper-formula:focus-visible {\n  outline: 2px solid var(--nl-paper-blue);\n  outline-offset: 2px;\n}\n.nl-paper-formula-source {\n  display: inline-block;\n  width: min(20em, 100%);\n  min-width: 5em;\n  max-width: 100%;\n  padding: 2px 4px;\n  border: 1px solid #94b3d9;\n  border-radius: 4px;\n  background: #f4f8fd;\n  color: var(--nl-paper-ink);\n  resize: none;\n  vertical-align: middle;\n  font: 15px/1.4 Consolas, monospace;\n}\n.nl-paper-formula[data-display="block"] .nl-paper-formula-source {\n  display: block;\n  width: 100%;\n  resize: vertical;\n}\n.nl-paper-markdown-toggle {\n  display: block;\n  margin: 2px 4px 0 auto;\n  padding: 2px 6px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--nl-paper-blue);\n  font: inherit;\n  cursor: pointer;\n}\n.nl-paper-markdown-toggle:focus-visible, .nl-paper-markdown-toggle:hover { background: #e7f1fe; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-markdown-toggle {\n  visibility: hidden;\n}\n.nl-paper-markdown-source {\n  width: 100%;\n  min-height: 122px;\n  display: block;\n  resize: vertical;\n  padding: 6px 8px;\n  color: var(--nl-paper-ink);\n  background: #f4f8fd;\n  border: 0;\n  outline: 0;\n  font: 16px/1.5 Consolas, monospace;\n}\n.nl-paper-reading-block > .nl-paper-edit {\n  color: #1f242a;\n  font: 23px/1.64 "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;\n}\n.nl-paper-sheet[data-reading] .nl-paper-markdown-toggle {\n  position: absolute;\n  inset: -1.65em 0 auto auto;\n  opacity: 0;\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:is(:hover, :focus-within, .is-selected) .nl-paper-markdown-toggle {\n  opacity: 1;\n}\n.nl-paper-edit.nl-paper-prose {\n  --nl-note-line: #e0e3e7;\n  --nl-note-wash: #f3f5f6;\n  --nl-note-heading: #192026;\n  --nl-note-muted: #555d65;\n  padding-block: 8px;\n}\n.nl-paper-markdown-preview { white-space: normal; }\n.nl-paper-edit.nl-paper-prose > :first-child { margin-block-start: 0; }\n.nl-paper-edit.nl-paper-prose > :last-child { margin-block-end: 0; }\n.nl-paper-edit.nl-paper-prose p { margin-block: 0 .8em; }\n.nl-paper-edit.nl-paper-prose :is(h1, h2, h3, h4, h5, h6) {\n  margin-block: 1.35em .42em;\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  line-height: 1.36;\n}\n.nl-paper-edit.nl-paper-prose h1 { font-size: 1.43em; }\n.nl-paper-edit.nl-paper-prose h2 { font-size: 1.19em; }\n.nl-paper-edit.nl-paper-prose h3 { font-size: 1.04em; }\n.nl-paper-edit.nl-paper-prose h2 + h3 { margin-block-start: .62em; }\n.nl-paper-edit.nl-paper-prose :is(h4, h5, h6) { font-size: .98em; }\n.nl-paper-edit.nl-paper-prose :is(ol, ul) { margin-block: .4em .88em; }\n.nl-paper-edit.nl-paper-prose li + li { margin-block-start: .17em; }\n.nl-paper-edit.nl-paper-prose li::marker { color: var(--nl-note-muted); }\n.nl-paper-edit.nl-paper-prose blockquote {\n  margin: .8em 0 1em;\n  padding: .04em 0 .04em .85em;\n  border-inline-start: 3px solid #c8ced4;\n  color: var(--nl-note-muted);\n}\n.nl-paper-edit.nl-paper-prose blockquote > :last-child { margin-bottom: 0; }\n.nl-paper-edit.nl-paper-prose table {\n  width: 100%;\n  margin-block: .65em 1.15em;\n  font-size: .9em;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.5;\n}\n.nl-paper-edit.nl-paper-prose :is(td, th) {\n  min-width: 0;\n  padding: .48em .52em;\n  border: 0;\n  border-bottom: 1px solid var(--nl-note-line);\n  overflow-wrap: anywhere;\n  vertical-align: top;\n}\n.nl-paper-edit.nl-paper-prose th {\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  overflow-wrap: break-word;\n  text-align: start;\n}\n.nl-paper-edit.nl-paper-prose tr > :first-child { min-width: 5.4em; padding-inline-start: 0; }\n.nl-paper-edit.nl-paper-prose tr > :last-child { padding-inline-end: 0; }\n.nl-paper-edit.nl-paper-prose tbody tr:last-child > td { border-bottom: 0; }\n.nl-paper-edit.nl-paper-prose hr {\n  margin-block: 1.15em;\n  border: 0;\n  border-top: 1px solid var(--nl-note-line);\n}\n.nl-paper-markdown-preview .nl-paper-display-math,\n.nl-paper-reading-block .nl-paper-formula[data-display="block"] {\n  display: block;\n  max-width: 100%;\n  margin-block: .69em .87em;\n  padding-block: .18em;\n  overflow-x: auto;\n  overflow-y: hidden;\n  font-size: min(1em, 20px);\n}\n.nl-paper-markdown-preview :is(.katex-error, .nl-paper-math-delimiter-error) {\n  color: #982e30;\n  text-decoration: underline dotted;\n  text-underline-offset: .15em;\n}\n.nl-paper-prose .nl-note-figure {\n  gap: .65em;\n  margin-block: .85em 1.15em;\n  padding: .78em .84em;\n  border-color: var(--nl-note-line);\n  border-radius: 10px;\n  background: #fff;\n  color: inherit;\n}\n.nl-paper-prose .nl-note-figure :is(h3, p) { margin: 0; }\n.nl-paper-prose .nl-note-figure .nl-figure-control {\n  padding: .3em .58em;\n  border-color: #d9dfe3;\n  color: #414c55;\n  font-weight: 600;\n}\n.nl-paper-prose .nl-note-figure .nl-figure-control[aria-pressed="true"] {\n  border-color: #80aaa9;\n  background: #eaf4f3;\n  color: #205b5d;\n}\n.nl-paper-prose .nl-figure-arrow, .nl-paper-prose .nl-figure-scale { color: var(--nl-note-muted); }\n.nl-paper-prose .nl-figure-detail { background: var(--nl-note-wash); }\n.nl-paper-prose .nl-figure-graph .nl-card-track { background: #e9eeef; }\n.nl-paper-prose .nl-figure-graph .nl-card-fill { background: #327c7e; }\n.nl-paper-prose :not(pre) > code {\n  padding: .03em .28em;\n  border-radius: 4px;\n  background: var(--nl-note-wash);\n  font-size: .89em;\n}\n.nl-paper-edit pre {\n  padding: 5px 7px;\n  background: #eef3f8;\n  white-space: pre-wrap;\n}\n.nl-paper-edit.nl-paper-prose pre {\n  padding: .56em .72em;\n  border-radius: 7px;\n  background: var(--nl-note-wash);\n  font-size: .88em;\n}\n.nl-paper-move, .nl-paper-resize {\n  position: absolute;\n  display: none;\n  color: var(--nl-paper-blue);\n  background: #eff6ff;\n  border: 1px solid #94b3d9;\n  z-index: 4;\n  padding: 0;\n  touch-action: none;\n}\n.nl-paper-move {\n  left: -1px;\n  top: -22px;\n  height: 22px;\n  min-width: 26px;\n  border-radius: 4px 4px 0 0;\n  cursor: grab;\n}\n.nl-paper-resize {\n  right: -3px;\n  bottom: -3px;\n  width: 13px;\n  height: 13px;\n  border-radius: 3px;\n  cursor: nwse-resize;\n}\n.nl-paper-sheet[data-tool="select"] .nl-paper-block:is(.is-selected, :hover, :focus-within) :is(.nl-paper-move, .nl-paper-resize) {\n  display: block;\n}\n.nl-paper-object-image { display: block; width: 100%; object-fit: fill; user-select: none; }\n.nl-paper-file {\n  appearance: none;\n  display: block;\n  max-width: 100%;\n  margin: 4px;\n  padding: 5px 9px;\n  border: 1px solid var(--nl-paper-faint);\n  border-radius: 6px;\n  color: var(--nl-paper-blue);\n  background: #f4f7ff;\n  font: 15px/1.4 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}\n.nl-paper-reference {\n  display: block;\n  width: fit-content;\n  max-width: 100%;\n  margin: 1px 8px 4px;\n  color: #526b84;\n  font: 13px/1.35 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n}\n.nl-paper-reference:is(button) {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  text-align: start;\n  cursor: pointer;\n}\n.nl-paper-live:not(:empty) {\n  margin: 0;\n  padding: 5px 9px;\n  color: var(--ntl-muted, #45617f);\n  background: var(--ntl-rail, #f8fafc);\n  border-top: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n.nl-paper-live:empty { display: none; }\n';
 
   // lib/client.css
-  var client_default = ':is(.ntl-notebook, .ntl-dialog, .ntl-toast) {\n  --ntl-surface: var(--dsw-alias-bg-layer-1, #fff);\n  --ntl-ink: var(--dsw-alias-label-primary, #1b2433);\n  --ntl-muted: var(--dsw-alias-label-secondary, #526174);\n  --ntl-line: var(--dsw-alias-border-l2, #dfe4ec);\n  --ntl-accent: var(--dsw-alias-state-business-primary, #315fb4);\n  --ntl-on-accent: var(--dsw-alias-label-primary-foreground, #fff);\n  --ntl-fill: var(--dsw-alias-button-primary-fill, #315fb4);\n  --ntl-fill-hover: var(--dsw-alias-button-primary-hover, #254b93);\n  --ntl-hover: var(--dsw-alias-interactive-bg-hover, #edf0f5);\n  --ntl-tint: color-mix(in srgb, var(--ntl-accent) 11%, var(--ntl-surface));\n  --ntl-rail: color-mix(in srgb, var(--ntl-ink) 3%, var(--ntl-surface));\n  --ntl-mat: color-mix(in srgb, var(--ntl-ink) 5%, var(--ntl-surface));\n  --ntl-error: var(--dsw-alias-state-error, #bb3043);\n  --ntl-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;\n}\n\n.ntl-host, .ntl-notebook {\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  box-sizing: border-box;\n}\n\n.ntl-notebook {\n  display: flex;\n  flex-direction: column;\n  container-type: inline-size;\n  color: var(--ntl-ink);\n  background: var(--ntl-surface);\n  font: 13px/1.45 var(--ntl-font);\n}\n\n.ntl-notebook *, .ntl-notebook *::before, .ntl-notebook *::after {\n  box-sizing: border-box;\n}\n\n.ntl-notebook [hidden] { display: none; }\n\n.ntl-workspace-bar, .ntl-workspace-identity, .ntl-workspace-actions,\n.ntl-pagebar, .ntl-bookpick, .ntl-placement, .ntl-workspace-footer {\n  display: flex;\n  align-items: center;\n}\n\n.ntl-workspace-bar {\n  position: relative;\n  z-index: 14;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 6px 12px;\n  min-height: 50px;\n  padding: 8px 14px;\n  border-bottom: 1px solid var(--ntl-line);\n}\n\n.ntl-workspace-identity { gap: 8px; }\n.ntl-workspace-identity strong { font-size: 14px; font-weight: 650; white-space: nowrap; }\n.ntl-workspace-actions { gap: 6px; flex-wrap: wrap; }\n\n.ntl-workspace-bar button, .ntl-menu summary, .ntl-menu-items button,\n.ntl-placement button, .ntl-status button, .ntl-dialog button, .ntl-launch {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 30px;\n  padding: 4px 8px;\n  border: 1px solid transparent;\n  border-radius: 6px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  white-space: nowrap;\n}\n\n.ntl-workspace-bar button:hover, .ntl-menu summary:hover, .ntl-menu[open] > summary,\n.ntl-menu-items button:hover, .ntl-placement button:hover, .ntl-status button:hover,\n.ntl-dialog button:hover, .ntl-tree:hover, .ntl-launch:hover {\n  background: var(--ntl-hover, var(--dsw-alias-interactive-bg-hover, #edf0f5));\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary {\n  border-color: var(--ntl-fill);\n  background: var(--ntl-fill);\n  color: var(--ntl-on-accent);\n  font-weight: 600;\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary:hover {\n  background: var(--ntl-fill-hover);\n  border-color: var(--ntl-fill-hover);\n}\n\n.ntl-dialog button:not(.ntl-primary), .ntl-placement button:not(.ntl-primary) {\n  border-color: var(--ntl-line);\n}\n\n.ntl-dialog button:disabled { opacity: .48; cursor: default; }\n\n.ntl-new-label { display: inline-flex; align-items: center; gap: 5px; }\n.ntl-new-label [aria-hidden] { font-size: 16px; line-height: 1; }\n.ntl-launch { margin-inline: 6px; }\n\n.ntl-workspace-bar .ntl-icon-button, .ntl-menu-icon > summary {\n  width: 30px;\n  min-width: 30px;\n  padding: 0;\n}\n\n.ntl-icon-button[aria-expanded="true"] {\n  background: var(--ntl-tint);\n  color: var(--ntl-accent);\n}\n\n.ntl-icon-library {\n  position: relative;\n  display: block;\n  width: 16px;\n  height: 13px;\n  border: 1.5px solid currentColor;\n  border-radius: 3px;\n}\n\n.ntl-icon-library::after {\n  position: absolute;\n  inset: 0 auto 0 4px;\n  width: 1.5px;\n  background: currentColor;\n  content: "";\n}\n\n:is(.ntl-notebook, .ntl-dialog) :is(button, summary, select, input, textarea):focus-visible,\n.ntl-pagebar h2:focus-visible {\n  outline: 2px solid var(--ntl-accent);\n  outline-offset: 2px;\n}\n\n.ntl-language, .ntl-bookpick select, .ntl-search input,\n.ntl-dialog :is(input, select, textarea) {\n  min-width: 0;\n  max-width: 100%;\n  min-height: 30px;\n  padding: 4px 7px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  font: inherit;\n}\n\n.ntl-language { cursor: pointer; color: var(--ntl-muted); background: var(--ntl-rail); }\n.ntl-language:disabled { opacity: .5; cursor: default; }\n\n.ntl-workspace-grid {\n  flex: 1;\n  display: grid;\n  grid-template-columns: clamp(160px, 25%, 220px) minmax(0, 1fr);\n  min-height: 0;\n}\n\n.ntl-notebook:is([data-library="closed"], [data-layout="compact"]) .ntl-workspace-grid {\n  grid-template-columns: minmax(0, 1fr);\n}\n\n.ntl-library {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  border-inline-end: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-nav-head {\n  position: relative;\n  z-index: 10;\n  display: grid;\n  gap: 8px;\n  padding: 12px 10px 8px;\n}\n\n.ntl-bookpick { gap: 4px; }\n.ntl-bookpick select {\n  flex: 1;\n  width: 100%;\n  font-weight: 600;\n}\n\n.ntl-search { position: relative; color: var(--ntl-muted); }\n\n.ntl-search::before, .ntl-search::after {\n  position: absolute;\n  inset-inline-start: 10px;\n  pointer-events: none;\n  content: "";\n}\n\n.ntl-search::before {\n  top: 10px;\n  width: 8px;\n  height: 8px;\n  border: 1.4px solid currentColor;\n  border-radius: 50%;\n}\n\n.ntl-search::after {\n  top: 17px;\n  inset-inline-start: 17px;\n  width: 4px;\n  height: 1.4px;\n  transform: rotate(45deg);\n  transform-origin: left;\n  background: currentColor;\n}\n\n.ntl-search input { width: 100%; padding-inline-start: 27px; }\n.ntl-search input::placeholder { color: var(--ntl-muted); }\n\n.ntl-nav-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 0 10px 12px;\n}\n\n.ntl-nav-label {\n  padding: 9px 8px 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  font-weight: 650;\n}\n\n.ntl-sections-wrap { margin-bottom: 8px; }\n\n.ntl-sections, .ntl-pages { display: grid; gap: 2px; }\n\n.ntl-tree {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  min-height: 32px;\n  padding: 5px 7px;\n  padding-inline-start: calc(7px + var(--ntl-indent, 0px));\n  border: 0;\n  border-inline-start: 2px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--ntl-ink);\n  cursor: pointer;\n  text-align: start;\n  font: inherit;\n}\n\n.ntl-tree[aria-current] {\n  border-inline-start-color: var(--ntl-accent);\n  background: var(--ntl-tint);\n  color: var(--ntl-ink);\n  font-weight: 650;\n}\n\n.ntl-tree:is(.ntl-section-row, .ntl-page-row)::before {\n  width: 10px;\n  height: 12px;\n  flex: 0 0 10px;\n  border: 1px solid currentColor;\n  border-radius: 2px;\n  opacity: .65;\n  content: "";\n}\n\n.ntl-tree.ntl-section-row::before { height: 10px; border-inline-start-width: 3px; }\n.ntl-tree[data-kind="group"]::before { border-top-width: 3px; }\n\n.ntl-row-title, .ntl-result-path, .ntl-page-section {\n  display: block;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-result { display: grid; min-width: 0; }\n.ntl-result-path { color: var(--ntl-muted); font-size: 11px; font-weight: 400; }\n.ntl-muted { margin: 6px 8px; color: var(--ntl-muted); }\n\n.ntl-document {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n\n.ntl-pagebar {\n  position: relative;\n  z-index: 7;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n  padding: 12px 15px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n}\n\n.ntl-pagebar:empty { display: none; }\n.ntl-page-heading { display: grid; gap: 2px; min-width: 0; }\n.ntl-page-section { color: var(--ntl-muted); font-size: 11px; }\n\n.ntl-pagebar h2 {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 0;\n  overflow-wrap: anywhere;\n  font-size: 20px;\n  font-weight: 665;\n  line-height: 1.28;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.ntl-page-tags {\n  display: flex;\n  gap: 4px;\n  flex-wrap: wrap;\n  min-width: 0;\n  margin-top: 3px;\n}\n\n.ntl-tag {\n  max-width: 100%;\n  overflow: hidden;\n  padding: 1px 6px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-paper-root { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }\n\n.ntl-placement {\n  gap: 6px;\n  flex-wrap: wrap;\n  padding: 6px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n  background: var(--ntl-tint);\n}\n\n.ntl-placement-hint { margin-inline-end: auto; }\n\n.ntl-empty {\n  display: grid;\n  justify-items: center;\n  gap: 8px;\n  padding: 40px 18px;\n  color: var(--ntl-muted);\n  text-align: center;\n}\n\n.ntl-empty h2 { margin: 0; color: var(--ntl-ink); font-size: 17px; }\n.ntl-empty p { margin: 0; }\n\n.ntl-empty-sheet {\n  width: 25px;\n  height: 31px;\n  border: 1px solid currentColor;\n  border-radius: 4px;\n}\n\n.ntl-workspace-footer {\n  justify-content: space-between;\n  gap: 2px 8px;\n  flex-wrap: wrap;\n  min-height: 34px;\n  padding: 1px 8px 1px 13px;\n  border-top: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-status {\n  display: flex;\n  align-items: center;\n  gap: 4px 6px;\n  flex-wrap: wrap;\n  min-width: 0;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  overflow-wrap: anywhere;\n}\n\n.ntl-status::before {\n  display: block;\n  width: 6px;\n  height: 6px;\n  flex: 0 0 6px;\n  border-radius: 50%;\n  background: currentColor;\n  content: "";\n}\n\n.ntl-status[data-state="saved"]::before { background: #479276; }\n.ntl-status[data-state="pending"]::before { background: #ba842c; }\n.ntl-status[data-state="error"]::before, .ntl-error { color: var(--ntl-error); }\n.ntl-status button { border-color: var(--ntl-line); }\n.ntl-paper-controls { margin-inline-start: auto; }\n.ntl-paper-controls:empty { display: none; }\n\n.ntl-menu { position: relative; min-width: 0; }\n\n.ntl-menu > summary {\n  gap: 6px;\n  color: var(--ntl-muted);\n  list-style: none;\n}\n\n.ntl-menu > summary::-webkit-details-marker { display: none; }\n\n.ntl-menu > summary::after {\n  width: 6px;\n  height: 6px;\n  margin-block: -3px 0;\n  border: solid currentColor;\n  border-width: 0 1px 1px 0;\n  transform: rotate(45deg);\n  content: "";\n}\n\n.ntl-menu-items {\n  position: absolute;\n  inset-block-start: calc(100% + 4px);\n  inset-inline-end: 0;\n  z-index: 19;\n  display: grid;\n  min-width: max(100%, 128px);\n  max-height: min(55vh, 420px);\n  overflow: auto;\n  padding: 4px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  box-shadow: 0 6px 20px #121e342b;\n}\n\n.ntl-menu-items button { justify-content: flex-start; text-align: start; }\n\n.ntl-menu-icon .ntl-menu-label { display: none; }\n\n.ntl-menu-icon > summary::after {\n  width: auto;\n  height: auto;\n  margin: 0;\n  border: 0;\n  transform: none;\n  font-weight: 700;\n  letter-spacing: .08em;\n  content: "\xB7\xB7\xB7";\n}\n\n.ntl-dialog {\n  width: min(560px, calc(100vw - 28px));\n  max-height: min(80vh, 820px);\n  overflow: auto;\n  margin: auto;\n  padding: 18px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 10px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 14px 42px #2030473d;\n  font: 14px/1.47 var(--ntl-font);\n}\n\n.ntl-dialog::backdrop { background: #101d3560; }\n.ntl-dialog h2 { margin: 0 0 12px; font-size: 18px; }\n.ntl-dialog-content, .ntl-dialog-content label { display: grid; gap: 8px; }\n.ntl-dialog-content p { margin: 3px 0; }\n.ntl-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }\n.ntl-dialog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow-wrap: anywhere; }\n\n.ntl-materials, .ntl-material { display: grid; gap: 8px; min-width: 0; }\n\n.ntl-material {\n  padding: 8px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-rail);\n}\n\n.ntl-material img {\n  width: auto;\n  max-width: 100%;\n  max-height: 35vh;\n  object-fit: contain;\n  object-position: left center;\n}\n\n.ntl-material textarea { resize: vertical; }\n\n.ntl-toast {\n  position: fixed;\n  z-index: 2147483647;\n  inset: auto 18px 18px auto;\n  max-width: min(470px, calc(100vw - 40px));\n  box-sizing: border-box;\n  padding: 10px 14px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 5px 18px #20304738;\n  font: 14px/1.4 var(--ntl-font);\n}\n\n.ntl-toast-error { color: var(--ntl-error); }\n\n[data-composer-input].ntl-composer-ghost:not([data-composer-composing]) p:last-child::after {\n  content: var(--dsh-composer-hint, var(--ntl-composer-ghost));\n  color: var(--dsw-alias-label-caption, GrayText);\n  pointer-events: none;\n  user-select: none;\n}\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child { position: relative; }\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child::after {\n  position: absolute;\n  inset: 0 auto auto 0;\n  width: 100%;\n}\n\n.ntl-composer-ghost + [data-composer-placeholder] { visibility: hidden; }\n\n@container (max-width: 450px) {\n  .ntl-workspace-bar { padding-inline: 8px; }\n  .ntl-workspace-identity { gap: 5px; }\n  .ntl-pagebar { padding-inline: 10px; }\n  .ntl-pagebar h2 { font-size: 18px; }\n  .ntl-resource-menu .ntl-menu-label, .ntl-page-menu .ntl-menu-label { display: none; }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary {\n    width: 30px;\n    padding: 0;\n  }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary::after {\n    width: auto;\n    height: auto;\n    margin: 0;\n    border: 0;\n    transform: none;\n    font-weight: 700;\n    letter-spacing: .08em;\n    content: "\xB7\xB7\xB7";\n  }\n}\n';
+  var client_default = ':is(.ntl-notebook, .ntl-dialog, .ntl-toast) {\n  --ntl-surface: var(--dsw-alias-bg-layer-1, #fff);\n  --ntl-ink: var(--dsw-alias-label-primary, #1b2433);\n  --ntl-muted: var(--dsw-alias-label-secondary, #526174);\n  --ntl-line: var(--dsw-alias-border-l2, #dfe4ec);\n  --ntl-accent: var(--dsw-alias-state-business-primary, #315fb4);\n  --ntl-on-accent: var(--dsw-alias-label-primary-foreground, #fff);\n  --ntl-fill: var(--dsw-alias-button-primary-fill, #315fb4);\n  --ntl-fill-hover: var(--dsw-alias-button-primary-hover, #254b93);\n  --ntl-hover: var(--dsw-alias-interactive-bg-hover, #edf0f5);\n  --ntl-tint: color-mix(in srgb, var(--ntl-accent) 11%, var(--ntl-surface));\n  --ntl-rail: color-mix(in srgb, var(--ntl-ink) 3%, var(--ntl-surface));\n  --ntl-mat: color-mix(in srgb, var(--ntl-ink) 5%, var(--ntl-surface));\n  --ntl-error: var(--dsw-alias-state-error, #bb3043);\n  --ntl-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;\n}\n\n.ntl-host, .ntl-notebook {\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  box-sizing: border-box;\n}\n\n.ntl-notebook {\n  display: flex;\n  flex-direction: column;\n  container-type: inline-size;\n  color: var(--ntl-ink);\n  background: var(--ntl-surface);\n  font: 13px/1.45 var(--ntl-font);\n}\n\n.ntl-notebook *, .ntl-notebook *::before, .ntl-notebook *::after {\n  box-sizing: border-box;\n}\n\n.ntl-notebook [hidden] { display: none; }\n\n.ntl-workspace-bar, .ntl-workspace-identity, .ntl-workspace-actions,\n.ntl-pagebar, .ntl-bookpick, .ntl-placement, .ntl-workspace-footer {\n  display: flex;\n  align-items: center;\n}\n\n.ntl-workspace-bar {\n  position: relative;\n  z-index: 14;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 6px 12px;\n  min-height: 50px;\n  padding: 8px 14px;\n  border-bottom: 1px solid var(--ntl-line);\n}\n\n.ntl-workspace-identity { gap: 8px; }\n.ntl-workspace-identity strong { font-size: 14px; font-weight: 650; white-space: nowrap; }\n.ntl-workspace-actions { gap: 6px; flex-wrap: wrap; }\n\n.ntl-workspace-bar button, .ntl-mode-toggle, .ntl-menu summary, .ntl-menu-items button,\n.ntl-placement button, .ntl-status button, .ntl-dialog button, .ntl-launch {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 30px;\n  padding: 4px 8px;\n  border: 1px solid transparent;\n  border-radius: 6px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  white-space: nowrap;\n}\n\n.ntl-workspace-bar button:hover, .ntl-mode-toggle:hover, .ntl-menu summary:hover, .ntl-menu[open] > summary,\n.ntl-menu-items button:hover, .ntl-placement button:hover, .ntl-status button:hover,\n.ntl-dialog button:hover, .ntl-tree:hover, .ntl-launch:hover {\n  background: var(--ntl-hover, var(--dsw-alias-interactive-bg-hover, #edf0f5));\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary {\n  border-color: var(--ntl-fill);\n  background: var(--ntl-fill);\n  color: var(--ntl-on-accent);\n  font-weight: 600;\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary:hover {\n  background: var(--ntl-fill-hover);\n  border-color: var(--ntl-fill-hover);\n}\n\n.ntl-dialog button:not(.ntl-primary), .ntl-placement button:not(.ntl-primary) {\n  border-color: var(--ntl-line);\n}\n\n.ntl-dialog button:disabled { opacity: .48; cursor: default; }\n\n.ntl-new-label { display: inline-flex; align-items: center; gap: 5px; }\n.ntl-new-label [aria-hidden] { font-size: 16px; line-height: 1; }\n.ntl-launch { margin-inline: 6px; }\n\n.ntl-workspace-bar .ntl-icon-button, .ntl-menu-icon > summary {\n  width: 30px;\n  min-width: 30px;\n  padding: 0;\n}\n\n.ntl-icon-button[aria-expanded="true"] {\n  background: var(--ntl-tint);\n  color: var(--ntl-accent);\n}\n\n.ntl-icon-library {\n  position: relative;\n  display: block;\n  width: 16px;\n  height: 13px;\n  border: 1.5px solid currentColor;\n  border-radius: 3px;\n}\n\n.ntl-icon-library::after {\n  position: absolute;\n  inset: 0 auto 0 4px;\n  width: 1.5px;\n  background: currentColor;\n  content: "";\n}\n\n:is(.ntl-notebook, .ntl-dialog) :is(button, summary, select, input, textarea):focus-visible,\n.ntl-pagebar h2:focus-visible {\n  outline: 2px solid var(--ntl-accent);\n  outline-offset: 2px;\n}\n\n.ntl-language, .ntl-bookpick select, .ntl-search input,\n.ntl-dialog :is(input, select, textarea) {\n  min-width: 0;\n  max-width: 100%;\n  min-height: 30px;\n  padding: 4px 7px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  font: inherit;\n}\n\n.ntl-language { cursor: pointer; color: var(--ntl-muted); background: var(--ntl-rail); }\n.ntl-language:disabled { opacity: .5; cursor: default; }\n\n.ntl-workspace-grid {\n  flex: 1;\n  display: grid;\n  grid-template-columns: clamp(160px, 25%, 220px) minmax(0, 1fr);\n  min-height: 0;\n}\n\n.ntl-notebook:is([data-library="closed"], [data-layout="compact"]) .ntl-workspace-grid {\n  grid-template-columns: minmax(0, 1fr);\n}\n\n.ntl-library {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  border-inline-end: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-nav-head {\n  position: relative;\n  z-index: 10;\n  display: grid;\n  gap: 8px;\n  padding: 12px 10px 8px;\n}\n\n.ntl-bookpick { gap: 4px; }\n.ntl-bookpick select {\n  flex: 1;\n  width: 100%;\n  font-weight: 600;\n}\n\n.ntl-search { position: relative; color: var(--ntl-muted); }\n\n.ntl-search::before, .ntl-search::after {\n  position: absolute;\n  inset-inline-start: 10px;\n  pointer-events: none;\n  content: "";\n}\n\n.ntl-search::before {\n  top: 10px;\n  width: 8px;\n  height: 8px;\n  border: 1.4px solid currentColor;\n  border-radius: 50%;\n}\n\n.ntl-search::after {\n  top: 17px;\n  inset-inline-start: 17px;\n  width: 4px;\n  height: 1.4px;\n  transform: rotate(45deg);\n  transform-origin: left;\n  background: currentColor;\n}\n\n.ntl-search input { width: 100%; padding-inline-start: 27px; }\n.ntl-search input::placeholder { color: var(--ntl-muted); }\n\n.ntl-nav-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 0 10px 12px;\n}\n\n.ntl-nav-label {\n  padding: 9px 8px 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  font-weight: 650;\n}\n\n.ntl-sections-wrap { margin-bottom: 8px; }\n\n.ntl-sections, .ntl-pages { display: grid; gap: 2px; }\n\n.ntl-tree {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  min-height: 32px;\n  padding: 5px 7px;\n  padding-inline-start: calc(7px + var(--ntl-indent, 0px));\n  border: 0;\n  border-inline-start: 2px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--ntl-ink);\n  cursor: pointer;\n  text-align: start;\n  font: inherit;\n}\n\n.ntl-tree[aria-current] {\n  border-inline-start-color: var(--ntl-accent);\n  background: var(--ntl-tint);\n  color: var(--ntl-ink);\n  font-weight: 650;\n}\n\n.ntl-tree:is(.ntl-section-row, .ntl-page-row)::before {\n  width: 10px;\n  height: 12px;\n  flex: 0 0 10px;\n  border: 1px solid currentColor;\n  border-radius: 2px;\n  opacity: .65;\n  content: "";\n}\n\n.ntl-tree.ntl-section-row::before { height: 10px; border-inline-start-width: 3px; }\n.ntl-tree[data-kind="group"]::before { border-top-width: 3px; }\n\n.ntl-row-title, .ntl-result-path, .ntl-page-section {\n  display: block;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-result { display: grid; min-width: 0; }\n.ntl-result-path { color: var(--ntl-muted); font-size: 11px; font-weight: 400; }\n.ntl-muted { margin: 6px 8px; color: var(--ntl-muted); }\n\n.ntl-document {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n\n.ntl-pagebar {\n  position: relative;\n  z-index: 7;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n  padding: 12px 15px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n}\n\n.ntl-pagebar:empty { display: none; }\n.ntl-page-heading { display: grid; gap: 2px; min-width: 0; }\n.ntl-page-section { color: var(--ntl-muted); font-size: 11px; }\n.ntl-page-actions { display: flex; align-items: center; gap: 4px; flex: none; }\n.ntl-mode-toggle { border-color: var(--ntl-line); font-weight: 600; }\n.ntl-mode-toggle[data-editing] { color: var(--ntl-accent); background: var(--ntl-tint); }\n\n.ntl-pagebar h2 {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 0;\n  overflow-wrap: anywhere;\n  font-size: 20px;\n  font-weight: 665;\n  line-height: 1.28;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.ntl-page-tags {\n  display: flex;\n  gap: 4px;\n  flex-wrap: wrap;\n  min-width: 0;\n  margin-top: 3px;\n}\n\n.ntl-tag {\n  max-width: 100%;\n  overflow: hidden;\n  padding: 1px 6px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-paper-root { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }\n\n.ntl-placement {\n  gap: 6px;\n  flex-wrap: wrap;\n  padding: 6px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n  background: var(--ntl-tint);\n}\n\n.ntl-placement-hint { margin-inline-end: auto; }\n\n.ntl-empty {\n  display: grid;\n  justify-items: center;\n  gap: 8px;\n  padding: 40px 18px;\n  color: var(--ntl-muted);\n  text-align: center;\n}\n\n.ntl-empty h2 { margin: 0; color: var(--ntl-ink); font-size: 17px; }\n.ntl-empty p { margin: 0; }\n\n.ntl-empty-sheet {\n  width: 25px;\n  height: 31px;\n  border: 1px solid currentColor;\n  border-radius: 4px;\n}\n\n.ntl-page-turns {\n  display: flex;\n  gap: 2px;\n}\n\n.ntl-page-turn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 26px;\n  min-height: 26px;\n  padding: 2px 6px;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: var(--ntl-muted);\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.ntl-page-turn:enabled:hover { background: var(--ntl-hover); color: var(--ntl-ink); }\n.ntl-page-turn:disabled { opacity: .45; cursor: default; }\n.ntl-page-turn-label {\n  display: flex;\n  align-items: center;\n  gap: 3px;\n}\n.ntl-page-turn[data-direction="next"] .ntl-page-turn-label { flex-direction: row-reverse; }\n.ntl-page-turn-arrow { font-size: 16px; line-height: 1; }\n\n.ntl-workspace-footer {\n  justify-content: space-between;\n  gap: 2px 8px;\n  flex-wrap: wrap;\n  min-height: 34px;\n  padding: 1px 8px 1px 13px;\n  border-top: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-status {\n  display: flex;\n  align-items: center;\n  gap: 4px 6px;\n  flex-wrap: wrap;\n  min-width: 0;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  overflow-wrap: anywhere;\n}\n\n.ntl-status::before {\n  display: block;\n  width: 6px;\n  height: 6px;\n  flex: 0 0 6px;\n  border-radius: 50%;\n  background: currentColor;\n  content: "";\n}\n\n.ntl-status[data-state="saved"]::before { background: #479276; }\n.ntl-status[data-state="pending"]::before { background: #ba842c; }\n.ntl-status[data-state="error"]::before, .ntl-error { color: var(--ntl-error); }\n.ntl-status button { border-color: var(--ntl-line); }\n.ntl-footer-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n.ntl-paper-controls:empty { display: none; }\n\n@container (max-width: 400px) {\n  .ntl-page-turn-text { display: none; }\n}\n\n.ntl-menu { position: relative; min-width: 0; }\n\n.ntl-menu > summary {\n  gap: 6px;\n  color: var(--ntl-muted);\n  list-style: none;\n}\n\n.ntl-menu > summary::-webkit-details-marker { display: none; }\n\n.ntl-menu > summary::after {\n  width: 6px;\n  height: 6px;\n  margin-block: -3px 0;\n  border: solid currentColor;\n  border-width: 0 1px 1px 0;\n  transform: rotate(45deg);\n  content: "";\n}\n\n.ntl-menu-items {\n  position: absolute;\n  inset-block-start: calc(100% + 4px);\n  inset-inline-end: 0;\n  z-index: 19;\n  display: grid;\n  min-width: max(100%, 128px);\n  max-height: min(55vh, 420px);\n  overflow: auto;\n  padding: 4px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  box-shadow: 0 6px 20px #121e342b;\n}\n\n.ntl-menu-items button { justify-content: flex-start; text-align: start; }\n\n.ntl-menu-icon .ntl-menu-label { display: none; }\n\n.ntl-menu-icon > summary::after {\n  width: auto;\n  height: auto;\n  margin: 0;\n  border: 0;\n  transform: none;\n  font-weight: 700;\n  letter-spacing: .08em;\n  content: "\xB7\xB7\xB7";\n}\n\n.ntl-dialog {\n  width: min(560px, calc(100vw - 28px));\n  max-height: min(80vh, 820px);\n  overflow: auto;\n  margin: auto;\n  padding: 18px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 10px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 14px 42px #2030473d;\n  font: 14px/1.47 var(--ntl-font);\n}\n\n.ntl-dialog::backdrop { background: #101d3560; }\n.ntl-dialog h2 { margin: 0 0 12px; font-size: 18px; }\n.ntl-dialog-content, .ntl-dialog-content label { display: grid; gap: 8px; }\n.ntl-dialog-content p { margin: 3px 0; }\n.ntl-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }\n.ntl-dialog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow-wrap: anywhere; }\n\n.ntl-materials, .ntl-material { display: grid; gap: 8px; min-width: 0; }\n\n.ntl-material {\n  padding: 8px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-rail);\n}\n\n.ntl-material img {\n  width: auto;\n  max-width: 100%;\n  max-height: 35vh;\n  object-fit: contain;\n  object-position: left center;\n}\n\n.ntl-material textarea { resize: vertical; }\n\n.ntl-toast {\n  position: fixed;\n  z-index: 2147483647;\n  inset: auto 18px 18px auto;\n  max-width: min(470px, calc(100vw - 40px));\n  box-sizing: border-box;\n  padding: 10px 14px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 5px 18px #20304738;\n  font: 14px/1.4 var(--ntl-font);\n}\n\n.ntl-toast-error { color: var(--ntl-error); }\n\n[data-composer-input].ntl-composer-ghost:not([data-composer-composing]) p:last-child::after {\n  content: var(--dsh-composer-hint, var(--ntl-composer-ghost));\n  color: var(--dsw-alias-label-caption, GrayText);\n  pointer-events: none;\n  user-select: none;\n}\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child { position: relative; }\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child::after {\n  position: absolute;\n  inset: 0 auto auto 0;\n  width: 100%;\n}\n\n.ntl-composer-ghost + [data-composer-placeholder] { visibility: hidden; }\n\n@container (max-width: 450px) {\n  .ntl-workspace-bar { padding-inline: 8px; }\n  .ntl-workspace-identity { gap: 5px; }\n  .ntl-pagebar { padding-inline: 10px; }\n  .ntl-pagebar h2 { font-size: 18px; }\n  .ntl-resource-menu .ntl-menu-label, .ntl-page-menu .ntl-menu-label { display: none; }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary {\n    width: 30px;\n    padding: 0;\n  }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary::after {\n    width: auto;\n    height: auto;\n    margin: 0;\n    border: 0;\n    transform: none;\n    font-weight: 700;\n    letter-spacing: .08em;\n    content: "\xB7\xB7\xB7";\n  }\n}\n';
 
   // lib/client.js
   var name = "dsh-note-to-learn";
@@ -71080,7 +72068,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     ctx.effect(() => {
       const styles2 = element2("style", { "data-dsh-note-to-learn": "" }, client_default, paper_default);
       document.head.append(styles2);
-      const stopPreviews = connectNotePreviews(document, ctx.sidebarRight.mounted);
+      const stopPreviews = connectNotePreviews(document, ctx.sidebarRight.mounted, paper_default);
       const dispose = installCapture({
         document,
         getContext() {

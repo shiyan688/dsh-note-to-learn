@@ -11,13 +11,14 @@ test('DSH alpha.2 admits all note tool schemas after the bundle reloads', { skip
   const require = createRequire(resolve(runtime, 'package.json'))
   assert.equal(require('@deepseek-ai/dsh-tools/package.json').version, '0.2.3-alpha.2')
   const { Context } = await import(pathToFileURL(require.resolve('@deepseek-ai/cordis')).href)
-  const { ToolsService, assertSupportedJsonSchema } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-tools')).href)
+  const { ToolsService, assertSupportedJsonSchema, validateJsonSchemaValue } =
+    await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-tools')).href)
   const ctx = new Context()
   t.after(() => ctx.fiber.dispose())
   ctx.provide('systemPrompt', { tools() {} })
   await ctx.plugin(ToolsService)
   const oldAgent = { id: 'open-session' }
-  const names = ['note_create', 'note_edit', 'note_list', 'note_manage', 'note_read', 'note_search']
+  const names = ['note_create', 'note_edit', 'note_figure', 'note_list', 'note_manage', 'note_read', 'note_search']
   async function schemas(agent) {
     const toolSet = await ctx.tools.resolve({ agent, modelSelection: {}, signal: new AbortController().signal })
     try { return ctx.tools.schemas(agent, toolSet) } finally { toolSet.dispose() }
@@ -41,4 +42,14 @@ test('DSH alpha.2 admits all note tool schemas after the bundle reloads', { skip
     }
     await assert.rejects(ctx.tools.executable('note_search', agent).execute({ query: 'note' }, { agent }), /真实工作区/)
   }
+
+  const { output } = ctx.tools.executable('note_read', oldAgent)
+  const result = {
+    pageId: 'page', title: 'Short page', sectionId: 'section', notebookId: 'book', blocks: [],
+    preview: {
+      status: 'ready', revision: 2,
+      attachment: { attachmentId: 'preview', mediaType: 'image/webp', bytes: 400, width: 820, height: 1120, name: 'note-preview.webp' },
+    },
+  }
+  assert.deepEqual(validateJsonSchemaValue(output.schema, result, 'value'), [])
 })

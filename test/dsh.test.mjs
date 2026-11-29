@@ -153,6 +153,18 @@ test('uses the current native draft for plain text, sourced quotes and PNG attac
   assert.equal(disposeCount(), 1)
 })
 
+test('note excerpts and screenshots identify the original note in the draft', async () => {
+  const { bridge, inserted, pasted } = harness()
+  const source = { title: '研究笔记' }
+  await bridge.add({ kind: 'text', text: '公式说明', source, noteTarget: { pageId: 'page-1', blockId: 'block-2' } }, 's1')
+  await bridge.add({ kind: 'image', blob: new Blob(['image bytes'], { type: 'image/png' }), source,
+    noteTarget: { pageId: 'page-1' } }, 's1')
+  assert.equal(inserted[0].text, '来源：研究笔记\n笔记页 ID：page-1\n内容块 ID：block-2\n\n公式说明')
+  assert.equal(inserted[1].text, '来源：研究笔记\n笔记页 ID：page-1')
+  assert.equal(pasted.length, 1)
+  bridge.dispose()
+})
+
 test('reopens native Windows PDFs through DSH resource routing and finds their page', async () => {
   const path = 'C:\\研究\\note #2.pdf'
   assert.equal(pdfResourceAddress('s/1', path), 'dsh-resource://file/session/s%2F1/C:/%E7%A0%94%E7%A9%B6/note%20%232.pdf')

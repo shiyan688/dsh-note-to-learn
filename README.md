@@ -11,19 +11,19 @@
 在 DSH Desktop 的插件管理中选择官方 npm 注册表，搜索 `dsh-note-to-learn`。如果已经注册了 `dsh` 命令，也可以完全退出 Desktop 后在 PowerShell 中运行：
 
 ```powershell
-dsh plugin --profile desktop add dsh-note-to-learn@0.1.8
+dsh plugin --profile desktop add dsh-note-to-learn@0.1.9
 ```
 
-[查看 npm 安装包](https://www.npmjs.com/package/dsh-note-to-learn/v/0.1.8)
+[查看 npm 安装包](https://www.npmjs.com/package/dsh-note-to-learn/v/0.1.9)
 
 ### 从 GitHub 安装
 
-从 [GitHub Releases](https://github.com/shiyan688/dsh-note-to-learn/releases) 下载 `dsh-note-to-learn-0.1.8.tgz`。插件面向官方 DSH Desktop 0.2.2 候选版本。先启动一次 Desktop 初始化，再在插件管理中添加下载的安装包。
+从 [GitHub Releases](https://github.com/shiyan688/dsh-note-to-learn/releases) 下载 `dsh-note-to-learn-0.1.9.tgz`。插件面向官方 DSH Desktop 0.2.2 候选版本。先启动一次 Desktop 初始化，再在插件管理中添加下载的安装包。
 
 如果已通过 Desktop 注册 `dsh` 命令，也可以完全退出 Desktop，在安装包所在目录执行以下命令。
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.8.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.9.tgz'
 ```
 
 重新打开 Desktop，进入一个有工作区的会话，在右侧栏的工具列表选择 **学习笔记**。左侧栏底部也提供 **学习笔记** 入口。
@@ -32,10 +32,14 @@ dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.8.tgz'
 
 ## 阅读、提问和摘录
 
+打开笔记时默认进入阅读模式。可以选中文字、套索选图、提问或使用图示。需要亲自修改时，点击标题旁的 **编辑**，改完点 **完成**。Agent 可以在阅读模式下写回笔记。
+
+用底栏的 **上一页 / 下一页** 按笔记本目录顺序翻页。窄侧栏用箭头显示这两个按钮，悬停可看目标页名。
+
 - 在 DSH 侧栏浏览器或 PDF 预览中选中文字并右键。选择添加到对话或保存到笔记。右键也可以开始区域截图。
 - 摘录文字或截图直接进入 DSH 原生草稿，草稿可以编辑和移除材料。点击 DSH 的发送按钮后由当前模型处理。图像分析需要支持图像输入的模型。
-- 在纸面上选中文字、图片或套索圈选笔迹，再选 **选区问 AI**。输入框会按选区类型给出一条本地生成的灰色问题建议。按 Tab 接受，按 Esc 或直接输入可忽略。接受建议只修改草稿。
-- 在 DSH 回答中选中段落、公式或图片并右键保存。打开目标笔记页后点击纸面放置，或选择追加到页面。比较表、分步推导和待办清单会整理为可编辑内容，并保留可展开的摘录原文。
+- 在纸面上选中文字、图片或套索圈选笔迹，再选 **选区问 AI**。草稿会带上对应的笔记页，单块文字选区还会标出内容块。输入框会按选区类型给出一条本地生成的灰色问题建议。按 Tab 接受，按 Esc 或直接输入可忽略。接受建议只修改草稿。
+- 在 DSH 回答中选中段落、公式或图片并右键保存。打开目标笔记页并点 **编辑**，再点击纸面放置，或选择追加到页面。比较表、分步推导和待办清单会整理为可编辑内容，并保留可展开的摘录原文。
 - 资料菜单可以导入本地 PDF 或 Markdown。在线 PDF 需要站点允许直接读取，站点限制时可先下载再导入。PDF 页面按原页码导入并可在上面写批注。
 
 ## 本地笔记
@@ -44,17 +48,17 @@ dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.8.tgz'
 
 点击纸面工具栏的 **附件** 插入本地图片或文件。也可以把图片文件拖到纸面的指定位置，或在普通文字块里粘贴剪贴板里的图片。网页和 PDF 的区域截图可以直接存为图片块。
 
-从 **页面操作 → 插入两张卡片** 添加概率练习。切换不放回和独立抽取，比较四种结果的概率，记下总结与疑问。**加入 DSH 草稿** 会把练习状态和你的疑问放进可编辑草稿。
+在编辑模式下，从 **页面操作 → 插入两张卡片** 添加概率练习。切换不放回和独立抽取，比较四种结果的概率，记下总结与疑问。阅读模式下切换抽样规则仅用于比较。**加入 DSH 草稿** 会把当前练习状态和你的疑问放进可编辑草稿。
 
-**页面操作**里还可以插入可点击流程图或交互条形图。点击流程图的步骤查看解释，切换条形图的条件就在同一刻度下比较结果。用 **编辑 Markdown** 修改 `note-figure` 代码块里的数据。Markdown 导出保留数据，Agent 的整页截图和 PDF 导出显示默认状态。
+**页面操作**里还可以插入可点击流程图、科研图和交互条形图。流程图可以分支、汇合或回到前一步，点节点查看解释和后续关系。科研图支持同一坐标系里的多曲线、散点和误差棒，选择数据系列后可以移动滑块读数。用 **编辑 Markdown** 修改 `note-figure` 代码块里的数据。Markdown 导出保留数据，Agent 预览和 PDF 导出显示默认状态。
 
 笔记本、分区、子页、页面链接、标签、全文搜索、页面历史、回收站和备份。纸面支持自由排布、富文本、表格、清单、附件、压感笔、荧光、橡皮、形状和撤销重做。图像 OCR 由本机识别简体中文或英语，结果可检索和修改。PDF 导出保留视觉布局，Markdown 和 JSON 备份保留可编辑内容。带素材的 Markdown 导出为 ZIP，里面包含正文和附件。
 
 数据保存在 `$DSH_HOME/storages/dsh-note-to-learn`，按会话工作目录归档。同一工作目录里的会话共享笔记。恢复备份会替换当前工作区的笔记，备份文件包含正文、附件和回收站内容，页面历史留在本机数据目录。云同步、多人协作和录音转写留作后续版本。
 
-DSH Agent 可以用 `note_list` 浏览目录和回收站，用 `note_search` 和 `note_read` 查找并读取笔记。`note_create` 和 `note_edit` 会引导 Agent 用可渲染的 LaTeX 写公式，说明符号和假设，并给每个主要难点配小图和例子。工具参数中有混排和交互图示例。`note_manage` 支持新建笔记本和分区、重命名、移动或复制页面，以及移入回收站与恢复。用 `note_edit` 修改或删除单个内容块时，先读取该块的最新 `blockVersion`。成功写入会返回已保存的 `revision`。
+DSH Agent 可以用 `note_list` 浏览目录和回收站，用 `note_search` 和 `note_read` 查找并读取笔记。`note_create` 和 `note_edit` 的参数包含公式、节点连线图、科研图和条形图示例，Agent 可以把图与对应的正文混排。`note_figure` 可用图的数据追加或替换独立图块，写入后返回预览和诊断。`note_manage` 支持新建、重命名、移动、复制和恢复笔记。替换内容块时使用 `note_read` 返回的最新 `blockVersion`。预览会提示适合配图的流程或趋势章节。
 
-Agent 完成编辑后会收到视觉检查步骤。它用 `note_read({ pageId, preview: true })` 读取同一修订的整页渲染图，检查公式渲染、图示标签和表格可读性，修正后再取图核对。运行时需要在 DSH Desktop 或网页客户端打开该会话，并使用支持图片输入的模型。
+插件为 Markdown 统一正文、标题、引用、公式、表格和交互图的排版。整列顺排页按内容实测高度展开。会话在 DSH Desktop 或网页客户端打开时，`note_create` 和 `note_edit` 保存后会返回该修订的第一段渲染图及全页诊断。诊断会标明 LaTeX 编译失败、未闭合定界符、无效图示和内容溢出的位置。Agent 可以用 `note_read({ pageId, preview: true, previewPart: 2 })` 查看后续段落，用 `note_edit` 修正，再检查新修订的图。支持图片输入的模型可以看图，文字模型仍可读取诊断。
 
 ## 开发
 

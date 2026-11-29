@@ -11,26 +11,30 @@
 Open the DSH Desktop plug-in manager, choose the official npm registry, and search for `dsh-note-to-learn`. If Desktop has registered the `dsh` command, close Desktop and run the following in PowerShell.
 
 ```powershell
-dsh plugin --profile desktop add dsh-note-to-learn@0.1.8
+dsh plugin --profile desktop add dsh-note-to-learn@0.1.9
 ```
 
-[View the npm package](https://www.npmjs.com/package/dsh-note-to-learn/v/0.1.8)
+[View the npm package](https://www.npmjs.com/package/dsh-note-to-learn/v/0.1.9)
 
 ### Install from GitHub
 
 The plug-in targets DSH Desktop 0.2.2 release candidates. Open Desktop once to initialize its profile. Download the installation package from [GitHub Releases](https://github.com/shiyan688/dsh-note-to-learn/releases) and add it from the Desktop plug-in manager. If DSH Desktop has registered the `dsh` command, you can also close Desktop and install the downloaded package from PowerShell.
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.8.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.9.tgz'
 ```
 
 Reopen Desktop, open a workspace session, and choose **学习笔记** in the right sidebar tools or at the bottom of the left sidebar. Choose **English** in the notebook's **语言 / Language** selector. Menus, dialogs, and new suggested questions follow that setting. Your existing note content and titles stay in the language you wrote them in.
 
 ## Read, ask, and save the answer
 
+Notes open in reading mode. Select text, lasso an area, ask AI, or explore a figure. To make your own changes, choose **Edit** beside the title, then **Done** when finished. The agent can write back while you read.
+
+Use **Previous page** and **Next page** in the footer to follow the notebook's page order. In a narrow sidebar the buttons appear as arrows. Hover over a button to see the destination page title.
+
 1. Select text in the sidebar browser or PDF preview, then right-click to add it to the conversation draft or save it to a note. The same menu starts a region screenshot.
-2. On a note page, select text or an image, or lasso handwriting. Choose **Ask AI about selection** to add the material to the DSH composer. A locally generated question appears in gray. Press **Tab** to accept it, or **Esc** to dismiss it. Edit the draft and send it when ready. Image analysis requires a model that accepts images.
-3. Select part of a DSH reply and right-click to save it. Click the destination page to place the excerpt, or append it to the page. Comparisons, step-by-step derivations, and task lists become editable note content. The original excerpt stays available to expand.
+2. On a note page, select text or an image, or lasso handwriting. Choose **Ask AI about selection** to add the material and its note location to the DSH composer. A locally generated question appears in gray. Press **Tab** to accept it, or **Esc** to dismiss it. Edit the draft and send it when ready. Image analysis requires a model that accepts images.
+3. Select part of a DSH reply and right-click to save it. Choose **Edit** on the destination page, then click the canvas to place the excerpt or append it to the page. Comparisons, step-by-step derivations, and task lists become editable note content. The original excerpt stays available to expand.
 
 The **Import & backup** menu imports local PDF and Markdown files. An online PDF must allow direct access. If the site blocks it, download the file and import it locally. Imported PDFs keep their page numbers and support annotations.
 
@@ -40,9 +44,11 @@ Type or paste `$...$` for an inline formula or `$$...$$` for a display formula i
 
 Use **Insert image or file attachment** on the paper toolbar or drop a local image where you want it on the page. You can also paste an image from the clipboard into a regular text block and save web or PDF region captures as image blocks.
 
-Choose **Page actions → Insert Two Cards** to add a probability exercise. Switch between drawing without replacement and independent draws to compare the four outcome probabilities. Record a summary and a question, then use **Add to DSH draft** to put the exercise state and your question into the editable composer.
+In edit mode, choose **Page actions → Insert Two Cards** to add a probability exercise. Switch between drawing without replacement and independent draws to compare the four outcomes. In reading mode, the switch is a temporary comparison. **Add to DSH draft** puts the current exercise state and your question into the editable composer.
 
-**Page actions** also has a clickable flow diagram and an interactive bar chart. Open a step to read its explanation, or switch scenarios to compare values on a shared scale. Use **Edit Markdown** to change the data in the `note-figure` block. Markdown exports retain the figure data. Agent previews and exported PDFs show the default state.
+**Page actions** also has clickable diagrams, scientific plots, and interactive bar charts. Diagrams support branches, joins, and feedback. Plots support multiple lines, scatter points, and uncertainty intervals with labeled axes and a data-point slider. Use **Edit Markdown** to change the `note-figure` data. Markdown exports retain the figure data. Agent previews and exported PDFs show the default state.
+
+Agents can append or replace a standalone editable figure with `note_figure`. Use the same figure JSON beside the relevant text in `note_create` or `note_edit`. The render review suggests diagrams or plots for sections on workflows or trends.
 
 Organize pages into notebooks, sections, and subpages. Link pages, add tags, and search text and OCR results. Use rich text, tables, checklists, attachments, pressure-sensitive ink, highlighters, an eraser, and shapes on the canvas. Pages have version history and a trash folder. On-device OCR reads Simplified Chinese and English.
 
@@ -50,7 +56,7 @@ Notes live in `$DSH_HOME/storages/dsh-note-to-learn`, grouped by workspace path.
 
 The DSH agent can browse the notebook hierarchy and recycle bin with `note_list` and find and read notes with `note_search` and `note_read`. The `note_create` and `note_edit` tools guide the agent to use renderable LaTeX, define symbols and assumptions, and illustrate each difficult point with a small figure and example. Their parameters include mixed Markdown and interactive figure examples. With `note_manage`, the agent can create notebooks and sections, rename entries, move or copy pages, and trash or restore entries. Read the latest `blockVersion` before replacing or removing a block with `note_edit`. A successful write returns the saved `revision`.
 
-After an edit, the tool result asks the agent to review the page visually. The agent uses `note_read({ pageId, preview: true })` to check the equations, figure labels, and table legibility in a full-page image of that revision. It fixes issues and checks a fresh preview. This requires an image-capable model and the session to be open in DSH Desktop or the web client.
+Markdown uses consistent typography for headings, quotations, equations, tables, and interactive figures. Full-width flowing pages size to their rendered content. With the session open in DSH Desktop or the web client, `note_create` and `note_edit` return the first preview image and whole-page diagnostics for the saved revision. Diagnostics identify invalid LaTeX, unclosed delimiters, invalid figures, and overflow by block and image part. The agent can inspect later parts with `note_read({ pageId, preview: true, previewPart: 2 })`, fix issues, and check the new revision. Image-capable models can see the preview. Text-only models still receive diagnostics.
 
 ## Develop
 

@@ -29,6 +29,7 @@
 }
 
 .nl-paper-toolbar { position: relative; z-index: 5; justify-content: space-between; }
+.nl-paper[data-mode="read"] .nl-paper-toolbar { justify-content: flex-end; }
 .nl-paper-format, .nl-paper-pen, .nl-paper-link-form { background: var(--ntl-rail, #f8fafc); }
 
 .nl-paper-tools, .nl-paper-actions, .nl-paper-zoom {
@@ -160,6 +161,7 @@
   color: var(--nl-paper-ink);
   overflow: hidden;
 }
+.nl-paper-sheet[data-reading] { --nl-paper-page: #fff; }
 .nl-paper-sheet[data-tool="text"] { cursor: text; }
 .nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) {
   cursor: crosshair;
@@ -186,9 +188,12 @@
   position: absolute;
   border: 1px solid transparent;
   min-width: 0;
+  min-height: var(--nl-paper-block-min-height, 0);
   color: var(--nl-paper-ink);
 }
-.nl-paper-block:is(:hover, :focus-within, .is-selected) { border-color: #94b3d9; }
+.nl-paper-sheet[data-reading] .nl-paper-block:not([data-placement="fixed"]) { min-height: 0; }
+.nl-paper[data-mode="edit"] .nl-paper-block:is(:hover, :focus-within, .is-selected),
+.nl-paper[data-mode="read"] .nl-paper-block.is-selected[data-kind="image"] { border-color: #94b3d9; }
 .nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-block { border-color: transparent; }
 .nl-paper-edit {
   outline: none;
@@ -216,6 +221,7 @@
 }
 .nl-paper-edit th { font-weight: 700; }
 .nl-paper-edit input[type="checkbox"] { accent-color: var(--nl-paper-blue); cursor: pointer; }
+.nl-paper-edit input[type="checkbox"]:disabled { cursor: default; }
 .nl-note-original {
   padding: 4px 8px;
   color: #526174;
@@ -251,6 +257,7 @@
 .nl-card-track { display: block; height: .56em; border-radius: 4px; background: #e0e8f0; }
 .nl-card-fill { display: block; height: 100%; border-radius: inherit; background: #346bab; }
 .nl-card-field { display: grid; gap: 3px; font-size: .9em; font-weight: 600; }
+.nl-card-field p { white-space: pre-wrap; font-weight: 400; }
 .nl-card-field textarea {
   width: 100%;
   min-width: 0;
@@ -318,6 +325,50 @@
 }
 .nl-figure-value { text-align: end; }
 .nl-figure-error { color: #a92d39; }
+.nl-figure-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.nl-diagram-surface, .nl-plot-surface { position: relative; min-width: 0; }
+.nl-diagram-surface {
+  display: grid;
+  gap: 1.9em;
+  padding: .22em .55em;
+}
+.nl-diagram-surface[data-side-routes] { padding-inline-end: 1.85em; }
+.nl-diagram-level {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: .58em .8em;
+}
+.nl-note-figure .nl-diagram-node {
+  flex: 1 1 8.2em;
+  min-height: 2.55em;
+  max-width: 14.5em;
+  border-radius: 7px;
+}
+.nl-diagram-connections, .nl-figure-caption {
+  color: var(--nl-note-muted, #526174);
+  font-size: .85em;
+}
+.nl-plot-surface { height: clamp(172px, 11em, 285px); }
+.nl-plot-axis, .nl-plot-probe {
+  color: var(--nl-note-muted, #526174);
+  font-size: .88em;
+}
+.nl-plot-axis-x { text-align: center; }
+.nl-plot-legend .nl-plot-series { display: inline-flex; align-items: center; gap: .45em; }
+.nl-plot-key { flex: none; width: .62em; height: .62em; border-radius: 50%; }
+.nl-plot-probe { display: flex; align-items: center; gap: .7em; }
+.nl-plot-probe input { flex: 1; min-width: 0; accent-color: #2b777a; }
+.nl-plot-readout { display: block; font-variant-numeric: tabular-nums; }
 .nl-paper-formula {
   display: inline-block;
   max-width: 100%;
@@ -330,7 +381,7 @@
   margin-block: .35em;
   overflow: auto;
 }
-.nl-paper-formula:has(math):hover { background: #edf4fd; }
+.nl-paper[data-mode="edit"] .nl-paper-formula:has(math):hover { background: #edf4fd; }
 .nl-paper-formula:focus-visible {
   outline: 2px solid var(--nl-paper-blue);
   outline-offset: 2px;
@@ -381,16 +432,135 @@
   outline: 0;
   font: 16px/1.5 Consolas, monospace;
 }
+.nl-paper-reading-block > .nl-paper-edit {
+  color: #1f242a;
+  font: 23px/1.64 "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+.nl-paper-sheet[data-reading] .nl-paper-markdown-toggle {
+  position: absolute;
+  inset: -1.65em 0 auto auto;
+  opacity: 0;
+}
+.nl-paper-sheet[data-reading] .nl-paper-block:is(:hover, :focus-within, .is-selected) .nl-paper-markdown-toggle {
+  opacity: 1;
+}
+.nl-paper-edit.nl-paper-prose {
+  --nl-note-line: #e0e3e7;
+  --nl-note-wash: #f3f5f6;
+  --nl-note-heading: #192026;
+  --nl-note-muted: #555d65;
+  padding-block: 8px;
+}
 .nl-paper-markdown-preview { white-space: normal; }
-.nl-paper-markdown-preview math[display="block"] {
-  margin-block: .45em;
-  overflow-x: auto;
+.nl-paper-edit.nl-paper-prose > :first-child { margin-block-start: 0; }
+.nl-paper-edit.nl-paper-prose > :last-child { margin-block-end: 0; }
+.nl-paper-edit.nl-paper-prose p { margin-block: 0 .8em; }
+.nl-paper-edit.nl-paper-prose :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.35em .42em;
+  color: var(--nl-note-heading);
+  font-weight: 650;
+  line-height: 1.36;
+}
+.nl-paper-edit.nl-paper-prose h1 { font-size: 1.43em; }
+.nl-paper-edit.nl-paper-prose h2 { font-size: 1.19em; }
+.nl-paper-edit.nl-paper-prose h3 { font-size: 1.04em; }
+.nl-paper-edit.nl-paper-prose h2 + h3 { margin-block-start: .62em; }
+.nl-paper-edit.nl-paper-prose :is(h4, h5, h6) { font-size: .98em; }
+.nl-paper-edit.nl-paper-prose :is(ol, ul) { margin-block: .4em .88em; }
+.nl-paper-edit.nl-paper-prose li + li { margin-block-start: .17em; }
+.nl-paper-edit.nl-paper-prose li::marker { color: var(--nl-note-muted); }
+.nl-paper-edit.nl-paper-prose blockquote {
+  margin: .8em 0 1em;
+  padding: .04em 0 .04em .85em;
+  border-inline-start: 3px solid #c8ced4;
+  color: var(--nl-note-muted);
+}
+.nl-paper-edit.nl-paper-prose blockquote > :last-child { margin-bottom: 0; }
+.nl-paper-edit.nl-paper-prose table {
+  width: 100%;
+  margin-block: .65em 1.15em;
+  font-size: .9em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.nl-paper-edit.nl-paper-prose :is(td, th) {
+  min-width: 0;
+  padding: .48em .52em;
+  border: 0;
+  border-bottom: 1px solid var(--nl-note-line);
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.nl-paper-edit.nl-paper-prose th {
+  color: var(--nl-note-heading);
+  font-weight: 650;
+  overflow-wrap: break-word;
+  text-align: start;
+}
+.nl-paper-edit.nl-paper-prose tr > :first-child { min-width: 5.4em; padding-inline-start: 0; }
+.nl-paper-edit.nl-paper-prose tr > :last-child { padding-inline-end: 0; }
+.nl-paper-edit.nl-paper-prose tbody tr:last-child > td { border-bottom: 0; }
+.nl-paper-edit.nl-paper-prose hr {
+  margin-block: 1.15em;
+  border: 0;
+  border-top: 1px solid var(--nl-note-line);
+}
+.nl-paper-markdown-preview .nl-paper-display-math,
+.nl-paper-reading-block .nl-paper-formula[data-display="block"] {
+  display: block;
   max-width: 100%;
+  margin-block: .69em .87em;
+  padding-block: .18em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: min(1em, 20px);
+}
+.nl-paper-markdown-preview :is(.katex-error, .nl-paper-math-delimiter-error) {
+  color: #982e30;
+  text-decoration: underline dotted;
+  text-underline-offset: .15em;
+}
+.nl-paper-prose .nl-note-figure {
+  gap: .65em;
+  margin-block: .85em 1.15em;
+  padding: .78em .84em;
+  border-color: var(--nl-note-line);
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+}
+.nl-paper-prose .nl-note-figure :is(h3, p) { margin: 0; }
+.nl-paper-prose .nl-note-figure .nl-figure-control {
+  padding: .3em .58em;
+  border-color: #d9dfe3;
+  color: #414c55;
+  font-weight: 600;
+}
+.nl-paper-prose .nl-note-figure .nl-figure-control[aria-pressed="true"] {
+  border-color: #80aaa9;
+  background: #eaf4f3;
+  color: #205b5d;
+}
+.nl-paper-prose .nl-figure-arrow, .nl-paper-prose .nl-figure-scale { color: var(--nl-note-muted); }
+.nl-paper-prose .nl-figure-detail { background: var(--nl-note-wash); }
+.nl-paper-prose .nl-figure-graph .nl-card-track { background: #e9eeef; }
+.nl-paper-prose .nl-figure-graph .nl-card-fill { background: #327c7e; }
+.nl-paper-prose :not(pre) > code {
+  padding: .03em .28em;
+  border-radius: 4px;
+  background: var(--nl-note-wash);
+  font-size: .89em;
 }
 .nl-paper-edit pre {
   padding: 5px 7px;
   background: #eef3f8;
   white-space: pre-wrap;
+}
+.nl-paper-edit.nl-paper-prose pre {
+  padding: .56em .72em;
+  border-radius: 7px;
+  background: var(--nl-note-wash);
+  font-size: .88em;
 }
 .nl-paper-move, .nl-paper-resize {
   position: absolute;

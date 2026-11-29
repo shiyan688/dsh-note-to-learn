@@ -78,3 +78,17 @@ test('single blocks and fixed canvas positions keep their coordinates', () => {
   assert.equal(pdf.bounds.get(auto.id).y, auto.y)
   assert.equal(pdf.height, page.height)
 })
+
+test('full-width flowing notes use measured content height and respect requested extra writing space', () => {
+  const blocks = [
+    { id: 'first', x: 38, y: 38, width: 744, height: 2900 },
+    { id: 'second', x: 38, y: 3000, width: 744, height: 900 },
+  ].map(block => ({ ...block, kind: 'text', markdown: 'Notes', placement: 'flow' }))
+  const page = { width: 820, height: 3936, blocks }
+  const measure = id => id === 'first' ? 1050 : 340
+  const compact = measurePaperLayout(page, measure)
+  assert.equal(compact.bounds.get('second').y, 38 + 1050 + 24)
+  assert.equal(compact.height, 38 + 1050 + 24 + 340 + 36)
+  const extended = measurePaperLayout({ ...page, height: page.height + 440 }, measure)
+  assert.equal(extended.height, compact.height + 440)
+})

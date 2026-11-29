@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { apply } from '../lib/index.js'
+import { DIAGRAM_EXAMPLE, PLOT_EXAMPLE } from '../lib/note-figures.js'
 import { registerNoteTools } from '../lib/note-tools.js'
 import { createStore } from '../lib/store.js'
 
@@ -245,7 +246,7 @@ test('the installed tools return complete schemas after disposal and reinstallat
       const schemas = requestSchemas(agent)
       assert.deepEqual(schemas, before)
       assert.deepEqual(schemas.map(schema => schema.name).sort(),
-        ['note_create', 'note_edit', 'note_list', 'note_manage', 'note_read', 'note_search'])
+        ['note_create', 'note_edit', 'note_figure', 'note_list', 'note_manage', 'note_read', 'note_search'])
       for (const schema of schemas) {
         assert.ok(schema.description)
         assert.deepEqual(JSON.parse(JSON.stringify(schema)), schema)
@@ -254,6 +255,29 @@ test('the installed tools return complete schemas after disposal and reinstallat
       await assert.rejects(registry.get('note_search').tool.execute({ query: 'test' }, { agent }), /真实工作区/)
     }
   } finally { cleanup() }
+})
+
+test('the figure tool appends and replaces validated editable figures without overwriting prose', async t => {
+  const { call, store, cwd } = await setup(t)
+  const { pageId, blockId: proseId } = await call('note_create', { title: 'Figure test', markdown: 'Keep this explanation.' })
+  const invalid = { ...DIAGRAM_EXAMPLE, edges: [{ from: 'draft', to: 'missing' }] }
+  await assert.rejects(call('note_figure', { pageId, spec: JSON.stringify(invalid) }), /connect existing node ids/)
+  const misplaced = { ...PLOT_EXAMPLE, series: PLOT_EXAMPLE.series.map(series => ({ ...series, mode: 'scatter' })) }
+  await assert.rejects(call('note_figure', { pageId, spec: JSON.stringify(misplaced) }), /top-level mode/)
+  const { blockId } = await call('note_figure', { pageId, spec: JSON.stringify(DIAGRAM_EXAMPLE) })
+  const [original] = (await call('note_read', { pageId, blockId })).blocks
+  const { blockId: replacedId } = await call('note_figure', { pageId, blockId, expectedBlockVersion: original.blockVersion,
+    spec: JSON.stringify({ ...PLOT_EXAMPLE, mode: 'scatter' }) })
+  assert.equal(replacedId, blockId)
+  await assert.rejects(call('note_figure', { pageId, blockId, expectedBlockVersion: original.blockVersion,
+    spec: JSON.stringify(DIAGRAM_EXAMPLE) }), /已变化/)
+  const [prose] = (await call('note_read', { pageId, blockId: proseId })).blocks
+  await assert.rejects(call('note_figure', { pageId, blockId: proseId, expectedBlockVersion: prose.blockVersion,
+    spec: JSON.stringify(PLOT_EXAMPLE) }), /独立图示块/)
+  const { state, revision } = await store.read(cwd)
+  assert.equal(revision, 3)
+  assert.equal(state.pages[0].blocks[0].text, 'Keep this explanation.')
+  assert.match(state.pages[0].blocks[1].markdown, /"mode":"scatter"/)
 })
 
 test('execution resolves the workspace lazily from the session and workspace fallbacks', async t => {
