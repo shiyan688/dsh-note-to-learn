@@ -486,7 +486,7 @@
         var elems = desc.stat_desc.elems;
         var n, m;
         var max_code = -1;
-        var node;
+        var node2;
         s.heap_len = 0;
         s.heap_max = HEAP_SIZE;
         for (n = 0; n < elems; n++) {
@@ -498,19 +498,19 @@
           }
         }
         while (s.heap_len < 2) {
-          node = s.heap[++s.heap_len] = max_code < 2 ? ++max_code : 0;
-          tree[node * 2] = 1;
-          s.depth[node] = 0;
+          node2 = s.heap[++s.heap_len] = max_code < 2 ? ++max_code : 0;
+          tree[node2 * 2] = 1;
+          s.depth[node2] = 0;
           s.opt_len--;
           if (has_stree) {
-            s.static_len -= stree[node * 2 + 1];
+            s.static_len -= stree[node2 * 2 + 1];
           }
         }
         desc.max_code = max_code;
         for (n = s.heap_len >> 1; n >= 1; n--) {
           pqdownheap(s, tree, n);
         }
-        node = elems;
+        node2 = elems;
         do {
           n = s.heap[
             1
@@ -532,13 +532,13 @@
           ];
           s.heap[--s.heap_max] = n;
           s.heap[--s.heap_max] = m;
-          tree[node * 2] = tree[n * 2] + tree[m * 2];
-          s.depth[node] = (s.depth[n] >= s.depth[m] ? s.depth[n] : s.depth[m]) + 1;
-          tree[n * 2 + 1] = tree[m * 2 + 1] = node;
+          tree[node2 * 2] = tree[n * 2] + tree[m * 2];
+          s.depth[node2] = (s.depth[n] >= s.depth[m] ? s.depth[n] : s.depth[m]) + 1;
+          tree[n * 2 + 1] = tree[m * 2 + 1] = node2;
           s.heap[
             1
             /*SMALLEST*/
-          ] = node++;
+          ] = node2++;
           pqdownheap(
             s,
             tree,
@@ -4258,6 +4258,8 @@
 
   // lib/messages.en.js
   var messages_en_default = {
+    "\u95EE AI": "Ask AI",
+    "\u5DE6\u53F3\u6EDA\u52A8\u67E5\u770B\u5B8C\u6574\u516C\u5F0F": "Scroll horizontally to read the full equation",
     "\u6DFB\u52A0\u5230\u5B66\u4E60\u7B14\u8BB0": "Add to Learn Notes",
     "\u53D6\u6D88": "Cancel",
     "\u9009\u62E9\u653E\u7F6E\u4F4D\u7F6E": "Choose where to place it",
@@ -4480,6 +4482,7 @@
     "\u63D2\u5165\u79D1\u7814\u56FE": "Insert scientific plot",
     "\u63D2\u5165\u4EA4\u4E92\u6761\u5F62\u56FE": "Insert interactive bar chart",
     "\u6D41\u7A0B\u6B65\u9AA4": "Process steps",
+    "\u8D77\u70B9": "Start",
     "\u4E0B\u4E00\u6B65 {0}": "Next steps: {0}",
     "\u9009\u62E9\u6570\u636E\u7CFB\u5217": "Select a data series",
     "\u8BFB\u6570\u4F4D\u7F6E": "Data point",
@@ -5249,8 +5252,8 @@
         throw new Error("Unknown stretchy delimiter.");
     }
   };
-  function isMathDomNode(node) {
-    return "toText" in node;
+  function isMathDomNode(node2) {
+    return "toText" in node2;
   }
   var DocumentFragment = class {
     // Never used; needed for satisfying interface.
@@ -5400,16 +5403,16 @@
     }
   };
   var toNode = function toNode2(tagName) {
-    var node = document.createElement(tagName);
-    node.className = createClass(this.classes);
-    Object.assign(node.style, this.style);
+    var node2 = document.createElement(tagName);
+    node2.className = createClass(this.classes);
+    Object.assign(node2.style, this.style);
     for (var attr of Object.keys(this.attributes)) {
-      node.setAttribute(attr, this.attributes[attr]);
+      node2.setAttribute(attr, this.attributes[attr]);
     }
     for (var i5 = 0; i5 < this.children.length; i5++) {
-      node.appendChild(this.children[i5].toNode());
+      node2.appendChild(this.children[i5].toNode());
     }
-    return node;
+    return node2;
   };
   var invalidAttributeNameRegex = /[\s"'>/=\x00-\x1f]/;
   var toMarkup = function toMarkup2(tagName) {
@@ -5513,12 +5516,12 @@
       return this.classes.includes(className);
     }
     toNode() {
-      var node = document.createElement("img");
-      node.src = this.src;
-      node.alt = this.alt;
-      node.className = "mord";
-      Object.assign(node.style, this.style);
-      return node;
+      var node2 = document.createElement("img");
+      node2.src = this.src;
+      node2.alt = this.alt;
+      node2.className = "mord";
+      Object.assign(node2.style, this.style);
+      return node2;
     }
     toMarkup() {
       var markup = '<img src="' + escape2(this.src) + '"' + (' alt="' + escape2(this.alt) + '"');
@@ -5573,7 +5576,7 @@
      * created if it is needed.
      */
     toNode() {
-      var node = document.createTextNode(this.text);
+      var node2 = document.createTextNode(this.text);
       var span = null;
       if (this.italic > 0) {
         span = document.createElement("span");
@@ -5588,10 +5591,10 @@
         Object.assign(span.style, this.style);
       }
       if (span) {
-        span.appendChild(node);
+        span.appendChild(node2);
         return span;
       } else {
-        return node;
+        return node2;
       }
     }
     /**
@@ -5635,14 +5638,14 @@
     }
     toNode() {
       var svgNS = "http://www.w3.org/2000/svg";
-      var node = document.createElementNS(svgNS, "svg");
+      var node2 = document.createElementNS(svgNS, "svg");
       for (var attr of Object.keys(this.attributes)) {
-        node.setAttribute(attr, this.attributes[attr]);
+        node2.setAttribute(attr, this.attributes[attr]);
       }
       for (var i5 = 0; i5 < this.children.length; i5++) {
-        node.appendChild(this.children[i5].toNode());
+        node2.appendChild(this.children[i5].toNode());
       }
-      return node;
+      return node2;
     }
     toMarkup() {
       var markup = '<svg xmlns="http://www.w3.org/2000/svg"';
@@ -5666,13 +5669,13 @@
     }
     toNode() {
       var svgNS = "http://www.w3.org/2000/svg";
-      var node = document.createElementNS(svgNS, "path");
+      var node2 = document.createElementNS(svgNS, "path");
       if (this.alternate) {
-        node.setAttribute("d", this.alternate);
+        node2.setAttribute("d", this.alternate);
       } else {
-        node.setAttribute("d", path[this.pathName]);
+        node2.setAttribute("d", path[this.pathName]);
       }
-      return node;
+      return node2;
     }
     toMarkup() {
       if (this.alternate) {
@@ -5689,11 +5692,11 @@
     }
     toNode() {
       var svgNS = "http://www.w3.org/2000/svg";
-      var node = document.createElementNS(svgNS, "line");
+      var node2 = document.createElementNS(svgNS, "line");
       for (var attr of Object.keys(this.attributes)) {
-        node.setAttribute(attr, this.attributes[attr]);
+        node2.setAttribute(attr, this.attributes[attr]);
       }
-      return node;
+      return node2;
     }
     toMarkup() {
       var markup = "<line";
@@ -5718,7 +5721,7 @@
       throw new Error("Expected span<HtmlDomNode> but got " + String(group) + ".");
     }
   }
-  var hasHtmlDomChildren = (node) => node instanceof Span || node instanceof Anchor || node instanceof DocumentFragment;
+  var hasHtmlDomChildren = (node2) => node2 instanceof Span || node2 instanceof Anchor || node2 instanceof DocumentFragment;
   var fontMetricsData = {
     "AMS-Regular": {
       "32": [0, 0, 0, 0, 0.25],
@@ -9496,32 +9499,32 @@
     }
     var glueOptions = options;
     if (expression.length === 1) {
-      var node = expression[0];
-      if (node.type === "sizing") {
-        glueOptions = options.havingSize(node.size);
-      } else if (node.type === "styling") {
-        glueOptions = options.havingStyle(styleMap$1[node.style]);
+      var node2 = expression[0];
+      if (node2.type === "sizing") {
+        glueOptions = options.havingSize(node2.size);
+      } else if (node2.type === "styling") {
+        glueOptions = options.havingStyle(styleMap$1[node2.style]);
       }
     }
     var dummyPrev = makeSpan([surrounding[0] || "leftmost"], [], options);
     var dummyNext = makeSpan([surrounding[1] || "rightmost"], [], options);
     var isRoot = isRealGroup === "root";
-    _traverseNonSpaceNodes(groups, (node2, prev) => {
+    _traverseNonSpaceNodes(groups, (node3, prev) => {
       var prevType = prev.classes[0];
-      var type = node2.classes[0];
+      var type = node3.classes[0];
       if (prevType === "mbin" && binRightCanceller.has(type)) {
         prev.classes[0] = "mord";
       } else if (type === "mbin" && binLeftCanceller.has(prevType)) {
-        node2.classes[0] = "mord";
+        node3.classes[0] = "mord";
       }
     }, {
       node: dummyPrev
     }, dummyNext, isRoot);
-    _traverseNonSpaceNodes(groups, (node2, prev) => {
+    _traverseNonSpaceNodes(groups, (node3, prev) => {
       var _tightSpacings$prevTy, _spacings$prevType;
       var prevType = getTypeOfDomTree(prev);
-      var type = getTypeOfDomTree(node2);
-      var space = prevType && type ? node2.hasClass("mtight") ? (_tightSpacings$prevTy = tightSpacings[prevType]) == null ? void 0 : _tightSpacings$prevTy[type] : (_spacings$prevType = spacings[prevType]) == null ? void 0 : _spacings$prevType[type] : null;
+      var type = getTypeOfDomTree(node3);
+      var space = prevType && type ? node3.hasClass("mtight") ? (_tightSpacings$prevTy = tightSpacings[prevType]) == null ? void 0 : _tightSpacings$prevTy[type] : (_spacings$prevType = spacings[prevType]) == null ? void 0 : _spacings$prevType[type] : null;
       if (space) {
         return makeGlue(space, glueOptions);
       }
@@ -9536,15 +9539,15 @@
     }
     var i5 = 0;
     for (; i5 < nodes.length; i5++) {
-      var node = nodes[i5];
-      var partialGroup = checkPartialGroup(node);
+      var node2 = nodes[i5];
+      var partialGroup = checkPartialGroup(node2);
       if (partialGroup) {
         _traverseNonSpaceNodes(partialGroup.children, callback, prev, null, isRoot);
         continue;
       }
-      var nonspace = !node.hasClass("mspace");
+      var nonspace = !node2.hasClass("mspace");
       if (nonspace) {
-        var result = callback(node, prev.node);
+        var result = callback(node2, prev.node);
         if (result) {
           if (prev.insertAfter) {
             prev.insertAfter(result);
@@ -9555,8 +9558,8 @@
         }
       }
       if (nonspace) {
-        prev.node = node;
-      } else if (isRoot && node.hasClass("katex-newline")) {
+        prev.node = node2;
+      } else if (isRoot && node2.hasClass("katex-newline")) {
         prev.node = makeSpan(["leftmost"]);
       }
       prev.insertAfter = /* @__PURE__ */ ((index) => (n) => {
@@ -9568,14 +9571,14 @@
       nodes.pop();
     }
   };
-  var checkPartialGroup = function checkPartialGroup2(node) {
-    if (node instanceof DocumentFragment || node instanceof Anchor || node instanceof Span && node.hasClass("enclosing")) {
-      return node;
+  var checkPartialGroup = function checkPartialGroup2(node2) {
+    if (node2 instanceof DocumentFragment || node2 instanceof Anchor || node2 instanceof Span && node2.hasClass("enclosing")) {
+      return node2;
     }
     return null;
   };
-  var _getOutermostNode = function getOutermostNode(node, side) {
-    var partialGroup = checkPartialGroup(node);
+  var _getOutermostNode = function getOutermostNode(node2, side) {
+    var partialGroup = checkPartialGroup(node2);
     if (partialGroup) {
       var children = partialGroup.children;
       if (children.length) {
@@ -9586,16 +9589,16 @@
         }
       }
     }
-    return node;
+    return node2;
   };
-  var getTypeOfDomTree = function getTypeOfDomTree2(node, side) {
-    if (!node) {
+  var getTypeOfDomTree = function getTypeOfDomTree2(node2, side) {
+    if (!node2) {
       return null;
     }
     if (side) {
-      node = _getOutermostNode(node, side);
+      node2 = _getOutermostNode(node2, side);
     }
-    var className = node.classes[0];
+    var className = node2.classes[0];
     return DomEnum[className] || null;
   };
   var makeNullDelimiter = function makeNullDelimiter2(options, classes) {
@@ -9719,14 +9722,14 @@
      * Converts the math node into a MathML-namespaced DOM element.
      */
     toNode() {
-      var node = document.createElementNS("http://www.w3.org/1998/Math/MathML", this.type);
+      var node2 = document.createElementNS("http://www.w3.org/1998/Math/MathML", this.type);
       for (var _ref2 of Object.entries(this.attributes)) {
         var attr = _ref2[0];
         var value = _ref2[1];
-        node.setAttribute(attr, value);
+        node2.setAttribute(attr, value);
       }
       if (this.classes.length > 0) {
-        node.className = createClass(this.classes);
+        node2.className = createClass(this.classes);
       }
       for (var i5 = 0; i5 < this.children.length; i5++) {
         if (this.children[i5] instanceof TextNode && this.children[i5 + 1] instanceof TextNode) {
@@ -9734,12 +9737,12 @@
           while (this.children[i5 + 1] instanceof TextNode) {
             text3 += this.children[++i5].toText();
           }
-          node.appendChild(new TextNode(text3).toNode());
+          node2.appendChild(new TextNode(text3).toNode());
         } else {
-          node.appendChild(this.children[i5].toNode());
+          node2.appendChild(this.children[i5].toNode());
         }
       }
-      return node;
+      return node2;
     }
     /**
      * Converts the math node into an HTML markup string.
@@ -9831,9 +9834,9 @@
       if (this.character) {
         return document.createTextNode(this.character);
       } else {
-        var node = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mspace");
-        node.setAttribute("width", makeEm(this.width));
-        return node;
+        var node2 = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mspace");
+        node2.setAttribute("width", makeEm(this.width));
+        return node2;
       }
     }
     /**
@@ -10300,7 +10303,7 @@
     minRuleThickness: settings.minRuleThickness,
     strict: settings.strict
   });
-  var displayWrap = function displayWrap2(node, settings) {
+  var displayWrap = function displayWrap2(node2, settings) {
     if (settings.displayMode) {
       var classes = ["katex-display"];
       if (settings.leqno) {
@@ -10309,9 +10312,9 @@
       if (settings.fleqn) {
         classes.push("fleqn");
       }
-      node = makeSpan(classes, [node]);
+      node2 = makeSpan(classes, [node2]);
     }
-    return node;
+    return node2;
   };
   var buildTree = function buildTree2(tree, expression, settings) {
     var options = optionsFromSettings(settings);
@@ -10383,9 +10386,9 @@
     "\\cdlongequal": "="
   };
   var stretchyMathML = function stretchyMathML2(label3) {
-    var node = new MathNode("mo", [new TextNode(stretchyCodePoint[label3.replace(/^\\/, "")])]);
-    node.setAttribute("stretchy", "true");
-    return node;
+    var node2 = new MathNode("mo", [new TextNode(stretchyCodePoint[label3.replace(/^\\/, "")])]);
+    node2.setAttribute("stretchy", "true");
+    return node2;
   };
   var katexImagesData = {
     //   path(s), minWidth, height, align
@@ -10594,31 +10597,31 @@
   function isAtom(value) {
     return Atoms.has(value);
   }
-  function assertNodeType(node, type) {
-    if (!node || node.type !== type) {
-      throw new Error("Expected node of type " + type + ", but got " + (node ? "node of type " + node.type : String(node)));
+  function assertNodeType(node2, type) {
+    if (!node2 || node2.type !== type) {
+      throw new Error("Expected node of type " + type + ", but got " + (node2 ? "node of type " + node2.type : String(node2)));
     }
-    return node;
+    return node2;
   }
-  function assertSymbolNodeType(node) {
-    var typedNode = checkSymbolNodeType(node);
+  function assertSymbolNodeType(node2) {
+    var typedNode = checkSymbolNodeType(node2);
     if (!typedNode) {
-      throw new Error("Expected node of symbol group type, but got " + (node ? "node of type " + node.type : String(node)));
+      throw new Error("Expected node of symbol group type, but got " + (node2 ? "node of type " + node2.type : String(node2)));
     }
     return typedNode;
   }
-  function checkSymbolNodeType(node) {
-    if (node.type === "atom" || NonAtoms.has(node.type)) {
-      return node;
+  function checkSymbolNodeType(node2) {
+    if (node2.type === "atom" || NonAtoms.has(node2.type)) {
+      return node2;
     }
     return null;
   }
   function assertCharacterGroup(group, errorMessage, allowSpaces) {
     var text3 = "";
-    for (var node of group.body) {
-      if (node.type === "textord") {
-        text3 += node.text;
-      } else if (allowSpaces && node.type === "spacing" && node.text === " ") {
+    for (var node2 of group.body) {
+      if (node2.type === "textord") {
+        text3 += node2.text;
+      } else if (allowSpaces && node2.type === "spacing" && node2.text === " ") {
         text3 += " ";
       } else {
         throw new ParseError(errorMessage, group);
@@ -10734,9 +10737,9 @@
   };
   var mathmlBuilder$9 = (group, options) => {
     var accentNode = group.isStretchy ? stretchyMathML(group.label) : new MathNode("mo", [makeText(group.label, group.mode)]);
-    var node = new MathNode("mover", [buildGroup2(group.base, options), accentNode]);
-    node.setAttribute("accent", "true");
-    return node;
+    var node2 = new MathNode("mover", [buildGroup2(group.base, options), accentNode]);
+    node2.setAttribute("accent", "true");
+    return node2;
   };
   var NON_STRETCHY_ACCENT_REGEX = new RegExp(["\\acute", "\\grave", "\\ddot", "\\tilde", "\\bar", "\\breve", "\\check", "\\hat", "\\vec", "\\dot", "\\mathring"].map((accent2) => "\\" + accent2).join("|"));
   defineFunction({
@@ -10826,16 +10829,16 @@
     },
     mathmlBuilder: (group, options) => {
       var accentNode = stretchyMathML(group.label);
-      var node = new MathNode("munder", [buildGroup2(group.base, options), accentNode]);
-      node.setAttribute("accentunder", "true");
-      return node;
+      var node2 = new MathNode("munder", [buildGroup2(group.base, options), accentNode]);
+      node2.setAttribute("accentunder", "true");
+      return node2;
     }
   });
   var paddedNode = (group) => {
-    var node = new MathNode("mpadded", group ? [group] : []);
-    node.setAttribute("width", "+0.6em");
-    node.setAttribute("lspace", "0.3em");
-    return node;
+    var node2 = new MathNode("mpadded", group ? [group] : []);
+    node2.setAttribute("width", "+0.6em");
+    node2.setAttribute("lspace", "0.3em");
+    return node2;
   };
   defineFunction({
     type: "xArrow",
@@ -10939,23 +10942,23 @@
     mathmlBuilder(group, options) {
       var arrowNode = stretchyMathML(group.label);
       arrowNode.setAttribute("minsize", group.label.charAt(0) === "x" ? "1.75em" : "3.0em");
-      var node;
+      var node2;
       if (group.body) {
         var upperNode = paddedNode(buildGroup2(group.body, options));
         if (group.below) {
           var lowerNode = paddedNode(buildGroup2(group.below, options));
-          node = new MathNode("munderover", [arrowNode, lowerNode, upperNode]);
+          node2 = new MathNode("munderover", [arrowNode, lowerNode, upperNode]);
         } else {
-          node = new MathNode("mover", [arrowNode, upperNode]);
+          node2 = new MathNode("mover", [arrowNode, upperNode]);
         }
       } else if (group.below) {
         var _lowerNode = paddedNode(buildGroup2(group.below, options));
-        node = new MathNode("munder", [arrowNode, _lowerNode]);
+        node2 = new MathNode("munder", [arrowNode, _lowerNode]);
       } else {
-        node = paddedNode();
-        node = new MathNode("mover", [arrowNode, node]);
+        node2 = paddedNode();
+        node2 = new MathNode("mover", [arrowNode, node2]);
       }
-      return node;
+      return node2;
     }
   });
   function htmlBuilder$9(group, options) {
@@ -10963,36 +10966,36 @@
     return makeSpan([group.mclass], elements, options);
   }
   function mathmlBuilder$8(group, options) {
-    var node;
+    var node2;
     var inner2 = buildExpression2(group.body, options);
     if (group.mclass === "minner") {
-      node = new MathNode("mpadded", inner2);
+      node2 = new MathNode("mpadded", inner2);
     } else if (group.mclass === "mord") {
       if (group.isCharacterBox) {
-        node = inner2[0];
-        node.type = "mi";
+        node2 = inner2[0];
+        node2.type = "mi";
       } else {
-        node = new MathNode("mi", inner2);
+        node2 = new MathNode("mi", inner2);
       }
     } else {
       if (group.isCharacterBox) {
-        node = inner2[0];
-        node.type = "mo";
+        node2 = inner2[0];
+        node2.type = "mo";
       } else {
-        node = new MathNode("mo", inner2);
+        node2 = new MathNode("mo", inner2);
       }
       if (group.mclass === "mbin") {
-        node.attributes.lspace = "0.22em";
-        node.attributes.rspace = "0.22em";
+        node2.attributes.lspace = "0.22em";
+        node2.attributes.rspace = "0.22em";
       } else if (group.mclass === "mpunct") {
-        node.attributes.lspace = "0em";
-        node.attributes.rspace = "0.17em";
+        node2.attributes.lspace = "0em";
+        node2.attributes.rspace = "0.17em";
       } else if (group.mclass === "mopen" || group.mclass === "mclose") {
-        node.attributes.lspace = "0em";
-        node.attributes.rspace = "0em";
+        node2.attributes.lspace = "0em";
+        node2.attributes.rspace = "0em";
       }
     }
-    return node;
+    return node2;
   }
   defineFunction({
     type: "mclass",
@@ -11096,15 +11099,15 @@
     },
     htmlBuilder(group, options) {
       var elements = buildExpression$1(group.body, options, true);
-      var node = makeSpan([group.mclass], elements, options);
-      node.style.textShadow = "0.02em 0.01em 0.04px";
-      return node;
+      var node2 = makeSpan([group.mclass], elements, options);
+      node2.style.textShadow = "0.02em 0.01em 0.04px";
+      return node2;
     },
     mathmlBuilder(group, style) {
       var inner2 = buildExpression2(group.body, style);
-      var node = new MathNode("mstyle", inner2);
-      node.setAttribute("style", "text-shadow: 0.02em 0.01em 0.04px");
-      return node;
+      var node2 = new MathNode("mstyle", inner2);
+      node2.setAttribute("style", "text-shadow: 0.02em 0.01em 0.04px");
+      return node2;
     }
   });
   var cdArrowFunctionName = {
@@ -11125,11 +11128,11 @@
       resetFont: true
     };
   };
-  var isStartOfArrow = (node) => {
-    return node.type === "textord" && node.text === "@";
+  var isStartOfArrow = (node2) => {
+    return node2.type === "textord" && node2.text === "@";
   };
-  var isLabelEnd = (node, endChar) => {
-    return (node.type === "mathord" || node.type === "atom") && node.text === endChar;
+  var isLabelEnd = (node2, endChar) => {
+    return (node2.type === "mathord" || node2.type === "atom") && node2.text === endChar;
   };
   function cdArrow(arrowChar, labels, parser) {
     var funcName = cdArrowFunctionName[arrowChar];
@@ -11373,9 +11376,9 @@
   };
   var mathmlBuilder$7 = (group, options) => {
     var inner2 = buildExpression2(group.body, options.withColor(group.color));
-    var node = new MathNode("mstyle", inner2);
-    node.setAttribute("mathcolor", group.color);
-    return node;
+    var node2 = new MathNode("mstyle", inner2);
+    node2.setAttribute("mathcolor", group.color);
+    return node2;
   };
   defineFunction({
     type: "color",
@@ -11451,14 +11454,14 @@
       return span;
     },
     mathmlBuilder(group, options) {
-      var node = new MathNode("mspace");
+      var node2 = new MathNode("mspace");
       if (group.newLine) {
-        node.setAttribute("linebreak", "newline");
+        node2.setAttribute("linebreak", "newline");
         if (group.size) {
-          node.setAttribute("height", makeEm(calculateSize(group.size, options)));
+          node2.setAttribute("height", makeEm(calculateSize(group.size, options)));
         }
       }
-      return node;
+      return node2;
     }
   });
   var globalMap = {
@@ -12179,8 +12182,8 @@
     }
   };
   var delimiters = /* @__PURE__ */ new Set(["(", "\\lparen", ")", "\\rparen", "[", "\\lbrack", "]", "\\rbrack", "\\{", "\\lbrace", "\\}", "\\rbrace", "\\lfloor", "\\rfloor", "\u230A", "\u230B", "\\lceil", "\\rceil", "\u2308", "\u2309", "<", ">", "\\langle", "\u27E8", "\\rangle", "\u27E9", "\\lt", "\\gt", "\\lvert", "\\rvert", "\\lVert", "\\rVert", "\\lgroup", "\\rgroup", "\u27EE", "\u27EF", "\\lmoustache", "\\rmoustache", "\u23B0", "\u23B1", "/", "\\backslash", "|", "\\vert", "\\|", "\\Vert", "\\uparrow", "\\Uparrow", "\\downarrow", "\\Downarrow", "\\updownarrow", "\\Updownarrow", "."]);
-  function isMiddleDelimNode(node) {
-    return "isMiddle" in node;
+  function isMiddleDelimNode(node2) {
+    return "isMiddle" in node2;
   }
   function checkDelimiter(delim, context) {
     var symDelim = checkSymbolNodeType(delim);
@@ -12218,17 +12221,17 @@
       if (group.delim !== ".") {
         children.push(makeText(group.delim, group.mode));
       }
-      var node = new MathNode("mo", children);
+      var node2 = new MathNode("mo", children);
       if (group.mclass === "mopen" || group.mclass === "mclose") {
-        node.setAttribute("fence", "true");
+        node2.setAttribute("fence", "true");
       } else {
-        node.setAttribute("fence", "false");
+        node2.setAttribute("fence", "false");
       }
-      node.setAttribute("stretchy", "true");
+      node2.setAttribute("stretchy", "true");
       var size = makeEm(sizeToMaxHeight[group.size]);
-      node.setAttribute("minsize", size);
-      node.setAttribute("maxsize", size);
-      return node;
+      node2.setAttribute("minsize", size);
+      node2.setAttribute("maxsize", size);
+      return node2;
     }
   });
   function assertParsed(group) {
@@ -12284,8 +12287,8 @@
       var innerDepth = 0;
       var hadMiddle = false;
       for (var i5 = 0; i5 < inner2.length; i5++) {
-        var node = inner2[i5];
-        if (isMiddleDelimNode(node)) {
+        var node2 = inner2[i5];
+        if (isMiddleDelimNode(node2)) {
           hadMiddle = true;
         } else {
           innerHeight = Math.max(inner2[i5].height, innerHeight);
@@ -12507,50 +12510,50 @@
   };
   var mathmlBuilder$6 = (group, options) => {
     var fboxsep;
-    var node = new MathNode(group.label.includes("colorbox") ? "mpadded" : "menclose", [buildGroup2(group.body, options)]);
+    var node2 = new MathNode(group.label.includes("colorbox") ? "mpadded" : "menclose", [buildGroup2(group.body, options)]);
     switch (group.label) {
       case "\\cancel":
-        node.setAttribute("notation", "updiagonalstrike");
+        node2.setAttribute("notation", "updiagonalstrike");
         break;
       case "\\bcancel":
-        node.setAttribute("notation", "downdiagonalstrike");
+        node2.setAttribute("notation", "downdiagonalstrike");
         break;
       case "\\phase":
-        node.setAttribute("notation", "phasorangle");
+        node2.setAttribute("notation", "phasorangle");
         break;
       case "\\sout":
-        node.setAttribute("notation", "horizontalstrike");
+        node2.setAttribute("notation", "horizontalstrike");
         break;
       case "\\fbox":
-        node.setAttribute("notation", "box");
+        node2.setAttribute("notation", "box");
         break;
       case "\\angl":
-        node.setAttribute("notation", "actuarial");
+        node2.setAttribute("notation", "actuarial");
         break;
       case "\\fcolorbox":
       case "\\colorbox":
         fboxsep = options.fontMetrics().fboxsep * options.fontMetrics().ptPerEm;
-        node.setAttribute("width", "+" + 2 * fboxsep + "pt");
-        node.setAttribute("height", "+" + 2 * fboxsep + "pt");
-        node.setAttribute("lspace", fboxsep + "pt");
-        node.setAttribute("voffset", fboxsep + "pt");
+        node2.setAttribute("width", "+" + 2 * fboxsep + "pt");
+        node2.setAttribute("height", "+" + 2 * fboxsep + "pt");
+        node2.setAttribute("lspace", fboxsep + "pt");
+        node2.setAttribute("voffset", fboxsep + "pt");
         if (group.label === "\\fcolorbox") {
           var thk = Math.max(
             options.fontMetrics().fboxrule,
             // default
             options.minRuleThickness
           );
-          node.setAttribute("style", "border: " + makeEm(thk) + " solid " + group.borderColor);
+          node2.setAttribute("style", "border: " + makeEm(thk) + " solid " + group.borderColor);
         }
         break;
       case "\\xcancel":
-        node.setAttribute("notation", "updiagonalstrike downdiagonalstrike");
+        node2.setAttribute("notation", "updiagonalstrike downdiagonalstrike");
         break;
     }
     if (group.backgroundColor) {
-      node.setAttribute("mathbackground", group.backgroundColor);
+      node2.setAttribute("mathbackground", group.backgroundColor);
     }
-    return node;
+    return node2;
   };
   defineFunction({
     type: "enclose",
@@ -13300,8 +13303,8 @@
       var symNode = checkSymbolNodeType(args[0]);
       var colalign = symNode ? [args[0]] : assertNodeType(args[0], "ordgroup").body;
       var cols = colalign.map(function(nde) {
-        var node = assertSymbolNodeType(nde);
-        var ca = node.text;
+        var node2 = assertSymbolNodeType(nde);
+        var ca = node2.text;
         if ("lcr".includes(ca)) {
           return {
             type: "align",
@@ -13420,8 +13423,8 @@
       var symNode = checkSymbolNodeType(args[0]);
       var colalign = symNode ? [args[0]] : assertNodeType(args[0], "ordgroup").body;
       var cols = colalign.map(function(nde) {
-        var node = assertSymbolNodeType(nde);
-        var ca = node.text;
+        var node2 = assertSymbolNodeType(nde);
+        var ca = node2.text;
         if ("lc".includes(ca)) {
           return {
             type: "align",
@@ -13839,12 +13842,12 @@
     return makeSpan(["mord"].concat(newOptions.sizingClasses(options)), [leftDelim, makeSpan(["mfrac"], [frac]), rightDelim], options);
   };
   var mathmlBuilder$3 = (group, options) => {
-    var node = new MathNode("mfrac", [buildGroup2(group.numer, options), buildGroup2(group.denom, options)]);
+    var node2 = new MathNode("mfrac", [buildGroup2(group.numer, options), buildGroup2(group.denom, options)]);
     if (!group.hasBarLine) {
-      node.setAttribute("linethickness", "0px");
+      node2.setAttribute("linethickness", "0px");
     } else if (group.barSize) {
       var ruleWidth = calculateSize(group.barSize, options);
-      node.setAttribute("linethickness", makeEm(ruleWidth));
+      node2.setAttribute("linethickness", makeEm(ruleWidth));
     }
     if (group.leftDelim != null || group.rightDelim != null) {
       var withDelims = [];
@@ -13853,7 +13856,7 @@
         leftOp.setAttribute("fence", "true");
         withDelims.push(leftOp);
       }
-      withDelims.push(node);
+      withDelims.push(node2);
       if (group.rightDelim != null) {
         var rightOp = new MathNode("mo", [new TextNode(group.rightDelim.replace("\\", ""))]);
         rightOp.setAttribute("fence", "true");
@@ -13861,7 +13864,7 @@
       }
       return makeRow(withDelims);
     }
-    return node;
+    return node2;
   };
   var wrapWithStyle = (frac, style) => {
     if (!style) {
@@ -14533,27 +14536,27 @@
       if (depth > 0) {
         style.verticalAlign = makeEm(-depth);
       }
-      var node = new Img(group.src, group.alt, style);
-      node.height = height;
-      node.depth = depth;
-      return node;
+      var node2 = new Img(group.src, group.alt, style);
+      node2.height = height;
+      node2.depth = depth;
+      return node2;
     },
     mathmlBuilder: (group, options) => {
-      var node = new MathNode("mglyph", []);
-      node.setAttribute("alt", group.alt);
+      var node2 = new MathNode("mglyph", []);
+      node2.setAttribute("alt", group.alt);
       var height = calculateSize(group.height, options);
       var depth = 0;
       if (group.totalheight.number > 0) {
         depth = calculateSize(group.totalheight, options) - height;
-        node.setAttribute("valign", makeEm(-depth));
+        node2.setAttribute("valign", makeEm(-depth));
       }
-      node.setAttribute("height", makeEm(height + depth));
+      node2.setAttribute("height", makeEm(height + depth));
       if (group.width.number > 0) {
         var width = calculateSize(group.width, options);
-        node.setAttribute("width", makeEm(width));
+        node2.setAttribute("width", makeEm(width));
       }
-      node.setAttribute("src", group.src);
-      return node;
+      node2.setAttribute("src", group.src);
+      return node2;
     }
   });
   defineFunction({
@@ -14635,24 +14638,24 @@
         inner2 = makeSpan(["katex-inner"], [buildGroup$1(group.body, options)]);
       }
       var fix = makeSpan(["katex-fix"], []);
-      var node = makeSpan([group.alignment], [inner2, fix], options);
+      var node2 = makeSpan([group.alignment], [inner2, fix], options);
       var strut = makeSpan(["katex-strut"]);
-      strut.style.height = makeEm(node.height + node.depth);
-      if (node.depth) {
-        strut.style.verticalAlign = makeEm(-node.depth);
+      strut.style.height = makeEm(node2.height + node2.depth);
+      if (node2.depth) {
+        strut.style.verticalAlign = makeEm(-node2.depth);
       }
-      node.children.unshift(strut);
-      node = makeSpan(["katex-thinbox"], [node], options);
-      return makeSpan(["mord", "katex-vbox"], [node], options);
+      node2.children.unshift(strut);
+      node2 = makeSpan(["katex-thinbox"], [node2], options);
+      return makeSpan(["mord", "katex-vbox"], [node2], options);
     },
     mathmlBuilder: (group, options) => {
-      var node = new MathNode("mpadded", [buildGroup2(group.body, options)]);
+      var node2 = new MathNode("mpadded", [buildGroup2(group.body, options)]);
       if (group.alignment !== "rlap") {
         var offset = group.alignment === "llap" ? "-1" : "-0.5";
-        node.setAttribute("lspace", offset + "width");
+        node2.setAttribute("lspace", offset + "width");
       }
-      node.setAttribute("width", "0px");
-      return node;
+      node2.setAttribute("width", "0px");
+      return node2;
     }
   });
   defineFunction({
@@ -14911,24 +14914,24 @@
     }
   };
   var mathmlBuilder$1 = (group, options) => {
-    var node;
+    var node2;
     if (group.symbol) {
-      node = new MathNode("mo", [makeText(group.name, group.mode)]);
+      node2 = new MathNode("mo", [makeText(group.name, group.mode)]);
       if (noSuccessor.has(group.name)) {
-        node.setAttribute("largeop", "false");
+        node2.setAttribute("largeop", "false");
       }
     } else if (group.body) {
-      node = new MathNode("mo", buildExpression2(group.body, options));
+      node2 = new MathNode("mo", buildExpression2(group.body, options));
     } else {
-      node = new MathNode("mi", [new TextNode(group.name.slice(1))]);
+      node2 = new MathNode("mi", [new TextNode(group.name.slice(1))]);
       var operator = new MathNode("mo", [makeText("\u2061", "text")]);
       if (group.parentIsSupSub) {
-        node = new MathNode("mrow", [node, operator]);
+        node2 = new MathNode("mrow", [node2, operator]);
       } else {
-        node = newDocumentFragment([node, operator]);
+        node2 = newDocumentFragment([node2, operator]);
       }
     }
-    return node;
+    return node2;
   };
   var singleCharBigOps = {
     "\u220F": "\\prod",
@@ -15093,10 +15096,10 @@
     var expression = buildExpression2(group.body, options.withFont("mathrm"));
     var isAllString = true;
     for (var i5 = 0; i5 < expression.length; i5++) {
-      var node = expression[i5];
-      if (node instanceof SpaceNode) ;
-      else if (node instanceof MathNode) {
-        switch (node.type) {
+      var node2 = expression[i5];
+      if (node2 instanceof SpaceNode) ;
+      else if (node2 instanceof MathNode) {
+        switch (node2.type) {
           case "mi":
           case "mn":
           case "mspace":
@@ -15104,8 +15107,8 @@
             break;
           // Do nothing yet.
           case "mo": {
-            var child = node.children[0];
-            if (node.children.length === 1 && child instanceof TextNode) {
+            var child = node2.children[0];
+            if (node2.children.length === 1 && child instanceof TextNode) {
               child.text = child.text.replace(/\u2212/, "-").replace(/\u2217/, "*");
             } else {
               isAllString = false;
@@ -15120,7 +15123,7 @@
       }
     }
     if (isAllString) {
-      var word = expression.map((node2) => node2.toText()).join("");
+      var word = expression.map((node3) => node3.toText()).join("");
       expression = [new TextNode(word)];
     }
     var identifier2 = new MathNode("mi", expression);
@@ -15202,9 +15205,9 @@
     mathmlBuilder(group, options) {
       var operator = new MathNode("mo", [new TextNode("\u203E")]);
       operator.setAttribute("stretchy", "true");
-      var node = new MathNode("mover", [buildGroup2(group.body, options), operator]);
-      node.setAttribute("accent", "true");
-      return node;
+      var node2 = new MathNode("mover", [buildGroup2(group.body, options), operator]);
+      node2.setAttribute("accent", "true");
+      return node2;
     }
   });
   defineFunction({
@@ -15253,9 +15256,9 @@
     mathmlBuilder: (group, options) => {
       var inner2 = buildExpression2(ordargument(group.body), options);
       var phantom = new MathNode("mphantom", inner2);
-      var node = new MathNode("mpadded", [phantom]);
-      node.setAttribute("width", "0px");
-      return node;
+      var node2 = new MathNode("mpadded", [phantom]);
+      node2.setAttribute("width", "0px");
+      return node2;
     }
   });
   defineFunction({
@@ -15288,10 +15291,10 @@
       });
     },
     mathmlBuilder(group, options) {
-      var node = new MathNode("mpadded", [buildGroup2(group.body, options)]);
+      var node2 = new MathNode("mpadded", [buildGroup2(group.body, options)]);
       var dy = group.dy.number + group.dy.unit;
-      node.setAttribute("voffset", dy);
-      return node;
+      node2.setAttribute("voffset", dy);
+      return node2;
     }
   });
   var handler = (_ref, args) => {
@@ -15432,9 +15435,9 @@
     mathmlBuilder: (group, options) => {
       var newOptions = options.havingSize(group.size);
       var inner2 = buildExpression2(group.body, newOptions);
-      var node = new MathNode("mstyle", inner2);
-      node.setAttribute("mathsize", makeEm(newOptions.sizeMultiplier));
-      return node;
+      var node2 = new MathNode("mstyle", inner2);
+      node2.setAttribute("mathsize", makeEm(newOptions.sizeMultiplier));
+      return node2;
     }
   });
   defineFunction({
@@ -15451,8 +15454,8 @@
       if (tbArg) {
         var letter;
         for (var i5 = 0; i5 < tbArg.body.length; ++i5) {
-          var node = tbArg.body[i5];
-          letter = assertSymbolNodeType(node).text;
+          var node2 = tbArg.body[i5];
+          letter = assertSymbolNodeType(node2).text;
           if (letter === "t") {
             smashHeight = true;
           } else if (letter === "b") {
@@ -15477,26 +15480,26 @@
       };
     },
     htmlBuilder: (group, options) => {
-      var node = makeSpan([], [buildGroup$1(group.body, options)]);
+      var node2 = makeSpan([], [buildGroup$1(group.body, options)]);
       if (!group.smashHeight && !group.smashDepth) {
-        return node;
+        return node2;
       }
       if (group.smashHeight) {
-        node.height = 0;
+        node2.height = 0;
       }
       if (group.smashDepth) {
-        node.depth = 0;
+        node2.depth = 0;
       }
       if (group.smashHeight && group.smashDepth) {
-        return makeSpan(["mord", "katex-smash"], [node], options);
+        return makeSpan(["mord", "katex-smash"], [node2], options);
       }
-      if (node.children) {
-        for (var i5 = 0; i5 < node.children.length; i5++) {
+      if (node2.children) {
+        for (var i5 = 0; i5 < node2.children.length; i5++) {
           if (group.smashHeight) {
-            node.children[i5].height = 0;
+            node2.children[i5].height = 0;
           }
           if (group.smashDepth) {
-            node.children[i5].depth = 0;
+            node2.children[i5].depth = 0;
           }
         }
       }
@@ -15504,20 +15507,20 @@
         positionType: "firstBaseline",
         children: [{
           type: "elem",
-          elem: node
+          elem: node2
         }]
       });
       return makeSpan(["mord"], [smashedNode], options);
     },
     mathmlBuilder: (group, options) => {
-      var node = new MathNode("mpadded", [buildGroup2(group.body, options)]);
+      var node2 = new MathNode("mpadded", [buildGroup2(group.body, options)]);
       if (group.smashHeight) {
-        node.setAttribute("height", "0px");
+        node2.setAttribute("height", "0px");
       }
       if (group.smashDepth) {
-        node.setAttribute("depth", "0px");
+        node2.setAttribute("depth", "0px");
       }
-      return node;
+      return node2;
     }
   });
   defineFunction({
@@ -15643,7 +15646,7 @@
         newOptions = newOptions.withFont("");
       }
       var inner2 = buildExpression2(group.body, newOptions);
-      var node = new MathNode("mstyle", inner2);
+      var node2 = new MathNode("mstyle", inner2);
       var styleAttributes = {
         "display": ["0", "true"],
         "text": ["0", "false"],
@@ -15651,9 +15654,9 @@
         "scriptscript": ["2", "false"]
       };
       var attr = styleAttributes[group.style];
-      node.setAttribute("scriptlevel", attr[0]);
-      node.setAttribute("displaystyle", attr[1]);
-      return node;
+      node2.setAttribute("scriptlevel", attr[0]);
+      node2.setAttribute("displaystyle", attr[1]);
+      return node2;
     }
   });
   var htmlBuilderDelegate = function htmlBuilderDelegate2(group, options) {
@@ -15843,18 +15846,18 @@
       return mathsym(group.text, group.mode, options, ["m" + group.family]);
     },
     mathmlBuilder(group, options) {
-      var node = new MathNode("mo", [makeText(group.text, group.mode)]);
+      var node2 = new MathNode("mo", [makeText(group.text, group.mode)]);
       if (group.family === "bin") {
         var variant = getVariant(group, options);
         if (variant === "bold-italic") {
-          node.setAttribute("mathvariant", variant);
+          node2.setAttribute("mathvariant", variant);
         }
       } else if (group.family === "punct") {
-        node.setAttribute("separator", "true");
+        node2.setAttribute("separator", "true");
       } else if (group.family === "open" || group.family === "close") {
-        node.setAttribute("stretchy", "false");
+        node2.setAttribute("stretchy", "false");
       }
-      return node;
+      return node2;
     }
   });
   var defaultVariant = {
@@ -15868,12 +15871,12 @@
       return makeOrd(group, options);
     },
     mathmlBuilder(group, options) {
-      var node = new MathNode("mi", [makeText(group.text, group.mode, options)]);
+      var node2 = new MathNode("mi", [makeText(group.text, group.mode, options)]);
       var variant = getVariant(group, options) || "italic";
-      if (variant !== defaultVariant[node.type]) {
-        node.setAttribute("mathvariant", variant);
+      if (variant !== defaultVariant[node2.type]) {
+        node2.setAttribute("mathvariant", variant);
       }
-      return node;
+      return node2;
     }
   });
   defineFunctionBuilders({
@@ -15884,20 +15887,20 @@
     mathmlBuilder(group, options) {
       var text3 = makeText(group.text, group.mode, options);
       var variant = getVariant(group, options) || "normal";
-      var node;
+      var node2;
       if (group.mode === "text") {
-        node = new MathNode("mtext", [text3]);
+        node2 = new MathNode("mtext", [text3]);
       } else if (/[0-9]/.test(group.text)) {
-        node = new MathNode("mn", [text3]);
+        node2 = new MathNode("mn", [text3]);
       } else if (group.text === "\\prime") {
-        node = new MathNode("mo", [text3]);
+        node2 = new MathNode("mo", [text3]);
       } else {
-        node = new MathNode("mi", [text3]);
+        node2 = new MathNode("mi", [text3]);
       }
-      if (variant !== defaultVariant[node.type]) {
-        node.setAttribute("mathvariant", variant);
+      if (variant !== defaultVariant[node2.type]) {
+        node2.setAttribute("mathvariant", variant);
       }
-      return node;
+      return node2;
     }
   });
   var cssSpace = /* @__PURE__ */ new Map([["\\nobreak", "nobreak"], ["\\allowbreak", "allowbreak"]]);
@@ -15927,15 +15930,15 @@
       }
     },
     mathmlBuilder(group, options) {
-      var node;
+      var node2;
       if (regularSpace.has(group.text)) {
-        node = new MathNode("mtext", [new TextNode("\xA0")]);
+        node2 = new MathNode("mtext", [new TextNode("\xA0")]);
       } else if (cssSpace.has(group.text)) {
         return new MathNode("mspace");
       } else {
         throw new ParseError('Unknown type of space "' + group.text + '"');
       }
-      return node;
+      return node2;
     }
   });
   var pad = () => {
@@ -16059,9 +16062,9 @@
     mathmlBuilder(group, options) {
       var operator = new MathNode("mo", [new TextNode("\u203E")]);
       operator.setAttribute("stretchy", "true");
-      var node = new MathNode("munder", [buildGroup2(group.body, options), operator]);
-      node.setAttribute("accentunder", "true");
-      return node;
+      var node2 = new MathNode("munder", [buildGroup2(group.body, options), operator]);
+      node2.setAttribute("accentunder", "true");
+      return node2;
     }
   });
   defineFunction({
@@ -16120,9 +16123,9 @@
     },
     mathmlBuilder(group, options) {
       var text3 = new TextNode(makeVerb(group));
-      var node = new MathNode("mtext", [text3]);
-      node.setAttribute("mathvariant", "monospace");
-      return node;
+      var node2 = new MathNode("mtext", [text3]);
+      node2.setAttribute("mathvariant", "monospace");
+      return node2;
     }
   });
   var makeVerb = (group) => group.body.replace(/ /g, group.star ? "\u2423" : "\xA0");
@@ -17994,13 +17997,13 @@
       var overIndex = -1;
       var funcName;
       for (var i5 = 0; i5 < body.length; i5++) {
-        var node = body[i5];
-        if (node.type === "infix") {
+        var node2 = body[i5];
+        if (node2.type === "infix") {
           if (overIndex !== -1) {
-            throw new ParseError("only one infix operator per group", node.token);
+            throw new ParseError("only one infix operator per group", node2.token);
           }
           overIndex = i5;
-          funcName = node.replaceWith;
+          funcName = node2.replaceWith;
         }
       }
       if (overIndex !== -1 && funcName) {
@@ -18735,8 +18738,8 @@
   };
   var render = function render2(expression, baseNode, options) {
     baseNode.textContent = "";
-    var node = renderToDomTree(expression, options).toNode();
-    baseNode.appendChild(node);
+    var node2 = renderToDomTree(expression, options).toNode();
+    baseNode.appendChild(node2);
   };
   if (typeof document !== "undefined") {
     if (document.compatMode !== "CSS1Compat") {
@@ -18758,10 +18761,10 @@
     if (options.throwOnError || !(error3 instanceof ParseError)) {
       throw error3;
     }
-    var node = makeSpan(["katex-error"], [new SymbolNode(expression)]);
-    node.setAttribute("title", error3.toString());
-    node.setAttribute("style", "color:" + options.errorColor);
-    return node;
+    var node2 = makeSpan(["katex-error"], [new SymbolNode(expression)]);
+    node2.setAttribute("title", error3.toString());
+    node2.setAttribute("style", "color:" + options.errorColor);
+    return node2;
   };
   var renderToDomTree = function renderToDomTree2(expression, options) {
     var settings = new Settings(options);
@@ -18931,15 +18934,15 @@
       if (error3 instanceof katex.ParseError) return null;
       throw error3;
     }
-    const node = doc.createElement("span");
-    node.className = "nl-paper-formula";
-    node.dataset.nlMath = source;
-    if (match.display) node.dataset.display = "block";
-    node.contentEditable = "false";
-    node.tabIndex = 0;
-    node.title = t("\u7F16\u8F91\u516C\u5F0F");
-    node.innerHTML = rendered;
-    return node;
+    const node2 = doc.createElement("span");
+    node2.className = "nl-paper-formula";
+    node2.dataset.nlMath = source;
+    if (match.display) node2.dataset.display = "block";
+    node2.contentEditable = "false";
+    node2.tabIndex = 0;
+    node2.title = t("\u7F16\u8F91\u516C\u5F0F");
+    node2.innerHTML = rendered;
+    return node2;
   }
   function textRuns(root) {
     const runs = [];
@@ -18953,30 +18956,30 @@
     function lineBreak() {
       if (text3 && !text3.endsWith("\n")) text3 += "\n";
     }
-    function visit(node) {
-      if (node.nodeType === 3) {
-        if (node.length) parts.push({ node, start: text3.length, end: text3.length + node.length });
-        text3 += node.data;
+    function visit(node2) {
+      if (node2.nodeType === 3) {
+        if (node2.length) parts.push({ node: node2, start: text3.length, end: text3.length + node2.length });
+        text3 += node2.data;
         return;
       }
-      if (node.nodeType !== 1) return;
-      if (node.matches('pre, code, a, math, [contenteditable="false"], input, textarea')) {
+      if (node2.nodeType !== 1) return;
+      if (node2.matches('pre, code, a, math, [contenteditable="false"], input, textarea')) {
         finish();
         return;
       }
-      if (node.matches("br")) {
+      if (node2.matches("br")) {
         text3 += "\n";
         return;
       }
-      const boundary = node.matches("blockquote, h2, h3, li, td, th");
-      const line = node.matches("div, p");
+      const boundary = node2.matches("blockquote, h2, h3, li, td, th");
+      const line = node2.matches("div, p");
       if (boundary) finish();
       else if (line) lineBreak();
-      for (const child of node.childNodes) visit(child);
+      for (const child of node2.childNodes) visit(child);
       if (boundary) finish();
       else if (line) lineBreak();
     }
-    for (const node of root.childNodes) visit(node);
+    for (const node2 of root.childNodes) visit(node2);
     finish();
     return runs;
   }
@@ -18991,22 +18994,22 @@
   }
   function moveCaretPastFormula(selection) {
     if (!selection?.isCollapsed) return;
-    const node = selection.anchorNode;
-    const formula = (node?.nodeType === 1 ? node : node?.parentElement)?.closest(PAPER_FORMULA);
+    const node2 = selection.anchorNode;
+    const formula = (node2?.nodeType === 1 ? node2 : node2?.parentElement)?.closest(PAPER_FORMULA);
     if (!formula) return;
     placeCaretAfter(formula, selection);
   }
-  function placeCaretAfter(node, selection) {
+  function placeCaretAfter(node2, selection) {
     if (!selection) return;
-    const doc = node.ownerDocument;
+    const doc = node2.ownerDocument;
     const caret = doc.createRange();
-    const next = node.nextSibling;
-    if (node.dataset?.display === "block" && (!next || next.nodeType === 3 && !next.data)) {
+    const next = node2.nextSibling;
+    if (node2.dataset?.display === "block" && (!next || next.nodeType === 3 && !next.data)) {
       const line = doc.createElement("div");
       line.append(doc.createElement("br"));
-      node.after(line);
+      node2.after(line);
       caret.setStart(line, 0);
-    } else caret.setStartAfter(node);
+    } else caret.setStartAfter(node2);
     caret.collapse(true);
     selection.removeAllRanges();
     selection.addRange(caret);
@@ -19014,7 +19017,7 @@
   function insertFormulaHtml(editor, selection, trailingSource, insert) {
     const earlier = trailingSource ? new Set(editor.querySelectorAll(PAPER_FORMULA)) : null;
     if (!insert()) return false;
-    const inserted = earlier && Array.from(editor.querySelectorAll(PAPER_FORMULA)).findLast((node) => !earlier.has(node) && formulaSource(node) === trailingSource);
+    const inserted = earlier && Array.from(editor.querySelectorAll(PAPER_FORMULA)).findLast((node2) => !earlier.has(node2) && formulaSource(node2) === trailingSource);
     if (inserted) placeCaretAfter(inserted, selection);
     else moveCaretPastFormula(selection);
     return true;
@@ -19066,8 +19069,8 @@
     const display = source.includes("\n") || source.startsWith("\\begin{");
     return makePaperFormula(doc, display ? "$$\n" + source + "\n$$" : "\\(" + source + "\\)");
   }
-  function formulaSource(node) {
-    const source = node.getAttribute?.("data-nl-math");
+  function formulaSource(node2) {
+    const source = node2.getAttribute?.("data-nl-math");
     return typeof source === "string" && source ? source : null;
   }
   function paperSourceText(root) {
@@ -19079,25 +19082,25 @@
       separate = false;
       text3 += value;
     }
-    function visit(node) {
-      if (node.nodeType === 3) {
-        append(node.data);
+    function visit(node2) {
+      if (node2.nodeType === 3) {
+        append(node2.data);
         return;
       }
-      if (node.nodeType !== 1) return;
-      const source = formulaSource(node);
+      if (node2.nodeType !== 1) return;
+      const source = formulaSource(node2);
       if (source !== null) {
         append(source);
         return;
       }
-      if (node.tagName === "BR") {
+      if (node2.tagName === "BR") {
         separate = false;
         text3 += "\n";
         return;
       }
-      const block2 = node.matches("blockquote, div, h2, h3, li, p, pre, tr");
+      const block2 = node2.matches("blockquote, div, h2, h3, li, p, pre, tr");
       if (block2) separate = true;
-      for (const child of node.childNodes) visit(child);
+      for (const child of node2.childNodes) visit(child);
       if (block2) separate = true;
     }
     for (const child of root.childNodes) visit(child);
@@ -19162,28 +19165,28 @@
     const source = doc.createElement("template");
     source.innerHTML = String(html ?? "");
     const clean = doc.createElement("div");
-    function append(node, target) {
-      if (node.nodeType === 3) {
-        target.append(doc.createTextNode(node.textContent ?? ""));
+    function append(node2, target) {
+      if (node2.nodeType === 3) {
+        target.append(doc.createTextNode(node2.textContent ?? ""));
         return;
       }
-      if (node.nodeType !== 1) return;
-      const original = node.tagName.toUpperCase();
+      if (node2.nodeType !== 1) return;
+      const original = node2.tagName.toUpperCase();
       const tag = original === "H1" ? "H2" : /^H[4-6]$/.test(original) ? "H3" : original;
       if (DISCARDED_ELEMENTS.has(tag)) return;
-      const source2 = tag === "SPAN" ? formulaSource(node) : null;
+      const source2 = tag === "SPAN" ? formulaSource(node2) : null;
       if (source2 !== null) {
         target.append(doc.createTextNode(source2));
         return;
       }
       if (!ALLOWED_ELEMENTS.has(tag)) {
-        for (const child of node.childNodes) append(child, target);
+        for (const child of node2.childNodes) append(child, target);
         return;
       }
-      if (tag === "INPUT" && node.type !== "checkbox") return;
+      if (tag === "INPUT" && node2.type !== "checkbox") return;
       const safeNode = doc.createElement(tag);
       if (tag === "A") {
-        const href = safeLink(node.getAttribute("href"));
+        const href = safeLink(node2.getAttribute("href"));
         if (href) {
           safeNode.href = href;
           safeNode.rel = "noopener noreferrer";
@@ -19192,15 +19195,15 @@
       }
       if (tag === "INPUT") {
         safeNode.type = "checkbox";
-        safeNode.defaultChecked = node.checked;
+        safeNode.defaultChecked = node2.checked;
         safeNode.setAttribute("contenteditable", "false");
         safeNode.setAttribute("aria-label", t("\u5F85\u529E\u72B6\u6001"));
       }
-      if (tag === "OL" && node.hasAttribute("start")) safeNode.start = node.start;
-      if (tag === "CODE" && node.parentElement?.tagName === "PRE" && node.classList.contains(figureLanguage)) {
+      if (tag === "OL" && node2.hasAttribute("start")) safeNode.start = node2.start;
+      if (tag === "CODE" && node2.parentElement?.tagName === "PRE" && node2.classList.contains(figureLanguage)) {
         safeNode.className = figureLanguage;
       }
-      for (const child of node.childNodes) append(child, safeNode);
+      for (const child of node2.childNodes) append(child, safeNode);
       target.append(safeNode);
     }
     for (const child of source.content.childNodes) append(child, clean);
@@ -19218,17 +19221,17 @@
     if (plainText === void 0) fragment.innerHTML = sanitizePaperHtml(doc, html);
     else fragment.content.append(doc.createTextNode(plainText));
     renderRichMath(fragment.content);
-    function children(node) {
-      return Array.from(node.childNodes, render3).join("");
+    function children(node2) {
+      return Array.from(node2.childNodes, render3).join("");
     }
-    function render3(node) {
-      if (node.nodeType === 3) return escapeMarkdown(node.textContent);
-      const formula = formulaSource(node);
-      if (formula !== null) return node.dataset.display === "block" ? "\n\n" + formula + "\n\n" : formula;
-      switch (node.tagName) {
+    function render3(node2) {
+      if (node2.nodeType === 3) return escapeMarkdown(node2.textContent);
+      const formula = formulaSource(node2);
+      if (formula !== null) return node2.dataset.display === "block" ? "\n\n" + formula + "\n\n" : formula;
+      switch (node2.tagName) {
         case "A": {
-          const url = safeLink(node.getAttribute("href"));
-          const text3 = children(node);
+          const url = safeLink(node2.getAttribute("href"));
+          const text3 = children(node2);
           return url ? `[${text3 || label(url)}](<${url}>)` : text3;
         }
         case "BR":
@@ -19236,43 +19239,43 @@
         case "H2":
           return `
 
-## ${children(node).trim()}
+## ${children(node2).trim()}
 
 `;
         case "H3":
           return `
 
-### ${children(node).trim()}
+### ${children(node2).trim()}
 
 `;
         case "P":
         case "DIV":
           return `
 
-${children(node).trim()}
+${children(node2).trim()}
 
 `;
         case "B":
         case "STRONG":
-          return `**${children(node)}**`;
+          return `**${children(node2)}**`;
         case "I":
         case "EM":
-          return `*${children(node)}*`;
+          return `*${children(node2)}*`;
         case "DEL":
         case "S":
-          return `~~${children(node)}~~`;
+          return `~~${children(node2)}~~`;
         case "INPUT":
-          return node.checked ? "[x] " : "[ ] ";
+          return node2.checked ? "[x] " : "[ ] ";
         case "BLOCKQUOTE":
           return `
 
-${children(node).trim().split("\n").map((line) => `> ${line}`).join("\n")}
+${children(node2).trim().split("\n").map((line) => `> ${line}`).join("\n")}
 
 `;
         case "PRE": {
-          const code3 = node.textContent.replace(/\n$/, "");
+          const code3 = node2.textContent.replace(/\n$/, "");
           const fence2 = codeFence(code3, 3);
-          const language2 = node.firstElementChild?.classList.contains(figureLanguage) ? NOTE_FIGURE_FENCE : "";
+          const language2 = node2.firstElementChild?.classList.contains(figureLanguage) ? NOTE_FIGURE_FENCE : "";
           return `
 
 ${fence2}${language2}
@@ -19282,15 +19285,15 @@ ${fence2}
 `;
         }
         case "CODE": {
-          const code3 = node.textContent;
+          const code3 = node2.textContent;
           const fence2 = codeFence(code3, 1);
           const padding = code3.startsWith("`") || code3.endsWith("`") ? " " : "";
           return fence2 + padding + code3 + padding + fence2;
         }
         case "UL":
         case "OL": {
-          const lines = Array.from(node.children).filter((item) => item.tagName === "LI").map((item, index) => {
-            const marker = node.tagName === "OL" ? String(node.start + index) + ". " : "- ";
+          const lines = Array.from(node2.children).filter((item) => item.tagName === "LI").map((item, index) => {
+            const marker = node2.tagName === "OL" ? String(node2.start + index) + ". " : "- ";
             const [first, ...rest] = children(item).trim().split("\n");
             return marker + first + rest.map((line) => `
 ${" ".repeat(marker.length)}${line}`).join("");
@@ -19302,7 +19305,7 @@ ${lines.join("\n")}
 `;
         }
         case "TABLE": {
-          const rows = Array.from(node.querySelectorAll("tr"), (row) => Array.from(row.cells, (cell) => children(cell).trim().replace(/\r?\n+/g, " ")));
+          const rows = Array.from(node2.querySelectorAll("tr"), (row) => Array.from(row.cells, (cell) => children(cell).trim().replace(/\r?\n+/g, " ")));
           if (!rows.length || !rows[0].length) return "";
           const [heading2, ...values2] = rows;
           const rowLine = (row) => `| ${row.join(" | ")} |`;
@@ -19313,7 +19316,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
 `;
         }
         default:
-          return children(node);
+          return children(node2);
       }
     }
     return children(fragment.content).trim();
@@ -19327,15 +19330,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var HIDDEN = '[hidden], [inert], [aria-hidden="true"]';
   var PNG = "image/png";
   var BLOCKS = "div, p, li, h1, h2, h3, h4, h5, h6, pre, blockquote, tr, section";
-  function element(node) {
-    return node?.nodeType === 1 ? node : node?.parentElement ?? null;
+  function element(node2) {
+    return node2?.nodeType === 1 ? node2 : node2?.parentElement ?? null;
   }
-  function positivePage(node) {
-    const page = Number(node?.closest(PDF_PAGE)?.getAttribute("data-pdf-page"));
+  function positivePage(node2) {
+    const page = Number(node2?.closest(PDF_PAGE)?.getAttribute("data-pdf-page"));
     return Number.isInteger(page) && page > 0 ? page : void 0;
   }
-  function sessionAt(node) {
-    const owner = node?.closest("[data-sidebar-right-session], [data-conversation-session]");
+  function sessionAt(node2) {
+    const owner = node2?.closest("[data-sidebar-right-session], [data-conversation-session]");
     return owner?.getAttribute("data-sidebar-right-session") || owner?.getAttribute("data-conversation-session") || void 0;
   }
   function chatSource(row) {
@@ -19350,8 +19353,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       messageKey: row.getAttribute("data-chat-node-key") || void 0
     };
   }
-  function pdfSource(node, page, endPage) {
-    const preview = node.closest("[data-document-preview]");
+  function pdfSource(node2, page, endPage) {
+    const preview = node2.closest("[data-document-preview]");
     const label3 = preview?.querySelector("[data-textpreview-path]");
     const path2 = label3?.getAttribute("title") || label3?.textContent?.trim() || void 0;
     const title = path2?.split(/[\\/]/u).filter(Boolean).at(-1) || "PDF";
@@ -19387,14 +19390,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     if (!tex) return "";
     return formula.closest(".katex-display") ? "\n$$\n" + tex + "\n$$\n" : "$" + tex + "$";
   }
-  function fragmentText(node) {
-    if (node.nodeType === 3) return node.nodeValue || "";
-    if (node.nodeType !== 1 && node.nodeType !== 11) return "";
-    if (node.matches?.(".katex")) return formulaText(node) || node.querySelector(".katex-html")?.textContent || "";
-    if (node.matches?.('button, .sr-only, [data-text-interaction-exclude], .katex-mathml, [hidden], [aria-hidden="true"]')) return "";
-    if (node.nodeName === "BR") return "\n";
-    const text3 = [...node.childNodes].map(fragmentText).join("");
-    return text3 && node.matches?.(BLOCKS) ? "\n" + text3 + "\n" : text3;
+  function fragmentText(node2) {
+    if (node2.nodeType === 3) return node2.nodeValue || "";
+    if (node2.nodeType !== 1 && node2.nodeType !== 11) return "";
+    if (node2.matches?.(".katex")) return formulaText(node2) || node2.querySelector(".katex-html")?.textContent || "";
+    if (node2.matches?.('button, .sr-only, [data-text-interaction-exclude], .katex-mathml, [hidden], [aria-hidden="true"]')) return "";
+    if (node2.nodeName === "BR") return "\n";
+    const text3 = [...node2.childNodes].map(fragmentText).join("");
+    return text3 && node2.matches?.(BLOCKS) ? "\n" + text3 + "\n" : text3;
   }
   function chatRange(selection) {
     if (selection?.rangeCount !== 1 || selection.isCollapsed) return null;
@@ -19464,12 +19467,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     return { x: guest.left, y: guest.top };
   }
-  function visibleBox(node) {
-    if (!node.isConnected || node.closest(HIDDEN)) return null;
-    const view = node.ownerDocument.defaultView;
-    if (view.getComputedStyle(node).visibility !== "visible") return null;
-    let bounds = intersectRect(node.getBoundingClientRect(), { left: 0, top: 0, right: view.innerWidth, bottom: view.innerHeight });
-    for (let parent = node.parentElement; bounds && parent && parent !== node.ownerDocument.body; parent = parent.parentElement) {
+  function visibleBox(node2) {
+    if (!node2.isConnected || node2.closest(HIDDEN)) return null;
+    const view = node2.ownerDocument.defaultView;
+    if (view.getComputedStyle(node2).visibility !== "visible") return null;
+    let bounds = intersectRect(node2.getBoundingClientRect(), { left: 0, top: 0, right: view.innerWidth, bottom: view.innerHeight });
+    for (let parent = node2.parentElement; bounds && parent && parent !== node2.ownerDocument.body; parent = parent.parentElement) {
       const style = view.getComputedStyle(parent);
       const clipX = /auto|scroll|hidden|clip/u.test(style.overflowX);
       const clipY = /auto|scroll|hidden|clip/u.test(style.overflowY);
@@ -19543,9 +19546,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     if (kind === "image") return action === "context" ? t("\u56FE\u7247\u52A0\u5165\u5F53\u524D\u5BF9\u8BDD") : t("\u56FE\u7247\u4FDD\u5B58\u5230\u7B14\u8BB0");
     return action === "context" ? t("\u9009\u4E2D\u6587\u5B57\u52A0\u5165\u5F53\u524D\u5BF9\u8BDD") : t("\u9009\u4E2D\u6587\u5B57\u4FDD\u5B58\u5230\u7B14\u8BB0");
   }
-  function selectRegion(document2, node, onRegion, onDismiss) {
+  function selectRegion(document2, node2, onRegion, onDismiss) {
     const view = document2.defaultView;
-    const bounds = visibleBox(node);
+    const bounds = visibleBox(node2);
     if (!bounds) throw new Error(t("\u8BF7\u5148\u663E\u793A\u8981\u622A\u56FE\u7684\u9875\u9762\u3002"));
     const overlay = document2.createElement("div");
     overlay.tabIndex = -1;
@@ -19648,26 +19651,26 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const guests = /* @__PURE__ */ new Map();
     let dismiss = () => {
     };
-    function resolveContext(node) {
-      const detected = sessionAt(node);
-      const current = getContext?.(node);
+    function resolveContext(node2) {
+      const detected = sessionAt(node2);
+      const current = getContext?.(node2);
       const sessionId = detected || current?.sessionId;
       if (!sessionId || getContext && current?.sessionId !== sessionId) return null;
       return { ...current, sessionId };
     }
-    function ensureCurrent(node, sessionId) {
-      if (lifetime.signal.aborted || !node.isConnected || node.closest(HIDDEN) || resolveContext(node)?.sessionId !== sessionId) {
+    function ensureCurrent(node2, sessionId) {
+      if (lifetime.signal.aborted || !node2.isConnected || node2.closest(HIDDEN) || resolveContext(node2)?.sessionId !== sessionId) {
         throw new Error(t("\u6765\u6E90\u5DF2\u5173\u95ED\u6216\u4F1A\u8BDD\u5DF2\u5207\u6362\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u5185\u5BB9\u3002"));
       }
     }
     function report(error3) {
       reportError(error3 instanceof Error ? error3.message : String(error3));
     }
-    function deliver(clip2, action, node, context) {
-      ensureCurrent(node, context.sessionId);
+    function deliver(clip2, action, node2, context) {
+      ensureCurrent(node2, context.sessionId);
       return onClip(clip2, action, context);
     }
-    function openMenu(position, node, context, operations) {
+    function openMenu(position, node2, context, operations) {
       dismiss();
       const menu = document2.createElement("div");
       menu.setAttribute("role", "menu");
@@ -19691,18 +19694,18 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       function run(operation, action) {
         dismiss();
         Promise.resolve().then(() => {
-          ensureCurrent(node, context.sessionId);
+          ensureCurrent(node2, context.sessionId);
           if (operation.region) {
             dismiss = selectRegion(document2, operation.region, (area) => {
               Promise.resolve().then(async () => {
-                ensureCurrent(node, context.sessionId);
+                ensureCurrent(node2, context.sessionId);
                 const clip2 = await operation.read(area);
-                return deliver(clip2, action, node, context);
+                return deliver(clip2, action, node2, context);
               }).catch(report);
             }, () => dismiss());
             return;
           }
-          return Promise.resolve(operation.read()).then((clip2) => deliver(clip2, action, node, context));
+          return Promise.resolve(operation.read()).then((clip2) => deliver(clip2, action, node2, context));
         }).catch(report);
       }
       const entries = [];
@@ -19743,20 +19746,20 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       view.addEventListener("resize", () => dismiss(), options);
       entries[0]?.focus({ preventScroll: true });
     }
-    function readSelection(node) {
+    function readSelection(node2) {
       const selection = document2.getSelection();
       if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return null;
       const range2 = selection.getRangeAt(0);
       const start = element(range2.startContainer);
       const end = element(range2.endContainer);
-      const pdf = node.closest(PDF_VIEW);
+      const pdf = node2.closest(PDF_VIEW);
       if (pdf && start?.closest(PDF_VIEW) === pdf && end?.closest(PDF_VIEW) === pdf) {
         const firstPage = positivePage(start);
         const lastPage = positivePage(end);
         const text4 = selection.toString().trim();
-        return firstPage && lastPage && text4 ? { text: text4, source: pdfSource(node, firstPage, lastPage) } : null;
+        return firstPage && lastPage && text4 ? { text: text4, source: pdfSource(node2, firstPage, lastPage) } : null;
       }
-      const chat = node.closest(CHAT_ROW);
+      const chat = node2.closest(CHAT_ROW);
       const textBody = start?.closest("[data-text-interaction-source]");
       if (!chat || !textBody || textBody !== end?.closest("[data-text-interaction-source]") || !chat.contains(textBody) || textBody.closest('[data-chat-group-part="reasoning"]')) return null;
       const source = chatSource(chat);
@@ -19766,26 +19769,26 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       return { text: text3, source, markdown: markdown2 };
     }
     function contextMenu(event) {
-      const node = element(event.target);
-      if (!node || node.closest(HIDDEN) || node.closest('[contenteditable="true"], input, textarea')) return;
-      if (!node.closest(PDF_VIEW) && !node.closest(CHAT_ROW)) return;
-      const context = resolveContext(node);
+      const node2 = element(event.target);
+      if (!node2 || node2.closest(HIDDEN) || node2.closest('[contenteditable="true"], input, textarea')) return;
+      if (!node2.closest(PDF_VIEW) && !node2.closest(CHAT_ROW)) return;
+      const context = resolveContext(node2);
       if (!context) return;
       const operations = [];
-      const selected = readSelection(node);
+      const selected = readSelection(node2);
       if (selected) {
         operations.push({ kind: "text", read: () => ({ kind: "text", ...selected, source: stamp(selected.source, context.sessionId) }) });
       }
-      const page = node.closest(PDF_PAGE);
+      const page = node2.closest(PDF_PAGE);
       const bitmap = page?.querySelector("canvas");
       if (bitmap?.width && bitmap.height && visibleBox(bitmap)) {
-        const source2 = pdfSource(node, positivePage(page));
+        const source2 = pdfSource(node2, positivePage(page));
         operations.push({ kind: "region", region: bitmap, async read(area) {
           const rect = sourceCrop(area, bitmap.getBoundingClientRect(), bitmap.width, bitmap.height);
           return { kind: "image", blob: await bitmapCrop(document2, bitmap, rect), source: stamp(source2, context.sessionId) };
         } });
       }
-      const img = node.closest("img");
+      const img = node2.closest("img");
       const source = img && chatSource(img.closest(CHAT_ROW));
       if (source) operations.push({ kind: "image", async read() {
         return { kind: "image", blob: await chatImage(document2, img), source: stamp(source, context.sessionId) };
@@ -19793,8 +19796,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (!operations.length) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      const anchor = node.getBoundingClientRect();
-      openMenu({ x: event.clientX || anchor.left, y: event.clientY || anchor.bottom }, node, context, operations);
+      const anchor = node2.getBoundingClientRect();
+      openMenu({ x: event.clientX || anchor.left, y: event.clientY || anchor.bottom }, node2, context, operations);
     }
     function guestContextMenu(guest, event) {
       const settings = event.params;
@@ -19834,7 +19837,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
     }
     function observeGuestChanges(records2) {
-      const matches = (node) => node.nodeType === 1 && (node.matches(WEBVIEW) || node.querySelector(WEBVIEW));
+      const matches = (node2) => node2.nodeType === 1 && (node2.matches(WEBVIEW) || node2.querySelector(WEBVIEW));
       if (records2.some((record) => [...record.addedNodes, ...record.removedNodes].some(matches))) syncGuests();
     }
     syncGuests();
@@ -19860,21 +19863,21 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   function composerEditor(binding) {
     return binding.marker.current.closest("[data-composer-card]")?.querySelector(FILE_TARGET);
   }
-  function isPlaceholder(node) {
-    return node?.nodeType === 3 && node.length === 0 || node?.nodeName === "BR" && (node.hasAttribute("data-lexical-managed-linebreak") || node.parentNode.childNodes.length === 1);
+  function isPlaceholder(node2) {
+    return node2?.nodeType === 3 && node2.length === 0 || node2?.nodeName === "BR" && (node2.hasAttribute("data-lexical-managed-linebreak") || node2.parentNode.childNodes.length === 1);
   }
   function isComposerEnd(editor, selection) {
     if (!selection?.isCollapsed || !selection.rangeCount) return false;
     const range2 = selection.getRangeAt(0);
-    let node = range2.endContainer;
-    if (!editor.contains(node)) return false;
-    if (node.nodeType === 3 && range2.endOffset !== node.length) return false;
-    if (node.nodeType !== 3 && [...node.childNodes].slice(range2.endOffset).some((child) => !isPlaceholder(child))) return false;
-    while (node !== editor) {
-      for (let sibling = node.nextSibling; sibling; sibling = sibling.nextSibling) {
+    let node2 = range2.endContainer;
+    if (!editor.contains(node2)) return false;
+    if (node2.nodeType === 3 && range2.endOffset !== node2.length) return false;
+    if (node2.nodeType !== 3 && [...node2.childNodes].slice(range2.endOffset).some((child) => !isPlaceholder(child))) return false;
+    while (node2 !== editor) {
+      for (let sibling = node2.nextSibling; sibling; sibling = sibling.nextSibling) {
         if (!isPlaceholder(sibling)) return false;
       }
-      node = node.parentNode;
+      node2 = node2.parentNode;
     }
     return true;
   }
@@ -19926,8 +19929,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   }
   function availableBinding(bindings, sessionId) {
     const visible = [...bindings.get(sessionId) || []].filter((binding) => {
-      const node = binding.marker.current;
-      return node?.isConnected && !node.parentElement?.closest(HIDDEN2);
+      const node2 = binding.marker.current;
+      return node2?.isConnected && !node2.parentElement?.closest(HIDDEN2);
     });
     return visible.find((binding) => !binding.marker.current.closest("[data-sidebar-right-tab]")) || visible[0];
   }
@@ -20016,7 +20019,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         return;
       }
       const lastLine = editor.lastElementChild || editor;
-      const nonempty = span.start > 0 && [...lastLine.childNodes].some((node) => !isPlaceholder(node));
+      const nonempty = span.start > 0 && [...lastLine.childNodes].some((node2) => !isPlaceholder(node2));
       const append = nonempty ? " " + text3 : text3;
       paintSuggestion(current, append);
       return { span, append };
@@ -21928,30 +21931,30 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         items: items2,
         styles: /* @__PURE__ */ Object.create(null)
       };
-      function walk(node) {
-        if (!node) {
+      function walk(node2) {
+        if (!node2) {
           return;
         }
         let str = null;
-        const name2 = node.name;
+        const name2 = node2.name;
         if (name2 === "#text") {
-          str = node.value;
+          str = node2.value;
         } else if (!_XfaText.shouldBuildText(name2)) {
           return;
-        } else if (node?.attributes?.textContent) {
-          str = node.attributes.textContent;
-        } else if (node.value) {
-          str = node.value;
+        } else if (node2?.attributes?.textContent) {
+          str = node2.attributes.textContent;
+        } else if (node2.value) {
+          str = node2.value;
         }
         if (str !== null) {
           items2.push({
             str
           });
         }
-        if (!node.children) {
+        if (!node2.children) {
           return;
         }
-        for (const child of node.children) {
+        for (const child of node2.children) {
           walk(child);
         }
       }
@@ -22106,10 +22109,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const textDivs = [];
       if (root.children.length === 0) {
         if (root.value) {
-          const node = document.createTextNode(root.value);
-          rootHtml.append(node);
+          const node2 = document.createTextNode(root.value);
+          rootHtml.append(node2);
           if (isNotForRichText && XfaText.shouldBuildText(root.name)) {
-            textDivs.push(node);
+            textDivs.push(node2);
           }
         }
         return {
@@ -22131,9 +22134,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           name: name2
         } = child;
         if (name2 === "#text") {
-          const node = document.createTextNode(child.value);
-          textDivs.push(node);
-          html.append(node);
+          const node2 = document.createTextNode(child.value);
+          textDivs.push(node2);
+          html.append(node2);
           continue;
         }
         const childHtml = child?.attributes?.xmlns ? document.createElementNS(child.attributes.xmlns, name2) : document.createElement(name2);
@@ -22150,11 +22153,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         if (child.children?.length > 0) {
           stack.push([child, -1, childHtml]);
         } else if (child.value) {
-          const node = document.createTextNode(child.value);
+          const node2 = document.createTextNode(child.value);
           if (isNotForRichText && XfaText.shouldBuildText(name2)) {
-            textDivs.push(node);
+            textDivs.push(node2);
           }
-          childHtml.append(node);
+          childHtml.append(node2);
         }
       }
       for (const el of rootDiv.querySelectorAll(".xfaNonInteractive input, .xfaNonInteractive textarea")) {
@@ -41038,8 +41041,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
       return this.div;
     }
-    static #getNodeContent(node) {
-      return (node.nodeType === Node.TEXT_NODE ? node.nodeValue : node.innerText).replaceAll(EOL_PATTERN, "");
+    static #getNodeContent(node2) {
+      return (node2.nodeType === Node.TEXT_NODE ? node2.nodeValue : node2.innerText).replaceAll(EOL_PATTERN, "");
     }
     editorDivPaste(event) {
       const clipboardData = event.clipboardData || window.clipboardData;
@@ -49751,9 +49754,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       };
       PDFPageLeaf2.prototype.getInheritableAttribute = function(name2) {
         var attribute;
-        this.ascend(function(node) {
+        this.ascend(function(node2) {
           if (!attribute)
-            attribute = node.get(name2);
+            attribute = node2.get(name2);
         });
         return attribute;
       };
@@ -52704,23 +52707,23 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         mi = i5;
       }
       if (maxL < err2) break;
-      var node = leafs[mi];
-      var s0 = UPNG.quantize.splitPixels(nimg, nimg32, node.i0, node.i1, node.est.e, node.est.eMq255);
-      var s0wrong = node.i0 >= s0 || node.i1 <= s0;
+      var node2 = leafs[mi];
+      var s0 = UPNG.quantize.splitPixels(nimg, nimg32, node2.i0, node2.i1, node2.est.e, node2.est.eMq255);
+      var s0wrong = node2.i0 >= s0 || node2.i1 <= s0;
       if (s0wrong) {
-        node.est.L = 0;
+        node2.est.L = 0;
         continue;
       }
-      var ln2 = { i0: node.i0, i1: s0, bst: null, est: null, tdst: 0, left: null, right: null };
+      var ln2 = { i0: node2.i0, i1: s0, bst: null, est: null, tdst: 0, left: null, right: null };
       ln2.bst = UPNG.quantize.stats(nimg, ln2.i0, ln2.i1);
       ln2.est = UPNG.quantize.estats(ln2.bst);
-      var rn = { i0: s0, i1: node.i1, bst: null, est: null, tdst: 0, left: null, right: null };
-      rn.bst = { R: [], m: [], N: node.bst.N - ln2.bst.N };
-      for (var i5 = 0; i5 < 16; i5++) rn.bst.R[i5] = node.bst.R[i5] - ln2.bst.R[i5];
-      for (var i5 = 0; i5 < 4; i5++) rn.bst.m[i5] = node.bst.m[i5] - ln2.bst.m[i5];
+      var rn = { i0: s0, i1: node2.i1, bst: null, est: null, tdst: 0, left: null, right: null };
+      rn.bst = { R: [], m: [], N: node2.bst.N - ln2.bst.N };
+      for (var i5 = 0; i5 < 16; i5++) rn.bst.R[i5] = node2.bst.R[i5] - ln2.bst.R[i5];
+      for (var i5 = 0; i5 < 4; i5++) rn.bst.m[i5] = node2.bst.m[i5] - ln2.bst.m[i5];
       rn.est = UPNG.quantize.estats(rn.bst);
-      node.left = ln2;
-      node.right = rn;
+      node2.left = ln2;
+      node2.right = rn;
       leafs[mi] = ln2;
       leafs.push(rn);
     }
@@ -54899,9 +54902,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       };
       PDFAcroField2.prototype.getInheritableAttribute = function(name2) {
         var attribute;
-        this.ascend(function(node) {
+        this.ascend(function(node2) {
           if (!attribute)
-            attribute = node.dict.get(name2);
+            attribute = node2.dict.get(name2);
         });
         return attribute;
       };
@@ -55940,9 +55943,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   };
   var getInheritableAttribute = function(startNode, name2) {
     var attribute;
-    ascend(startNode, function(node) {
+    ascend(startNode, function(node2) {
       if (!attribute)
-        attribute = node.get(name2);
+        attribute = node2.get(name2);
     });
     return attribute;
   };
@@ -56206,9 +56209,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       };
       PDFPageTree2.prototype.insertLeafKid = function(kidIdx, leafRef) {
         var Kids = this.Kids();
-        this.ascend(function(node) {
-          var newCount = node.Count().asNumber() + 1;
-          node.set(PDFName_default.of("Count"), PDFNumber_default.of(newCount));
+        this.ascend(function(node2) {
+          var newCount = node2.Count().asNumber() + 1;
+          node2.set(PDFName_default.of("Count"), PDFNumber_default.of(newCount));
         });
         Kids.insert(kidIdx, leafRef);
       };
@@ -56216,9 +56219,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         var Kids = this.Kids();
         var kid = Kids.lookup(kidIdx);
         if (kid instanceof PDFPageLeaf_default) {
-          this.ascend(function(node) {
-            var newCount = node.Count().asNumber() - 1;
-            node.set(PDFName_default.of("Count"), PDFNumber_default.of(newCount));
+          this.ascend(function(node2) {
+            var newCount = node2.Count().asNumber() - 1;
+            node2.set(PDFName_default.of("Count"), PDFNumber_default.of(newCount));
           });
         }
         Kids.remove(kidIdx);
@@ -60650,12 +60653,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           if (res) {
             nonTerminal = res;
           } else {
-            var node = PDFAcroNonTerminal_default.create(this.doc.context);
-            node.setPartialName(namePart);
-            node.setParent(parentRef);
-            var nodeRef = this.doc.context.register(node.dict);
+            var node2 = PDFAcroNonTerminal_default.create(this.doc.context);
+            node2.setPartialName(namePart);
+            node2.setParent(parentRef);
+            var nodeRef = this.doc.context.register(node2.dict);
             parent_1.addField(nodeRef);
-            nonTerminal = [node, nodeRef];
+            nonTerminal = [node2, nodeRef];
           }
         }
         return nonTerminal;
@@ -60951,12 +60954,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         this.defaultWordBreaks = [" "];
         this.computePages = function() {
           var pages = [];
-          _this.catalog.Pages().traverse(function(node, ref) {
-            if (node instanceof PDFPageLeaf_default) {
-              var page = _this.pageMap.get(node);
+          _this.catalog.Pages().traverse(function(node2, ref) {
+            if (node2 instanceof PDFPageLeaf_default) {
+              var page = _this.pageMap.get(node2);
               if (!page) {
-                page = PDFPage_default.of(node, ref, _this);
-                _this.pageMap.set(node, page);
+                page = PDFPage_default.of(node2, ref, _this);
+                _this.pageMap.set(node2, page);
               }
               pages.push(page);
             }
@@ -62471,19 +62474,19 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
 
   // lib/note-ui.js
   function element2(tag, options = {}, ...children) {
-    const node = document.createElement(tag);
+    const node2 = document.createElement(tag);
     for (const [key, value] of Object.entries(options)) {
       if (value == null) continue;
-      if (key === "className" || key === "textContent" || key === "value" || key === "checked" || key === "disabled") node[key] = value;
-      else node.setAttribute(key, value);
+      if (key === "className" || key === "textContent" || key === "value" || key === "checked" || key === "disabled") node2[key] = value;
+      else node2.setAttribute(key, value);
     }
-    node.append(...children.filter((child) => child != null));
-    return node;
+    node2.append(...children.filter((child) => child != null));
+    return node2;
   }
   function button2(text3, action, options = {}) {
-    const node = element2("button", { type: "button", ...options }, text3);
-    node.addEventListener("click", action);
-    return node;
+    const node2 = element2("button", { type: "button", ...options }, text3);
+    node2.addEventListener("click", action);
+    return node2;
   }
   function pickFile(accept, multiple = false) {
     return new Promise((resolve) => {
@@ -65139,7 +65142,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         for (let i5 = 0; i5 < tokens.length; i5++) {
           const replacement = replacements[replacementIndex];
           if ((replacement === null || replacement === void 0 ? void 0 : replacement.index) === i5) {
-            for (const node of replacement.nodes) newTokens[newTokenIndex++] = node;
+            for (const node2 of replacement.nodes) newTokens[newTokenIndex++] = node2;
             replacementIndex++;
           } else newTokens[newTokenIndex++] = tokens[i5];
         }
@@ -67912,13 +67915,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const destination = { sectionId, parentId, beforeId };
     checkDestination(state, destination);
     if (beforeId === pageId) return state;
-    const branch = pageBranch(page, state.pages);
-    const branchIds = new Set(branch.map((item) => item.id));
+    const branch2 = pageBranch(page, state.pages);
+    const branchIds = new Set(branch2.map((item) => item.id));
     if (branchIds.has(parentId) || branchIds.has(beforeId)) {
       throw new Error(t("\u9875\u9762\u4E0D\u80FD\u79FB\u52A8\u5230\u81EA\u5DF1\u7684\u5B50\u9875\u4E2D\u3002"));
     }
     const pages = state.pages.filter((item) => !branchIds.has(item.id));
-    const moved = branch.map((item) => ({
+    const moved = branch2.map((item) => ({
       ...item,
       sectionId,
       parentId: item.id === pageId ? parentId : item.parentId
@@ -67934,16 +67937,16 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     if (!page || !isVisible(page, recordsById(state.pages))) throw new Error(t("\u627E\u4E0D\u5230\u8981\u590D\u5236\u7684\u9875\u9762\u3002"));
     const destination = { sectionId, parentId, beforeId };
     checkDestination(state, destination);
-    const branch = pageBranch(page, state.pages, false);
+    const branch2 = pageBranch(page, state.pages, false);
     const existingIds = new Set(state.pages.map((item) => item.id));
     const newIds = /* @__PURE__ */ new Map();
-    for (const item of branch) {
+    for (const item of branch2) {
       const id2 = makeId();
       if (typeof id2 !== "string" || !id2 || existingIds.has(id2)) throw new Error(t("\u65E0\u6CD5\u4E3A\u590D\u5236\u7684\u9875\u9762\u751F\u6210\u552F\u4E00 ID\u3002"));
       newIds.set(item.id, id2);
       existingIds.add(id2);
     }
-    const copied = branch.map((item) => ({
+    const copied = branch2.map((item) => ({
       ...structuredClone(item),
       id: newIds.get(item.id),
       sectionId,
@@ -68293,10 +68296,19 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   function flow(input) {
     const steps2 = items(input.steps, 2, 8, (step) => {
       const label3 = caption(step?.label, 64);
-      const explanation = caption(step?.explanation, 480);
-      return label3 && explanation ? { label: label3, explanation } : null;
+      const explanation = optionalText(step?.explanation, 480);
+      if (!label3 || explanation === null) return null;
+      if (step.visual === void 0) return explanation ? { label: label3, explanation } : null;
+      const groups = items(step.visual?.groups, 1, 4, (group) => {
+        const from = items(group?.from, 1, 4, (value) => caption(value, 40));
+        const to = caption(group?.to, 40);
+        return from && to ? { from, to } : null;
+      });
+      const operator = optionalText(step.visual?.operator, 12);
+      requireValue(groups && operator !== null, "Each step visual needs 1\u20134 groups with 1\u20134 short input labels in from, one result in to, and an optional short operator.");
+      return { label: label3, ...explanation ? { explanation } : {}, visual: { groups, ...operator ? { operator } : {} } };
     });
-    return { steps: requireValue(steps2, "A flow needs 2\u20138 steps, each with a label and explanation.") };
+    return { steps: requireValue(steps2, "A flow needs 2\u20138 labeled steps, each with a visual or an explanation.") };
   }
   function bar(input) {
     const labels = items(input.labels, 1, 8, (label3) => caption(label3, 48));
@@ -68318,14 +68330,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     return { labels, scenarios, unit, max };
   }
   function diagram(input) {
-    const nodes = items(input.nodes, 2, 16, (node) => {
-      const id2 = caption(node?.id, 48);
-      const label3 = caption(node?.label, 64);
-      const explanation = optionalText(node?.explanation, 480);
+    const nodes = items(input.nodes, 2, 16, (node2) => {
+      const id2 = caption(node2?.id, 48);
+      const label3 = caption(node2?.label, 64);
+      const explanation = optionalText(node2?.explanation, 480);
       return id2 && label3 && explanation !== null ? { id: id2, label: label3, explanation } : null;
     });
     requireValue(nodes, "A diagram needs 2\u201316 nodes with id and label. Node explanations are optional.");
-    const ids = new Set(nodes.map((node) => node.id));
+    const ids = new Set(nodes.map((node2) => node2.id));
     requireValue(ids.size === nodes.length, "Each diagram node needs a unique id.");
     const edges = items(input.edges, 1, 40, (edge) => {
       const from = caption(edge?.from, 48);
@@ -68388,7 +68400,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
 
   // lib/paper-diagram.js
   function layersFor({ nodes, edges }) {
-    const outgoing = new Map(nodes.map((node) => [node.id, []]));
+    const outgoing = new Map(nodes.map((node2) => [node2.id, []]));
     const feedback = /* @__PURE__ */ new Set();
     for (const edge of edges) {
       outgoing.get(edge.from).push(edge);
@@ -68406,15 +68418,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       done.add(id2);
       order.push(id2);
     }
-    for (const node of nodes) visit(node.id);
-    const level = new Map(nodes.map((node) => [node.id, 0]));
+    for (const node2 of nodes) visit(node2.id);
+    const level = new Map(nodes.map((node2) => [node2.id, 0]));
     for (const id2 of order.reverse()) {
       for (const edge of outgoing.get(id2)) {
         if (!feedback.has(edge)) level.set(edge.to, Math.max(level.get(edge.to), level.get(id2) + 1));
       }
     }
     const layers = [];
-    for (const node of nodes) (layers[level.get(node.id)] ??= []).push(node);
+    for (const node2 of nodes) (layers[level.get(node2.id)] ??= []).push(node2);
     return { layers, level, outgoing, feedback };
   }
   function drawEdge(ctx, from, to, { side, feedback, active: active2, lane }) {
@@ -68468,7 +68480,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const routes = new Set(figure.edges.filter((edge) => feedback.has(edge) || level.get(edge.to) > level.get(edge.from) + 1));
     surface.toggleAttribute("data-side-routes", routes.size > 0);
     const buttons = /* @__PURE__ */ new Map();
-    const labels = new Map(figure.nodes.map((node) => [node.id, node.label]));
+    const labels = new Map(figure.nodes.map((node2) => [node2.id, node2.label]));
     let selected = figure.nodes[0].id;
     const detail = doc.createElement("div");
     detail.className = "nl-figure-detail";
@@ -68481,13 +68493,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     for (const layer of layers) {
       const row = doc.createElement("div");
       row.className = "nl-diagram-level";
-      for (const node of layer) {
+      for (const node2 of layer) {
         const button3 = doc.createElement("button");
         button3.type = "button";
         button3.className = "nl-paper-button nl-figure-control nl-diagram-node";
-        button3.textContent = node.label;
-        button3.addEventListener("click", () => choose(node));
-        buttons.set(node.id, button3);
+        button3.textContent = node2.label;
+        button3.addEventListener("click", () => choose(node2));
+        buttons.set(node2.id, button3);
         row.append(button3);
       }
       surface.append(row);
@@ -68527,19 +68539,106 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         ctx.fillText(label3, x2, labelY, textWidth);
       }
     });
-    function choose(node) {
-      selected = node.id;
+    function choose(node2) {
+      selected = node2.id;
       for (const [id2, button3] of buttons) button3.setAttribute("aria-pressed", String(id2 === selected));
-      title.textContent = node.label;
-      explanation.textContent = node.explanation;
-      explanation.hidden = !node.explanation;
-      const targets = outgoing.get(node.id).map((edge) => edge.label ? edge.label + " \u2192 " + labels.get(edge.to) : labels.get(edge.to));
+      title.textContent = node2.label;
+      explanation.textContent = node2.explanation;
+      explanation.hidden = !node2.explanation;
+      const targets = outgoing.get(node2.id).map((edge) => edge.label ? edge.label + " \u2192 " + labels.get(edge.to) : labels.get(edge.to));
       connections.textContent = targets.length ? t("\u4E0B\u4E00\u6B65 {0}", targets.join(" \xB7 ")) : "";
       connections.hidden = !targets.length;
       redraw();
     }
     root.append(surface, detail);
     choose(figure.nodes[0]);
+  }
+
+  // lib/paper-flow-figure.js
+  function node(doc, tag, className, label3) {
+    const el = doc.createElement(tag);
+    el.className = className;
+    if (label3 !== void 0) el.textContent = label3;
+    return el;
+  }
+  function branch(doc, group, operator) {
+    const box = node(doc, "div", "nl-flow-branch");
+    const ins = node(doc, "div", "nl-flow-inputs");
+    const inputs = group.from.map((label3, index) => {
+      if (index && operator) ins.append(node(doc, "span", "nl-flow-operator", operator));
+      const source = node(doc, "span", "nl-flow-input", label3);
+      ins.append(source);
+      return source;
+    });
+    const result = node(doc, "span", "nl-flow-result", group.to);
+    box.append(ins, result);
+    createFigureCanvas(box, (ctx, width, height) => {
+      const rect = box.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const sx2 = width / rect.width, sy2 = height / rect.height;
+      const target = result.getBoundingClientRect();
+      const x2 = (target.left + target.width / 2 - rect.left) * sx2;
+      const y = (target.top - rect.top) * sy2 - 2;
+      ctx.strokeStyle = ctx.fillStyle = "#48766d";
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = "round";
+      for (const el of inputs) {
+        const start = el.getBoundingClientRect();
+        const px2 = (start.left + start.width / 2 - rect.left) * sx2;
+        const py2 = (start.bottom - rect.top) * sy2 + 1;
+        const middle = py2 + (y - py2) * 0.53;
+        ctx.beginPath();
+        ctx.moveTo(px2, py2);
+        ctx.bezierCurveTo(px2, middle, x2, middle, x2, y - 3);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(x2, y);
+      ctx.lineTo(x2 - 3.7, y - 5.5);
+      ctx.lineTo(x2 + 3.7, y - 5.5);
+      ctx.closePath();
+      ctx.fill();
+    });
+    return box;
+  }
+  function mountFlowSteps(root, figure) {
+    const doc = root.ownerDocument;
+    const list2 = node(doc, "ol", "nl-flow-steps");
+    list2.setAttribute("aria-label", t("\u6D41\u7A0B\u6B65\u9AA4"));
+    const detail = node(doc, "details", "nl-flow-notes");
+    const summary = node(doc, "summary", "", t("\u8BF4\u660E"));
+    const content = node(doc, "p", "nl-figure-detail");
+    detail.append(summary, content);
+    const buttons = [];
+    const rows = [];
+    function choose(index) {
+      rows.forEach((row, i5) => {
+        row.classList.toggle("is-current", i5 === index);
+        buttons[i5].setAttribute("aria-pressed", String(i5 === index));
+      });
+      const step = figure.steps[index];
+      content.textContent = step.explanation || "";
+      detail.hidden = !step.explanation;
+    }
+    for (const [i5, step] of figure.steps.entries()) {
+      const row = node(doc, "li", "nl-flow-step");
+      const button3 = node(doc, "button", "nl-paper-button nl-figure-control nl-flow-step-title", step.label);
+      button3.type = "button";
+      button3.addEventListener("click", () => choose(i5));
+      row.append(button3);
+      const visual = node(doc, "div", "nl-flow-visual");
+      const groups = step.visual?.groups ?? [{ from: [i5 ? figure.steps[i5 - 1].label : t("\u8D77\u70B9")], to: step.label }];
+      visual.setAttribute("role", "img");
+      visual.setAttribute("aria-label", groups.map((group) => group.from.join(step.visual?.operator || " \xB7 ") + " \u2192 " + group.to).join(" / "));
+      visual.style.setProperty("--nl-flow-groups", groups.length);
+      for (const group of groups) visual.append(branch(doc, group, step.visual?.operator));
+      row.append(visual);
+      rows.push(row);
+      buttons.push(button3);
+      list2.append(row);
+    }
+    root.append(list2, detail);
+    choose(0);
   }
 
   // lib/paper-plot.js
@@ -68742,12 +68841,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
 
   // lib/paper-figure.js
   function create(doc, tag, className, label3) {
-    const node = doc.createElement(tag);
-    if (className) node.className = className;
-    if (label3 !== void 0) node.textContent = label3;
-    return node;
+    const node2 = doc.createElement(tag);
+    if (className) node2.className = className;
+    if (label3 !== void 0) node2.textContent = label3;
+    return node2;
   }
-  function controls(doc, options, label3, select, flow2 = false) {
+  function controls(doc, options, label3, select) {
     const group = create(doc, "div", "nl-figure-controls");
     group.setAttribute("role", "group");
     group.setAttribute("aria-label", label3);
@@ -68755,11 +68854,6 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const button3 = create(doc, "button", "nl-paper-button nl-figure-control", option.label);
       button3.type = "button";
       const item = create(doc, "span", "nl-figure-option");
-      if (flow2 && index > 0) {
-        const arrow = create(doc, "span", "nl-figure-arrow", "\u2192");
-        arrow.setAttribute("aria-hidden", "true");
-        item.append(arrow);
-      }
       item.append(button3);
       group.append(item);
       button3.addEventListener("click", () => choose(index));
@@ -68771,19 +68865,6 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     choose(0);
     return group;
-  }
-  function flowFigure(root, figure) {
-    const doc = root.ownerDocument;
-    const detail = create(doc, "div", "nl-figure-detail");
-    detail.setAttribute("aria-live", "polite");
-    const label3 = create(doc, "strong");
-    const explanation = create(doc, "p");
-    detail.append(label3, explanation);
-    const steps2 = controls(doc, figure.steps, t("\u6D41\u7A0B\u6B65\u9AA4"), (step) => {
-      label3.textContent = step.label;
-      explanation.textContent = step.explanation;
-    }, true);
-    root.append(steps2, detail);
   }
   function barFigure(root, figure) {
     const doc = root.ownerDocument;
@@ -68816,7 +68897,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   }
   function mountNoteFigures(preview) {
     const doc = preview.ownerDocument;
-    const renderers = { flow: flowFigure, bar: barFigure, diagram: mountDiagram, plot: mountPlot };
+    const renderers = { flow: mountFlowSteps, bar: barFigure, diagram: mountDiagram, plot: mountPlot };
     for (const code3 of preview.querySelectorAll("pre > code.language-" + NOTE_FIGURE_FENCE)) {
       const { figure, error: error3 } = readNoteFigure(code3.textContent);
       if (!figure) {
@@ -68841,7 +68922,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       return noteFigureMarkdown({
         ...DIAGRAM_EXAMPLE,
         title: "\u6838\u5BF9\u540E\u4FDD\u5B58\u7ED3\u679C",
-        nodes: DIAGRAM_EXAMPLE.nodes.map((node, index) => ({ ...node, label: labels[index] })),
+        nodes: DIAGRAM_EXAMPLE.nodes.map((node2, index) => ({ ...node2, label: labels[index] })),
         edges: DIAGRAM_EXAMPLE.edges.map((edge) => ({
           ...edge,
           ...edge.label ? { label: edge.to === "publish" ? "\u901A\u8FC7" : "\u9700\u4FEE\u6539" } : {}
@@ -68863,9 +68944,21 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       type,
       title: t("\u4E24\u6B21\u62BD\u6837\u7684\u8FC7\u7A0B"),
       steps: [
-        { label: t("\u7B2C\u4E00\u6B21\u62BD\u53D6"), explanation: t("\u7B49\u6982\u7387\u62BD\u5230 A \u6216 B\u3002") },
-        { label: t("\u5E94\u7528\u62BD\u6837\u89C4\u5219"), explanation: t("\u6709\u653E\u56DE\u65F6\uFF0C\u7B2C\u4E8C\u6B21\u4ECD\u7136\u53EF\u4EE5\u62BD\u5230\u540C\u4E00\u5F20\u5361\u7247\u3002") },
-        { label: t("\u7B2C\u4E8C\u6B21\u62BD\u53D6"), explanation: t("\u7528\u4E58\u6CD5\u6CD5\u5219\u8BA1\u7B97\u4E24\u6B21\u62BD\u53D6\u7ED3\u679C\u7684\u8054\u5408\u6982\u7387\u3002") }
+        {
+          label: t("\u7B2C\u4E00\u6B21\u62BD\u53D6"),
+          explanation: t("\u7B49\u6982\u7387\u62BD\u5230 A \u6216 B\u3002"),
+          visual: { groups: ["A", "B"].map((card) => ({ from: ["{A, B}"], to: card + " \xB7 \xBD" })) }
+        },
+        {
+          label: t("\u5E94\u7528\u62BD\u6837\u89C4\u5219"),
+          explanation: t("\u6709\u653E\u56DE\u65F6\uFF0C\u7B2C\u4E8C\u6B21\u4ECD\u7136\u53EF\u4EE5\u62BD\u5230\u540C\u4E00\u5F20\u5361\u7247\u3002"),
+          visual: { groups: ["A", "B"].map((card) => ({ from: [card], to: "{A, B}" })) }
+        },
+        {
+          label: t("\u7B2C\u4E8C\u6B21\u62BD\u53D6"),
+          explanation: t("\u7528\u4E58\u6CD5\u6CD5\u5219\u8BA1\u7B97\u4E24\u6B21\u62BD\u53D6\u7ED3\u679C\u7684\u8054\u5408\u6982\u7387\u3002"),
+          visual: { groups: ["AA", "AB", "BA", "BB"].map((pair) => ({ from: [...pair], to: pair + " \xB7 \xBC" })) }
+        }
       ]
     } : {
       type,
@@ -68903,23 +68996,33 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   function isReadingPage(page) {
     return !page.strokes?.length && page.blocks.length > 0 && page.blocks.every((block2) => block2.placement === "flow" && isReadingBlock(block2, page));
   }
-  function readingLayout(page, ordered, measureHeight) {
+  function canReflowReading(page) {
+    if (isReadingPage(page)) return true;
+    if (page.background || page.strokes?.length || !page.blocks.length) return false;
+    let bottom = 0;
+    return page.blocks.toSorted((a, b) => a.y - b.y).every((block2) => {
+      if (!isReadingBlock(block2, page) || !(block2.placement === "flow" || isLegacyAppend(block2, page)) || block2.y < bottom) return false;
+      bottom = block2.y + block2.height;
+      return true;
+    });
+  }
+  function readingLayout(page, ordered, measureHeight, column) {
     const bounds = /* @__PURE__ */ new Map();
-    let nextY = readingInset;
+    let nextY = column ? 16 : readingInset;
     let savedBottom = defaultPageHeight;
     for (const { id: id2, x: x2, y, width, height: height2 } of ordered) {
       const measured = measureHeight(id2) || height2;
-      bounds.set(id2, { x: x2, y: nextY, width, height: measured });
+      bounds.set(id2, { x: column?.x ?? x2, y: nextY, width: column?.width ?? width, height: measured });
       nextY += measured + blockGap;
       savedBottom = Math.max(savedBottom, y + height2 + bottomMargin);
     }
     const extra = Math.max(0, page.height - savedBottom);
-    const height = Math.max(defaultPageHeight, nextY - blockGap + bottomMargin) + extra;
+    const height = column ? nextY - blockGap + 28 : Math.max(defaultPageHeight, nextY - blockGap + bottomMargin) + extra;
     return { bounds, height: Math.ceil(height) };
   }
-  function measurePaperLayout(page, measureHeight) {
+  function measurePaperLayout(page, measureHeight, column) {
     const ordered = page.blocks.toSorted((a, b) => (a.y ?? 0) - (b.y ?? 0) || (a.x ?? 0) - (b.x ?? 0));
-    if (isReadingPage(page)) return readingLayout(page, ordered, measureHeight);
+    if (column || isReadingPage(page)) return readingLayout(page, ordered, measureHeight, column);
     const bounds = /* @__PURE__ */ new Map();
     const fixed = [];
     const flowing = [];
@@ -69120,14 +69223,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const title = heading2.textContent.trim();
       const type = diagramTopics.test(title) ? "diagram" : plotTopics.test(title) ? "plot" : "";
       if (!type) return [];
-      const end = nodes.findIndex((node, i5) => i5 > index && node.matches(heading2.tagName === "H2" ? "h1, h2" : "h1, h2, h3"));
+      const end = nodes.findIndex((node2, i5) => i5 > index && node2.matches(heading2.tagName === "H2" ? "h1, h2" : "h1, h2, h3"));
       const body = nodes.slice(index + 1, end === -1 ? nodes.length : end);
-      if (end === -1 && adjacentFigure || !body.some((node) => node.textContent.trim()) || body.some((node) => node.matches(".nl-note-figure") || node.querySelector(".nl-note-figure"))) return [];
+      if (end === -1 && adjacentFigure || !body.some((node2) => node2.textContent.trim()) || body.some((node2) => node2.matches(".nl-note-figure") || node2.querySelector(".nl-note-figure"))) return [];
       return [{ type, title, heading: heading2 }];
     });
   }
-  function paperReviewSlice(width, height, part) {
-    const scale2 = Math.min(1, maxPreviewWidth / width);
+  function paperReviewSlice(width, height, part, displayScale = 1) {
+    const scale2 = Math.min(displayScale, 1, maxPreviewWidth / width);
     const sliceHeight = Math.floor(previewHeight / scale2);
     const step = sliceHeight - Math.ceil(overlap / scale2);
     const partCount = 1 + Math.max(0, Math.ceil((height - sliceHeight) / step));
@@ -69139,11 +69242,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const scale2 = edge.width / sheet.offsetWidth;
     const result = { renderedFormulas: 0, figures: 0, issueCount: 0, issues: [] };
     const figureSuggestions = [];
-    function partFor(node) {
-      const y = (node.getBoundingClientRect().top - edge.top) / scale2;
+    function partFor(node2) {
+      const y = (node2.getBoundingClientRect().top - edge.top) / scale2;
       return Math.max(1, Math.min(slice.partCount, 1 + Math.floor(y / slice.step)));
     }
-    function noteIssue(block2, node, kind, detail, source = "") {
+    function noteIssue(block2, node2, kind, detail, source = "") {
       result.issueCount++;
       if (result.issues.length >= maxIssues) return;
       result.issues.push({
@@ -69151,18 +69254,18 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         kind,
         detail: detail.slice(0, 260),
         ...source ? { source: source.trim().slice(0, 180) } : {},
-        part: partFor(node)
+        part: partFor(node2)
       });
     }
     function checkMath(block2, editor, formulas, visible) {
       for (const failed of formulas.querySelectorAll(".katex-error, merror, .nl-paper-math-delimiter-error")) {
-        const node = visible ? failed : editor;
+        const node2 = visible ? failed : editor;
         if (failed.matches(".nl-paper-math-delimiter-error")) {
-          noteIssue(block2, node, "math_delimiter", "Close the LaTeX delimiter.", failed.dataset.source);
+          noteIssue(block2, node2, "math_delimiter", "Close the LaTeX delimiter.", failed.dataset.source);
         } else {
           noteIssue(
             block2,
-            node,
+            node2,
             "formula_error",
             failed.getAttribute("title") || "The formula could not render as math.",
             failed.textContent
@@ -69209,6 +69312,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const { offsetWidth: width, offsetHeight: height } = sheet;
     const clone = sheet.cloneNode(true);
     clone.style.transform = "none";
+    const mathSelector = ".katex, math";
+    const liveMath = sheet.querySelectorAll(mathSelector);
+    clone.querySelectorAll(mathSelector).forEach((node2, index) => {
+      const style2 = win.getComputedStyle(liveMath[index]);
+      for (const property of ["font-family", "font-size", "font-style", "font-weight", "line-height"]) {
+        node2.style.setProperty(property, style2.getPropertyValue(property));
+      }
+    });
     const drawings = sheet.querySelectorAll(FIGURE_CANVAS);
     clone.querySelectorAll(FIGURE_CANVAS).forEach((canvas2, index) => {
       const image3 = doc.createElement("img");
@@ -69218,7 +69329,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       image3.src = drawings[index].toDataURL();
       canvas2.replaceWith(image3);
     });
-    clone.querySelectorAll(".nl-paper-move, .nl-paper-resize, .nl-paper-markdown-toggle, .nl-paper-selection, [hidden]").forEach((node) => node.remove());
+    clone.querySelectorAll(".nl-paper-move, .nl-paper-resize, .nl-paper-markdown-toggle, .nl-paper-selection, [hidden]").forEach((node2) => node2.remove());
     const inkLayer = clone.querySelector(".nl-paper-ink");
     if (ink) {
       const image3 = doc.createElement("img");
@@ -69232,6 +69343,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     });
     const root = doc.createElement("div");
     root.className = "nl-paper";
+    const theme = win.getComputedStyle(sheet);
+    for (const name2 of ["--ntl-ink", "--ntl-surface", "--ntl-muted", "--ntl-rail", "--ntl-line", "--ntl-font"]) {
+      root.style.setProperty(name2, theme.getPropertyValue(name2));
+    }
     const style = doc.createElement("style");
     style.textContent = css;
     root.append(style, clone);
@@ -69269,10 +69384,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   ];
   var SHAPES = [["line", "\u76F4\u7EBF"], ["rectangle", "\u77E9\u5F62"], ["ellipse", "\u692D\u5706"]];
   function element3(doc, name2, className, label3) {
-    const node = doc.createElement(name2);
-    if (className) node.className = className;
-    if (label3 !== void 0) node.textContent = label3;
-    return node;
+    const node2 = doc.createElement(name2);
+    if (className) node2.className = className;
+    if (label3 !== void 0) node2.textContent = label3;
+    return node2;
   }
   function identifier() {
     return globalThis.crypto?.randomUUID?.() ?? `paper-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
@@ -69487,7 +69602,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   function colorFor(text3, fallback) {
     return /^#[\da-f]{6}$/i.test(text3 ?? "") ? text3 : fallback;
   }
-  function mountPaper(root, { page: initialPage, controlsRoot, editable = true, onChange = () => {
+  function mountPaper(root, { page: initialPage, controlsRoot, readingToolsRoot, fixedPaper = false, editable = true, onChange = () => {
   }, onAsk, onError, onSource } = {}) {
     const doc = root.ownerDocument;
     const win = doc.defaultView;
@@ -69495,6 +69610,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const listener = { signal: controller.signal };
     let page = normalizedPage(initialPage ?? { id: identifier(), title: "" });
     let paperHeight = page.height;
+    let paperWidth = page.width;
+    let reflow = false;
     let blockBounds = /* @__PURE__ */ new Map();
     let editing = editable;
     let editVersion = 0;
@@ -69616,6 +69733,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     removeButton.setAttribute("aria-label", t("\u5220\u9664\u9009\u4E2D"));
     const askButton = onAsk ? button3(editActions, t("\u9009\u533A\u95EE AI"), askSelection, t("\u628A\u9009\u533A\u52A0\u5165\u5F53\u524D DSH \u5BF9\u8BDD\u8349\u7A3F"), true) : null;
     askButton?.classList.add("nl-paper-ask");
+    askButton?.setAttribute("aria-label", t("\u9009\u533A\u95EE AI"));
     const penSettings = element3(doc, "div", "nl-paper-pen");
     penSettings.append(color, size);
     const zoomGroup = element3(doc, "div", "nl-paper-zoom");
@@ -69713,6 +69831,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     function updateControls() {
       container.dataset.mode = editing ? "edit" : "read";
+      if (readingToolsRoot) {
+        if (!editing && toolbar.parentNode !== readingToolsRoot) readingToolsRoot.append(toolbar);
+        if (editing && toolbar.parentNode !== container) container.prepend(toolbar);
+      }
       toolbar.hidden = !editing && !onAsk;
       shapes.hidden = !editing;
       for (const [key, control] of toolButtons) {
@@ -69734,8 +69856,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       redoButton.disabled = !redoStack.length;
       removeButton.disabled = !currentId && polygon.length < 3;
       for (const control of [attach, undoButton, redoButton, removeButton, extendButton]) control.hidden = !editing;
-      if (askButton) askButton.disabled = !currentId && polygon.length < 3 && (mode === "lasso" || !selectedExcerpt());
-      for (const [id2, node] of blockNodes) node.classList.toggle("is-selected", id2 === currentId);
+      if (askButton) {
+        const label3 = !editing && readingToolsRoot ? t("\u95EE AI") : t("\u9009\u533A\u95EE AI");
+        if (askButton.textContent !== label3) askButton.textContent = label3;
+        askButton.disabled = !currentId && polygon.length < 3 && (mode === "lasso" || !selectedExcerpt());
+      }
+      for (const [id2, node2] of blockNodes) node2.classList.toggle("is-selected", id2 === currentId);
     }
     function setZoom(value) {
       zoom = value === null ? null : clamp(value, Math.min(0.1, scale2), 2.5);
@@ -69743,22 +69869,23 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     function resize() {
       if (destroyed) return;
+      fitContent();
       const { paddingLeft, paddingRight } = win.getComputedStyle(viewport);
       const available = viewport.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
-      scale2 = zoom ?? (available > 0 ? Math.min(available / page.width, 1) : 1);
-      sheet.style.width = `${page.width}px`;
+      scale2 = zoom ?? (reflow || available <= 0 ? 1 : Math.min(available / page.width, 1));
+      sheet.style.width = `${paperWidth}px`;
       sheet.style.height = `${paperHeight}px`;
       sheet.style.transform = `scale(${scale2})`;
-      sheetFrame.style.width = `${page.width * scale2}px`;
+      sheetFrame.style.width = `${paperWidth * scale2}px`;
       sheetFrame.style.height = `${paperHeight * scale2}px`;
       zoomDisplay.textContent = zoom === null ? t("\u9002\u5BBD") : `${Math.round(scale2 * 100)}%`;
       const ratio = Math.min(
         2,
         Math.max(1, (win.devicePixelRatio || 1) * scale2),
-        MAX_SIDE / Math.max(page.width, paperHeight),
-        Math.sqrt(8e6 / (page.width * paperHeight))
+        MAX_SIDE / Math.max(paperWidth, paperHeight),
+        Math.sqrt(8e6 / (paperWidth * paperHeight))
       );
-      const width = Math.ceil(page.width * ratio);
+      const width = Math.ceil(paperWidth * ratio);
       const height = Math.ceil(paperHeight * ratio);
       for (const canvas of [ink, selectionInk]) {
         if (canvas.width !== width) canvas.width = width;
@@ -69772,8 +69899,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const selectionCtx = selectionInk.getContext("2d");
       if (!ctx || !selectionCtx) return;
       for (const [canvas, context] of [[ink, ctx], [selectionInk, selectionCtx]]) {
-        context.setTransform(canvas.width / page.width, 0, 0, canvas.height / paperHeight, 0, 0);
-        context.clearRect(0, 0, page.width, paperHeight);
+        context.setTransform(canvas.width / paperWidth, 0, 0, canvas.height / paperHeight, 0, 0);
+        context.clearRect(0, 0, paperWidth, paperHeight);
       }
       for (const stroke2 of page.strokes) renderStroke(ctx, stroke2);
       if (toolStroke) renderStroke(ctx, toolStroke);
@@ -69815,12 +69942,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     function blockGeometry(block2) {
       return blockBounds.get(block2.id) ?? block2;
     }
-    function position(node, block2) {
-      node.style.left = `${block2.x}px`;
-      node.style.top = `${block2.y}px`;
-      node.style.width = `${block2.width}px`;
-      node.style.setProperty("--nl-paper-block-min-height", `${block2.height}px`);
-      node.dataset.placement = block2.placement ?? "";
+    function position(node2, block2) {
+      node2.style.left = `${block2.x}px`;
+      node2.style.top = `${block2.y}px`;
+      node2.style.width = `${block2.width}px`;
+      node2.style.setProperty("--nl-paper-block-min-height", `${block2.height}px`);
+      node2.dataset.placement = block2.placement ?? "";
     }
     function renderBlocks() {
       focusedEditor = null;
@@ -69923,25 +70050,54 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         blockNodes.set(block2.id, item);
       }
       objects.replaceChildren(fragment);
-      for (const node of blockNodes.values()) blockObserver.observe(node);
+      for (const node2 of blockNodes.values()) blockObserver.observe(node2);
     }
     function render3() {
+      reflow = !editing && !fixedPaper && canReflowReading(page);
       refreshBackground();
       renderBlocks();
-      fitContent();
       resize();
       updateControls();
     }
     function fitContent() {
       if (destroyed || gesture) return false;
-      sheet.toggleAttribute("data-reading", isReadingPage(page));
-      const { bounds, height } = measurePaperLayout(page, (id2) => blockNodes.get(id2)?.offsetHeight ?? 0);
+      sheet.toggleAttribute("data-reading", reflow || isReadingPage(page));
+      sheet.toggleAttribute("data-reflow", reflow);
+      viewport.toggleAttribute("data-reflow", reflow);
+      const nextWidth = reflow && viewport.clientWidth ? Math.min(page.width, Math.floor(viewport.clientWidth / (zoom ?? 1))) : page.width;
+      const widthChanged = nextWidth !== paperWidth;
+      if (widthChanged && polygon.length) polygon = [];
+      paperWidth = nextWidth;
+      const inset = Math.max(12, Math.round(Math.max(Math.min(paperWidth * 0.045, 32), (paperWidth - 640) / 2)));
+      const column = reflow ? { x: inset, width: Math.max(1, paperWidth - 2 * inset) } : void 0;
+      for (const block2 of page.blocks) {
+        const node2 = blockNodes.get(block2.id);
+        if (!node2) continue;
+        node2.style.left = `${column?.x ?? block2.x}px`;
+        node2.style.width = `${column?.width ?? block2.width}px`;
+      }
+      if (reflow) {
+        for (const frame of sheet.querySelectorAll(".nl-math-frame")) {
+          const formula = frame.firstElementChild;
+          const overflow = formula.scrollWidth > formula.clientWidth + 2;
+          if (overflow) {
+            frame.dataset.overflow = t("\u5DE6\u53F3\u6EDA\u52A8\u67E5\u770B\u5B8C\u6574\u516C\u5F0F");
+            formula.tabIndex = 0;
+            formula.setAttribute("aria-label", frame.dataset.overflow);
+          } else {
+            delete frame.dataset.overflow;
+            formula.removeAttribute("tabindex");
+            formula.removeAttribute("aria-label");
+          }
+        }
+      }
+      const { bounds, height } = measurePaperLayout(page, (id2) => blockNodes.get(id2)?.offsetHeight ?? 0, column);
       blockBounds = bounds;
       for (const [id2, box] of bounds) {
-        const node = blockNodes.get(id2);
-        if (node) node.style.top = `${box.y}px`;
+        const node2 = blockNodes.get(id2);
+        if (node2) node2.style.top = `${box.y}px`;
       }
-      const changed = height !== paperHeight;
+      const changed = widthChanged || height !== paperHeight;
       paperHeight = height;
       return changed;
     }
@@ -69969,7 +70125,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }, listener);
       edit.addEventListener("beforeinput", (event) => {
         if (event.target !== edit || event.inputType !== "insertText" || !event.cancelable || event.isComposing) return;
-        if (completeTypedFormula(edit, win.getSelection(), event.data, (node) => doc.execCommand("insertHTML", false, node.outerHTML))) {
+        if (completeTypedFormula(edit, win.getSelection(), event.data, (node2) => doc.execCommand("insertHTML", false, node2.outerHTML))) {
           event.preventDefault();
           saveEditor(edit);
         }
@@ -70119,6 +70275,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     function makeReadOnly(editor) {
       for (const checkbox of editor.querySelectorAll('input[type="checkbox"]')) checkbox.disabled = true;
+      if (!reflow) return;
+      for (const node2 of editor.querySelectorAll('table, .nl-paper-display-math, .nl-paper-formula[data-display="block"]')) {
+        const wrapper = element3(doc, node2.tagName === "TABLE" ? "div" : "span", node2.tagName === "TABLE" ? "nl-paper-table-scroll" : "nl-math-frame");
+        node2.replaceWith(wrapper);
+        wrapper.append(node2);
+      }
       for (const formula of editor.querySelectorAll(PAPER_FORMULA)) {
         formula.removeAttribute("tabindex");
         formula.removeAttribute("title");
@@ -70360,7 +70522,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     function pointFor(event) {
       const rect = sheet.getBoundingClientRect();
       return {
-        x: clamp((event.clientX - rect.left) / scale2, 0, page.width),
+        x: clamp((event.clientX - rect.left) / scale2, 0, paperWidth),
         y: clamp((event.clientY - rect.top) / scale2, 0, paperHeight),
         pressure: event.pointerType === "pen" ? finite(event.pressure, 0.6) : 0.65
       };
@@ -70429,7 +70591,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (!gesture || gesture.pointerId !== event.pointerId) return;
       if (event.cancelable) event.preventDefault();
       const point = pointFor(event);
-      const { tool, origin, block: block2, node } = gesture;
+      const { tool, origin, block: block2, node: node2 } = gesture;
       if (tool === "move" || tool === "resize") {
         const dx = point.x - origin.x;
         const dy = point.y - origin.y;
@@ -70441,12 +70603,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           changed.width = clamp(block2.width + dx, 80, page.width - block2.x);
           changed.height = clamp(block2.height + dy, 32, paperHeight - block2.y);
           if (block2.kind === "image") {
-            const image2 = node.querySelector("img");
+            const image2 = node2.querySelector("img");
             if (image2) image2.style.height = `${changed.height}px`;
           }
         }
         gesture.changed = changed;
-        position(node, changed);
+        position(node2, changed);
         return;
       }
       if (tool === "eraser") {
@@ -70550,7 +70712,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (!selection || selection.isCollapsed || !selection.rangeCount) return null;
       const range2 = selection.getRangeAt(0);
       if (!objects.contains(range2.startContainer) || !objects.contains(range2.endContainer)) return null;
-      const blockAt = (node) => (node.nodeType === 1 ? node : node.parentElement)?.closest(".nl-paper-block");
+      const blockAt = (node2) => (node2.nodeType === 1 ? node2 : node2.parentElement)?.closest(".nl-paper-block");
       const start2 = blockAt(range2.startContainer);
       const blockId = start2 === blockAt(range2.endContainer) ? start2?.dataset.id : void 0;
       const selected = range2.cloneContents();
@@ -70638,29 +70800,29 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         }
       }
     }
-    function paintBackground(ctx, node, origin, bounds) {
-      const rect = lineRect(node.getBoundingClientRect(), origin, scale2);
+    function paintBackground(ctx, node2, origin, bounds) {
+      const rect = lineRect(node2.getBoundingClientRect(), origin, scale2);
       if (!intersects(rect, bounds)) return null;
-      ctx.fillStyle = win.getComputedStyle(node).backgroundColor;
+      ctx.fillStyle = win.getComputedStyle(node2).backgroundColor;
       ctx.fillRect(rect.x, rect.y, rect.width, rect.height);
       return rect;
     }
-    function renderText(ctx, node, origin, bounds) {
-      if (!node) return;
-      for (const figure of node.querySelectorAll(".nl-note-figure")) paintBackground(ctx, figure, origin, bounds);
-      for (const drawing of node.querySelectorAll(FIGURE_CANVAS)) {
+    function renderText(ctx, node2, origin, bounds) {
+      if (!node2) return;
+      for (const figure of node2.querySelectorAll(".nl-note-figure, .nl-flow-step")) paintBackground(ctx, figure, origin, bounds);
+      for (const drawing of node2.querySelectorAll(FIGURE_CANVAS)) {
         const rect = lineRect(drawing.getBoundingClientRect(), origin, scale2);
         if (rect.width > 0 && rect.height > 0 && intersects(rect, bounds)) {
           ctx.drawImage(drawing, rect.x, rect.y, rect.width, rect.height);
         }
       }
-      for (const part of node.querySelectorAll(".nl-figure-control, .nl-figure-detail, .nl-figure-graph .nl-card-track, .nl-figure-graph .nl-card-fill, .nl-plot-key")) {
+      for (const part of node2.querySelectorAll(".nl-figure-control, .nl-figure-detail, .nl-flow-input, .nl-flow-result, .nl-figure-graph .nl-card-track, .nl-figure-graph .nl-card-fill, .nl-plot-key")) {
         paintBackground(ctx, part, origin, bounds);
       }
-      for (const cell of node.querySelectorAll('td, th, input[type="checkbox"]')) {
+      for (const cell of node2.querySelectorAll('td, th, input[type="checkbox"]')) {
         const rect = lineRect(cell.getBoundingClientRect(), origin, scale2);
         if (!intersects(rect, bounds)) continue;
-        if (cell.tagName !== "INPUT" && node.classList.contains("nl-paper-prose")) {
+        if (cell.tagName !== "INPUT" && node2.classList.contains("nl-paper-prose")) {
           const style = win.getComputedStyle(cell);
           const border = parseFloat(style.borderBottomWidth);
           ctx.fillStyle = style.borderBottomColor;
@@ -70678,7 +70840,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           ctx.stroke();
         }
       }
-      for (const listItem of node.querySelectorAll("li")) {
+      for (const listItem of node2.querySelectorAll("li")) {
+        if (win.getComputedStyle(listItem).listStyleType === "none") continue;
         const rect = lineRect(listItem.getBoundingClientRect(), origin, scale2);
         const size2 = parseFloat(win.getComputedStyle(listItem).fontSize);
         if (!intersects(rect, bounds)) continue;
@@ -70688,7 +70851,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         const point = parent.tagName === "OL" ? String(parent.start + [...parent.children].indexOf(listItem)) + "." : "\u2022";
         ctx.fillText(point, rect.x - size2, rect.y + size2);
       }
-      for (const fraction of node.querySelectorAll("mfrac")) {
+      for (const fraction of node2.querySelectorAll("mfrac")) {
         const [numerator, denominator] = fraction.children;
         if (!numerator || !denominator) continue;
         const rect = lineRect(fraction.getBoundingClientRect(), origin, scale2);
@@ -70702,15 +70865,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         ctx.lineTo(rect.x + rect.width, y);
         ctx.stroke();
       }
-      const walker = doc.createTreeWalker(node, win.NodeFilter.SHOW_TEXT);
+      const walker = doc.createTreeWalker(node2, win.NodeFilter.SHOW_TEXT);
       const range2 = doc.createRange();
       while (walker.nextNode()) {
         if (!walker.currentNode.parentElement?.closest("annotation")) renderTextNode(ctx, walker.currentNode, range2, origin, bounds);
       }
     }
-    function renderCardCanvas(ctx, node, origin, bounds) {
-      if (!node) return;
-      for (const part of [node, ...node.querySelectorAll(".nl-card-track, .nl-card-fill, textarea")]) {
+    function renderCardCanvas(ctx, node2, origin, bounds) {
+      if (!node2) return;
+      for (const part of [node2, ...node2.querySelectorAll(".nl-card-track, .nl-card-fill, textarea")]) {
         const rect = paintBackground(ctx, part, origin, bounds);
         if (!rect || part.tagName !== "TEXTAREA") continue;
         const style = win.getComputedStyle(part);
@@ -70763,16 +70926,16 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (background) ctx.drawImage(background, 0, 0, target.width, target.height);
       const origin = sheet.getBoundingClientRect();
       for (const block2 of target.blocks) {
-        const node = blockNodes.get(block2.id);
+        const node2 = blockNodes.get(block2.id);
         const box = blockGeometry(block2);
-        if (!node || !intersects(box, bounds)) continue;
-        const image2 = node.querySelector("img");
+        if (!node2 || !intersects(box, bounds)) continue;
+        const image2 = node2.querySelector("img");
         if (image2?.complete && image2.naturalWidth > 0) {
           ctx.drawImage(image2, box.x, box.y, box.width, block2.height);
         }
-        const preview = node.querySelector(".nl-paper-edit, .nl-paper-file, .nl-two-card");
+        const preview = node2.querySelector(".nl-paper-edit, .nl-paper-file, .nl-two-card");
         if (preview?.hidden) {
-          const editor = node.querySelector(".nl-paper-markdown-source");
+          const editor = node2.querySelector(".nl-paper-markdown-source");
           const source = lineRect(editor.getBoundingClientRect(), origin, scale2);
           ctx.font = "16px Consolas, monospace";
           ctx.fillStyle = "#26394f";
@@ -70786,7 +70949,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           if (block2.kind === "card") renderCardCanvas(ctx, preview, origin, bounds);
           renderText(ctx, preview, origin, bounds);
         }
-        renderText(ctx, node.querySelector(".nl-paper-reference"), origin, bounds);
+        renderText(ctx, node2.querySelector(".nl-paper-reference"), origin, bounds);
       }
       for (const stroke2 of target.strokes) renderStroke(ctx, stroke2);
       return canvasPng(canvas);
@@ -70799,7 +70962,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (excerpt) return [{ kind: "text", text: excerpt.text, source, noteTarget: noteTarget(excerpt.blockId) }];
       if (polygon.length > 2) {
         const clip2 = [...polygon];
-        const bounds = selectionBounds(clip2, page.width, paperHeight);
+        const bounds = selectionBounds(clip2, paperWidth, paperHeight);
         if (bounds.width < 3 || bounds.height < 3) return [];
         const blob = await renderPng(bounds, clip2);
         return [{
@@ -70845,14 +71008,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     function exportPage() {
       flushEdits();
       if (fitContent()) resize();
-      return renderPng({ x: 0, y: 0, width: page.width, height: paperHeight });
+      return renderPng({ x: 0, y: 0, width: paperWidth, height: paperHeight });
     }
     async function reviewPage({ part = 1, image: image2 = true, css }) {
       await backgroundPending;
       await doc.fonts?.ready;
       if (fitContent()) resize();
       else redrawFigureCanvases(objects);
-      const slice = paperReviewSlice(page.width, paperHeight, part);
+      const slice = paperReviewSlice(paperWidth, paperHeight, part, scale2);
       const supplemental = /* @__PURE__ */ new Map();
       for (const block2 of page.blocks) {
         const rich = blockNodes.get(block2.id)?.querySelector(".nl-paper-edit:not(.nl-paper-markdown-preview)");
@@ -70869,7 +71032,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         } catch {
         }
       }
-      return { blob, part, partCount: slice.partCount, review };
+      return { blob, part, partCount: slice.partCount, renderedWidth: Math.ceil(paperWidth * slice.scale), review };
     }
     function setEditing(enabled) {
       if (destroyed || editing === enabled) return;
@@ -70894,7 +71057,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (!next || destroyed || next === page) return;
       flushEdits();
       cancelGesture();
-      const sameDocument = next.id === page.id && next.blocks === page.blocks && next.strokes === page.strokes;
+      const sameDocument = next.id === page.id && next.blocks === page.blocks && next.strokes === page.strokes && next.background === page.background && (next.width ?? PAGE_WIDTH) === page.width;
       const differentPage = next.id !== page.id;
       page = normalizedPage(next);
       if (sameDocument) {
@@ -71003,11 +71166,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         blockObserver.disconnect();
         controller.abort();
         zoomGroup.remove();
+        toolbar.remove();
         container.remove();
       }
     };
   }
-  async function withOffscreenPaper(doc, page, render3) {
+  async function withOffscreenPaper(doc, page, width, fixedPaper, render3, height = 1e3) {
     const scratch = element3(doc, "div", "nl-paper-export");
     scratch.setAttribute("aria-hidden", "true");
     scratch.inert = true;
@@ -71015,12 +71179,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       position: "fixed",
       top: "0",
       left: "-15000px",
-      width: "900px",
-      height: "1000px",
-      pointerEvents: "none"
+      width: `${width}px`,
+      height: `${height}px`,
+      pointerEvents: "none",
+      containerType: "inline-size"
     });
     doc.body.append(scratch);
-    const editor = mountPaper(scratch, { page, editable: false });
+    const editor = mountPaper(scratch, { page, editable: false, fixedPaper });
     try {
       return await render3(editor);
     } finally {
@@ -71029,10 +71194,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
   }
   function exportPaperPage(doc, page) {
-    return withOffscreenPaper(doc, page, (editor) => editor.exportPage());
+    return withOffscreenPaper(doc, page, (page.width || PAGE_WIDTH) + 80, true, (editor) => editor.exportPage());
   }
   function reviewPaperPage(doc, page, options) {
-    return withOffscreenPaper(doc, page, (editor) => editor.reviewPage(options));
+    return withOffscreenPaper(doc, page, options.viewportWidth ?? 420, false, (editor) => editor.reviewPage(options), options.viewportHeight);
   }
 
   // lib/notebook-view.js
@@ -71061,6 +71226,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const navigation = element2("nav", { id: `ntl-library-${id()}`, className: "ntl-library", "aria-label": t("\u7B14\u8BB0\u76EE\u5F55") });
     const body = element2("section", { className: "ntl-document" });
     const titlebar = element2("div", { className: "ntl-pagebar" });
+    const readingTools = element2("div", { className: "ntl-reading-tools" });
     const paperRoot = element2("div", { className: "ntl-paper-root" });
     const pageTurns = element2("nav", { className: "ntl-page-turns", "aria-label": t("\u9605\u8BFB\u7FFB\u9875"), hidden: "" });
     const placement = element2("div", { className: "ntl-placement", hidden: "" });
@@ -71085,7 +71251,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     languagePicker.value = getLanguage();
     languagePicker.addEventListener("change", () => setLanguage(languagePicker.value));
     grid.append(navigation, body);
-    body.append(titlebar, placement, paperRoot);
+    body.append(placement, paperRoot);
     root.replaceChildren(toolbar, grid, footer);
     let notebookId, sectionId, pageId, paper, mountedPage;
     let editing = false;
@@ -71660,33 +71826,36 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         title: modeLabel,
         "data-editing": editing ? "" : null
       });
+      const more = notebookMenu(actions);
+      if (section || tags.length) more.querySelector(".ntl-menu-items").prepend(element2(
+        "div",
+        { className: "ntl-page-meta" },
+        section && element2("strong", { dir: "auto" }, section.title),
+        tags.length ? element2("div", { className: "ntl-page-tags" }, ...tags) : null
+      ));
       titlebar.replaceChildren(
-        element2(
-          "div",
-          { className: "ntl-page-heading" },
-          section && element2("div", { className: "ntl-page-section", title: section.title, dir: "auto" }, section.title),
-          element2("h2", { title: page.title, dir: "auto", tabindex: "-1" }, page.title),
-          tags.length ? element2("div", { className: "ntl-page-tags" }, ...tags) : null
-        ),
-        element2("div", { className: "ntl-page-actions" }, toggle, menu(t("\u9875\u9762\u64CD\u4F5C"), actions, "ntl-page-menu"))
+        element2("h2", { title: page.title, dir: "auto", tabindex: "-1" }, page.title),
+        element2("div", { className: "ntl-page-actions" }, readingTools, toggle, more)
       );
     }
     function renderPage(force = false) {
       onPageChange?.(pageId);
       const page = selected();
+      paperRoot.dataset.ntlPage = page?.id ?? "";
       if (!page) {
         paper?.destroy();
         paper = void 0;
         mountedPage = void 0;
         editing = false;
-        titlebar.replaceChildren();
+        titlebar.replaceChildren(element2("h2", { tabindex: "-1" }, t("\u5B66\u4E60\u7B14\u8BB0")), notebookMenu([]));
         renderPageTurns();
         paperRoot.replaceChildren(element2(
           "div",
           { className: "ntl-empty" },
           element2("span", { className: "ntl-empty-sheet", "aria-hidden": "true" }),
           element2("h2", {}, t("\u8FD9\u91CC\u8FD8\u6CA1\u6709\u9875\u9762")),
-          element2("p", {}, getPending().length ? t("\u65B0\u5EFA\u9875\u9762\u540E\u5373\u53EF\u653E\u7F6E\u6458\u5F55\u3002") : t("\u521B\u5EFA\u9875\u9762\uFF0C\u6216\u4ECE\u7F51\u9875\u548C PDF \u6458\u5F55\u5185\u5BB9\u3002"))
+          element2("p", {}, getPending().length ? t("\u65B0\u5EFA\u9875\u9762\u540E\u5373\u53EF\u653E\u7F6E\u6458\u5F55\u3002") : t("\u521B\u5EFA\u9875\u9762\uFF0C\u6216\u4ECE\u7F51\u9875\u548C PDF \u6458\u5F55\u5185\u5BB9\u3002")),
+          button2(t("\u65B0\u5EFA\u9875\u9762"), run(() => addPage()), { className: "ntl-mode-toggle" })
         ));
         placement.hidden = true;
         return;
@@ -71698,6 +71867,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         paper = mountPaper(paperRoot, {
           page,
           controlsRoot: paperControls,
+          readingToolsRoot: readingTools,
           editable: editing,
           onChange(next) {
             try {
@@ -71764,34 +71934,27 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     };
     const refreshTimer = setInterval(refresh, 4e3);
     document.defaultView.addEventListener("focus", refresh);
-    const newPage = button2(
-      element2("span", { className: "ntl-new-label" }, element2("span", { "aria-hidden": "true" }, "+"), t("\u65B0\u5EFA\u9875\u9762")),
-      run(() => addPage()),
-      { className: "ntl-primary", "aria-label": t("\u65B0\u5EFA\u9875\u9762") }
-    );
-    toolbar.append(
-      element2("div", { className: "ntl-workspace-identity" }, navigationToggle, element2("strong", {}, t("\u5B66\u4E60\u7B14\u8BB0"))),
-      element2(
-        "div",
-        { className: "ntl-workspace-actions" },
-        languagePicker,
-        menu(t("\u8D44\u6599\u4E0E\u5907\u4EFD"), [
-          [t("\u5728\u4FA7\u680F\u6253\u5F00\u7F51\u9875"), async () => {
-            const url = await inputDialog(t("\u6253\u5F00\u7F51\u9875"), t("\u7F51\u9875\u5730\u5740"));
-            if (url) openWeb(url);
-          }],
-          [t("\u5BFC\u5165 PDF \u6216 Markdown"), async () => {
-            const [file] = await pickFile(".pdf,.md,.markdown,application/pdf,text/markdown");
-            await importContent(file);
-          }],
-          [t("\u6253\u5F00\u5728\u7EBF PDF"), importUrl],
-          [t("\u5BFC\u51FA\u53EF\u7F16\u8F91\u5907\u4EFD"), exportBackup],
-          [t("\u6062\u590D\u5907\u4EFD"), restoreBackup],
-          [t("\u56DE\u6536\u7AD9"), recycleBin]
-        ], "ntl-resource-menu"),
-        newPage
-      )
-    );
+    function notebookMenu(pageActions) {
+      const more = menu(t("\u9875\u9762\u64CD\u4F5C"), [
+        ...pageActions,
+        [t("\u65B0\u5EFA\u9875\u9762"), () => addPage()],
+        [t("\u5728\u4FA7\u680F\u6253\u5F00\u7F51\u9875"), async () => {
+          const url = await inputDialog(t("\u6253\u5F00\u7F51\u9875"), t("\u7F51\u9875\u5730\u5740"));
+          if (url) openWeb(url);
+        }],
+        [t("\u5BFC\u5165 PDF \u6216 Markdown"), async () => {
+          const [file] = await pickFile(".pdf,.md,.markdown,application/pdf,text/markdown");
+          await importContent(file);
+        }],
+        [t("\u6253\u5F00\u5728\u7EBF PDF"), importUrl],
+        [t("\u5BFC\u51FA\u53EF\u7F16\u8F91\u5907\u4EFD"), exportBackup],
+        [t("\u6062\u590D\u5907\u4EFD"), restoreBackup],
+        [t("\u56DE\u6536\u7AD9"), recycleBin]
+      ], "ntl-page-menu");
+      more.querySelector(".ntl-menu-items").append(languagePicker);
+      return more;
+    }
+    toolbar.append(navigationToggle, element2("strong", { className: "ntl-library-title" }, t("\u7B14\u8BB0\u76EE\u5F55")), titlebar);
     library.load().then(() => {
       if (!alive) return;
       reconcileSelection();
@@ -71817,7 +71980,45 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   }
 
   // lib/note-preview-client.js
-  function connectNotePreviews(document2, mounted, css) {
+  function createPreviewViewport(document2) {
+    const last2 = /* @__PURE__ */ new Map();
+    const readers2 = /* @__PURE__ */ new Map();
+    function measure(element4) {
+      if (!element4 || element4.closest('[hidden], [aria-hidden="true"]')) return;
+      const box = element4.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) return { viewportWidth: Math.round(box.width), viewportHeight: Math.round(box.height) };
+    }
+    return {
+      observe(session, root) {
+        const pane = root.querySelector(".ntl-paper-root");
+        readers2.set(pane, session);
+        const observer = new document2.defaultView.ResizeObserver(() => {
+          const size = measure(pane);
+          if (size) last2.set(session, size);
+        });
+        observer.observe(pane);
+        return () => {
+          observer.disconnect();
+          readers2.delete(pane);
+        };
+      },
+      get(session, pageId) {
+        const panes = [...readers2].filter(([, id2]) => id2 === session).map(([pane]) => pane);
+        for (const pane of [panes.find((pane2) => pane2.dataset.ntlPage === pageId), ...panes]) {
+          const size = measure(pane?.querySelector(".nl-paper-viewport"));
+          if (size) {
+            last2.set(session, size);
+            return { ...size, viewportSource: "visible-note" };
+          }
+        }
+        if (last2.has(session)) return { ...last2.get(session), viewportSource: "last-note" };
+        const panel = [...document2.querySelectorAll("[data-sidebar-right-panel][data-sidebar-right-open]")].find((node2) => node2.dataset.sidebarRightSession === session);
+        const sidebar = measure(panel);
+        return sidebar ? { ...sidebar, viewportSource: "sidebar" } : { viewportWidth: 420, viewportSource: "fallback" };
+      }
+    };
+  }
+  function connectNotePreviews(document2, mounted, css, viewport = createPreviewViewport(document2)) {
     let disconnect;
     function connect() {
       disconnect?.();
@@ -71841,13 +72042,16 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           const result = new URLSearchParams({ session, id: job.id });
           let body;
           try {
+            const { viewportWidth, viewportHeight, viewportSource } = viewport.get(session, job.page.id);
             const { blob, ...metadata } = await reviewPaperPage(document2, job.page, {
               part: job.part,
               image: job.image,
-              css
+              css,
+              viewportWidth,
+              viewportHeight
             });
             body = new FormData();
-            body.set("metadata", JSON.stringify(metadata));
+            body.set("metadata", JSON.stringify({ ...metadata, viewportWidth, viewportSource }));
             if (blob) body.set("image", blob, "note-preview.png");
           } catch {
           }
@@ -71890,10 +72094,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   }
 
   // lib/paper.css
-  var paper_default = '.nl-paper {\n  --nl-paper-ink: #26394f;\n  --nl-paper-page: #fffef9;\n  --nl-paper-faint: #e0e7ef;\n  --nl-paper-blue: #245fa2;\n  --nl-paper-mat: var(--ntl-mat, #edf1f5);\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n  background: var(--nl-paper-mat);\n  color: var(--ntl-ink, var(--nl-paper-ink));\n  font: 13px/1.45 var(--ntl-font, system-ui, "Microsoft YaHei", sans-serif);\n}\n\n.nl-paper *, .nl-paper *::before, .nl-paper *::after { box-sizing: border-box; }\n.nl-paper [hidden] { display: none; }\n\n.nl-paper-toolbar, .nl-paper-format, .nl-paper-pen, .nl-paper-link-form {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 3px 7px;\n  padding: 5px 9px;\n  background: var(--ntl-surface, #fff);\n  border-bottom: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n\n.nl-paper-toolbar { position: relative; z-index: 5; justify-content: space-between; }\n.nl-paper[data-mode="read"] .nl-paper-toolbar { justify-content: flex-end; }\n.nl-paper-format, .nl-paper-pen, .nl-paper-link-form { background: var(--ntl-rail, #f8fafc); }\n\n.nl-paper-tools, .nl-paper-actions, .nl-paper-zoom {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 2px;\n  min-width: 0;\n}\n\n.nl-paper-toolbar .nl-paper-shapes > summary,\n.nl-paper-button {\n  min-width: 27px;\n  min-height: 28px;\n  padding: 3px 5px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n}\n\n.nl-paper-button:hover {\n  background: var(--ntl-hover, #edf3fb);\n}\n\n.nl-paper-shapes[open] > summary,\n.nl-paper-shapes > summary[data-active="true"],\n.nl-paper-button:is([aria-pressed="true"], [aria-expanded="true"]) {\n  background: var(--ntl-tint, #e7f1fe);\n  color: var(--ntl-ink, var(--nl-paper-blue));\n  font-weight: 600;\n}\n\n.nl-paper-shapes > summary::after { width: 5px; height: 5px; }\n.nl-paper-shapes .ntl-menu-items { min-width: 94px; }\n\n.nl-paper-history { font-size: 16px; line-height: 1; }\n\n.nl-paper-delete {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n}\n\n.nl-paper-delete::before {\n  width: 9px;\n  height: 10px;\n  margin-top: 3px;\n  border: 1px solid currentColor;\n  border-radius: 0 0 2px 2px;\n  content: "";\n}\n\n.nl-paper-delete::after {\n  position: absolute;\n  inset-block-start: 7px;\n  width: 12px;\n  height: 1px;\n  background: currentColor;\n  content: "";\n}\n\n.nl-paper-ask:not(:disabled) {\n  padding-inline: 7px;\n  background: var(--ntl-fill, #245fa2);\n  color: var(--ntl-on-accent, #fff);\n  font-weight: 600;\n}\n\n.nl-paper-ask:not(:disabled):hover { background: var(--ntl-fill-hover, #184d92); }\n\n.nl-paper-button:disabled { opacity: .46; cursor: default; }\n.nl-paper-button:disabled:hover { background: transparent; }\n\n.nl-paper-button:focus-visible, .nl-paper :is(input, summary, .nl-paper-move, .nl-paper-resize):focus-visible {\n  outline: 2px solid var(--ntl-accent, var(--nl-paper-blue));\n  outline-offset: 1px;\n}\n\n.nl-paper-color {\n  width: 24px;\n  height: 24px;\n  padding: 2px;\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  background: var(--ntl-surface, #fff);\n}\n\n.nl-paper-size { width: 50px; accent-color: var(--ntl-accent, var(--nl-paper-blue)); }\n\n.nl-paper-link-form input {\n  min-width: 0;\n  color: inherit;\n  background: var(--ntl-surface, #fff);\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  padding: 5px 7px;\n  font: inherit;\n}\n\n.nl-paper-viewport {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 18px;\n}\n\n.nl-paper-sheet-frame {\n  position: relative;\n  margin-inline: auto;\n  overflow: hidden;\n  box-shadow: 0 0 0 1px #5a6a8126, 0 3px 10px #23344e14;\n}\n\n@container (max-width: 450px) {\n  .nl-paper-toolbar { padding-inline: 5px; gap: 2px 6px; }\n  .nl-paper-viewport { padding: 11px; }\n}\n.nl-paper-sheet {\n  position: relative;\n  isolation: isolate;\n  transform-origin: top left;\n  background: var(--nl-paper-page);\n  color: var(--nl-paper-ink);\n  overflow: hidden;\n}\n.nl-paper-sheet[data-reading] { --nl-paper-page: #fff; }\n.nl-paper-sheet[data-tool="text"] { cursor: text; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) {\n  cursor: crosshair;\n  touch-action: none;\n  user-select: none;\n}\n.nl-paper-background, .nl-paper-ink, .nl-paper-objects, .nl-paper-selection {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.nl-paper-background {\n  object-fit: fill;\n  pointer-events: none;\n  user-select: none;\n}\n.nl-paper-ink, .nl-paper-selection { pointer-events: none; }\n.nl-paper-objects { z-index: 1; }\n.nl-paper-ink { z-index: 2; }\n.nl-paper-selection { z-index: 3; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-objects { pointer-events: none; }\n.nl-paper-block {\n  position: absolute;\n  border: 1px solid transparent;\n  min-width: 0;\n  min-height: var(--nl-paper-block-min-height, 0);\n  color: var(--nl-paper-ink);\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:not([data-placement="fixed"]) { min-height: 0; }\n.nl-paper[data-mode="edit"] .nl-paper-block:is(:hover, :focus-within, .is-selected),\n.nl-paper[data-mode="read"] .nl-paper-block.is-selected[data-kind="image"] { border-color: #94b3d9; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-block { border-color: transparent; }\n.nl-paper-edit {\n  outline: none;\n  min-height: 38px;\n  padding: 6px 8px;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  overflow-x: auto;\n  font: 18px/1.5 system-ui, "Microsoft YaHei", sans-serif;\n}\n.nl-paper-edit h2, .nl-paper-edit h3 { margin-block: 0.25em; font-weight: 700; line-height: 1.25; }\n.nl-paper-edit h2 { font-size: 1.35em; }\n.nl-paper-edit h3 { font-size: 1.15em; }\n.nl-paper-edit p { margin-block: 0.2em; }\n.nl-paper-edit ol, .nl-paper-edit ul { margin-block: 0.2em; padding-left: 1.45em; }\n.nl-paper-edit ol { list-style: decimal outside; }\n.nl-paper-edit ul { list-style: disc outside; }\n.nl-paper-edit a, .nl-paper-reference:is(a, button) { color: var(--nl-paper-blue); text-decoration: underline; }\n.nl-paper-edit table { border-collapse: collapse; max-width: 100%; }\n.nl-paper-edit th, .nl-paper-edit td {\n  min-width: 5em;\n  overflow-wrap: break-word;\n  padding: 3px 7px;\n  border: 1px solid #a2b4c7;\n}\n.nl-paper-edit th { font-weight: 700; }\n.nl-paper-edit input[type="checkbox"] { accent-color: var(--nl-paper-blue); cursor: pointer; }\n.nl-paper-edit input[type="checkbox"]:disabled { cursor: default; }\n.nl-note-original {\n  padding: 4px 8px;\n  color: #526174;\n  font-size: 14px;\n}\n.nl-note-original summary { cursor: pointer; }\n.nl-note-original p {\n  max-height: 11em;\n  margin: .35em 0 0;\n  overflow: auto;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.nl-two-card {\n  display: grid;\n  gap: 8px;\n  padding: 13px 15px;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n  font-size: 18px;\n}\n.nl-two-card h3 { margin: 0; font-size: 1.18em; }\n.nl-two-card p { margin: 0; }\n.nl-card-description, .nl-card-explanation { color: #526174; font-size: .9em; }\n.nl-card-rules { display: flex; gap: 5px; flex-wrap: wrap; }\n.nl-two-card .nl-paper-button { font-size: .9em; border-color: #c8d7e5; }\n.nl-two-card .nl-paper-button[aria-pressed="true"] { background: #dceaf9; color: #173e70; }\n.nl-card-graph { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }\n.nl-card-row { display: grid; grid-template-columns: 2em minmax(0, 1fr) 3em; gap: 8px; align-items: center; }\n.nl-card-percent { text-align: end; }\n.nl-card-track { display: block; height: .56em; border-radius: 4px; background: #e0e8f0; }\n.nl-card-fill { display: block; height: 100%; border-radius: inherit; background: #346bab; }\n.nl-card-field { display: grid; gap: 3px; font-size: .9em; font-weight: 600; }\n.nl-card-field p { white-space: pre-wrap; font-weight: 400; }\n.nl-card-field textarea {\n  width: 100%;\n  min-width: 0;\n  padding: 3px 6px;\n  border: 1px solid #c8d7e5;\n  border-radius: 4px;\n  background: #fff;\n  color: inherit;\n  font: inherit;\n  font-weight: 400;\n  resize: vertical;\n}\n.nl-card-ask { justify-self: start; }\n.nl-note-figure {\n  display: grid;\n  gap: .55em;\n  margin-block: .7em;\n  padding: .7em .85em;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n}\n.nl-note-figure h3, .nl-note-figure p { margin: 0; }\n.nl-figure-controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: .35em .45em;\n}\n.nl-figure-option {\n  display: flex;\n  align-items: center;\n  gap: .45em;\n  min-width: 0;\n  max-width: 100%;\n}\n.nl-figure-arrow { color: #52719b; }\n.nl-figure-control.nl-paper-button {\n  border-color: #b6c9de;\n  color: #25496d;\n  background: #fff;\n  font-size: .88em;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n.nl-figure-control.nl-paper-button[aria-pressed="true"] {\n  border-color: #759bc9;\n  color: #173e70;\n  background: #dceaf9;\n}\n.nl-figure-detail {\n  padding: .45em .6em;\n  border-radius: 4px;\n  background: #eaf2fa;\n  font-size: .9em;\n}\n.nl-figure-scale { color: #526174; font-size: .8em; }\n.nl-figure-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(1em, 3fr) minmax(0, 1fr);\n  gap: .45em;\n  align-items: center;\n  font-size: .9em;\n}\n.nl-figure-value { text-align: end; }\n.nl-figure-error { color: #a92d39; }\n.nl-figure-canvas {\n  position: absolute;\n  inset: 0;\n  display: block;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n.nl-diagram-surface, .nl-plot-surface { position: relative; min-width: 0; }\n.nl-diagram-surface {\n  display: grid;\n  gap: 1.9em;\n  padding: .22em .55em;\n}\n.nl-diagram-surface[data-side-routes] { padding-inline-end: 1.85em; }\n.nl-diagram-level {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  align-items: stretch;\n  gap: .58em .8em;\n}\n.nl-note-figure .nl-diagram-node {\n  flex: 1 1 8.2em;\n  min-height: 2.55em;\n  max-width: 14.5em;\n  border-radius: 7px;\n}\n.nl-diagram-connections, .nl-figure-caption {\n  color: var(--nl-note-muted, #526174);\n  font-size: .85em;\n}\n.nl-plot-surface { height: clamp(172px, 11em, 285px); }\n.nl-plot-axis, .nl-plot-probe {\n  color: var(--nl-note-muted, #526174);\n  font-size: .88em;\n}\n.nl-plot-axis-x { text-align: center; }\n.nl-plot-legend .nl-plot-series { display: inline-flex; align-items: center; gap: .45em; }\n.nl-plot-key { flex: none; width: .62em; height: .62em; border-radius: 50%; }\n.nl-plot-probe { display: flex; align-items: center; gap: .7em; }\n.nl-plot-probe input { flex: 1; min-width: 0; accent-color: #2b777a; }\n.nl-plot-readout { display: block; font-variant-numeric: tabular-nums; }\n.nl-paper-formula {\n  display: inline-block;\n  max-width: 100%;\n  vertical-align: baseline;\n  border-radius: 3px;\n  cursor: text;\n}\n.nl-paper-formula[data-display="block"] {\n  display: block;\n  margin-block: .35em;\n  overflow: auto;\n}\n.nl-paper[data-mode="edit"] .nl-paper-formula:has(math):hover { background: #edf4fd; }\n.nl-paper-formula:focus-visible {\n  outline: 2px solid var(--nl-paper-blue);\n  outline-offset: 2px;\n}\n.nl-paper-formula-source {\n  display: inline-block;\n  width: min(20em, 100%);\n  min-width: 5em;\n  max-width: 100%;\n  padding: 2px 4px;\n  border: 1px solid #94b3d9;\n  border-radius: 4px;\n  background: #f4f8fd;\n  color: var(--nl-paper-ink);\n  resize: none;\n  vertical-align: middle;\n  font: 15px/1.4 Consolas, monospace;\n}\n.nl-paper-formula[data-display="block"] .nl-paper-formula-source {\n  display: block;\n  width: 100%;\n  resize: vertical;\n}\n.nl-paper-markdown-toggle {\n  display: block;\n  margin: 2px 4px 0 auto;\n  padding: 2px 6px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--nl-paper-blue);\n  font: inherit;\n  cursor: pointer;\n}\n.nl-paper-markdown-toggle:focus-visible, .nl-paper-markdown-toggle:hover { background: #e7f1fe; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-markdown-toggle {\n  visibility: hidden;\n}\n.nl-paper-markdown-source {\n  width: 100%;\n  min-height: 122px;\n  display: block;\n  resize: vertical;\n  padding: 6px 8px;\n  color: var(--nl-paper-ink);\n  background: #f4f8fd;\n  border: 0;\n  outline: 0;\n  font: 16px/1.5 Consolas, monospace;\n}\n.nl-paper-reading-block > .nl-paper-edit {\n  color: #1f242a;\n  font: 23px/1.64 "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;\n}\n.nl-paper-sheet[data-reading] .nl-paper-markdown-toggle {\n  position: absolute;\n  inset: -1.65em 0 auto auto;\n  opacity: 0;\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:is(:hover, :focus-within, .is-selected) .nl-paper-markdown-toggle {\n  opacity: 1;\n}\n.nl-paper-edit.nl-paper-prose {\n  --nl-note-line: #e0e3e7;\n  --nl-note-wash: #f3f5f6;\n  --nl-note-heading: #192026;\n  --nl-note-muted: #555d65;\n  padding-block: 8px;\n}\n.nl-paper-markdown-preview { white-space: normal; }\n.nl-paper-edit.nl-paper-prose > :first-child { margin-block-start: 0; }\n.nl-paper-edit.nl-paper-prose > :last-child { margin-block-end: 0; }\n.nl-paper-edit.nl-paper-prose p { margin-block: 0 .8em; }\n.nl-paper-edit.nl-paper-prose :is(h1, h2, h3, h4, h5, h6) {\n  margin-block: 1.35em .42em;\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  line-height: 1.36;\n}\n.nl-paper-edit.nl-paper-prose h1 { font-size: 1.43em; }\n.nl-paper-edit.nl-paper-prose h2 { font-size: 1.19em; }\n.nl-paper-edit.nl-paper-prose h3 { font-size: 1.04em; }\n.nl-paper-edit.nl-paper-prose h2 + h3 { margin-block-start: .62em; }\n.nl-paper-edit.nl-paper-prose :is(h4, h5, h6) { font-size: .98em; }\n.nl-paper-edit.nl-paper-prose :is(ol, ul) { margin-block: .4em .88em; }\n.nl-paper-edit.nl-paper-prose li + li { margin-block-start: .17em; }\n.nl-paper-edit.nl-paper-prose li::marker { color: var(--nl-note-muted); }\n.nl-paper-edit.nl-paper-prose blockquote {\n  margin: .8em 0 1em;\n  padding: .04em 0 .04em .85em;\n  border-inline-start: 3px solid #c8ced4;\n  color: var(--nl-note-muted);\n}\n.nl-paper-edit.nl-paper-prose blockquote > :last-child { margin-bottom: 0; }\n.nl-paper-edit.nl-paper-prose table {\n  width: 100%;\n  margin-block: .65em 1.15em;\n  font-size: .9em;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.5;\n}\n.nl-paper-edit.nl-paper-prose :is(td, th) {\n  min-width: 0;\n  padding: .48em .52em;\n  border: 0;\n  border-bottom: 1px solid var(--nl-note-line);\n  overflow-wrap: anywhere;\n  vertical-align: top;\n}\n.nl-paper-edit.nl-paper-prose th {\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  overflow-wrap: break-word;\n  text-align: start;\n}\n.nl-paper-edit.nl-paper-prose tr > :first-child { min-width: 5.4em; padding-inline-start: 0; }\n.nl-paper-edit.nl-paper-prose tr > :last-child { padding-inline-end: 0; }\n.nl-paper-edit.nl-paper-prose tbody tr:last-child > td { border-bottom: 0; }\n.nl-paper-edit.nl-paper-prose hr {\n  margin-block: 1.15em;\n  border: 0;\n  border-top: 1px solid var(--nl-note-line);\n}\n.nl-paper-markdown-preview .nl-paper-display-math,\n.nl-paper-reading-block .nl-paper-formula[data-display="block"] {\n  display: block;\n  max-width: 100%;\n  margin-block: .69em .87em;\n  padding-block: .18em;\n  overflow-x: auto;\n  overflow-y: hidden;\n  font-size: min(1em, 20px);\n}\n.nl-paper-markdown-preview :is(.katex-error, .nl-paper-math-delimiter-error) {\n  color: #982e30;\n  text-decoration: underline dotted;\n  text-underline-offset: .15em;\n}\n.nl-paper-prose .nl-note-figure {\n  gap: .65em;\n  margin-block: .85em 1.15em;\n  padding: .78em .84em;\n  border-color: var(--nl-note-line);\n  border-radius: 10px;\n  background: #fff;\n  color: inherit;\n}\n.nl-paper-prose .nl-note-figure :is(h3, p) { margin: 0; }\n.nl-paper-prose .nl-note-figure .nl-figure-control {\n  padding: .3em .58em;\n  border-color: #d9dfe3;\n  color: #414c55;\n  font-weight: 600;\n}\n.nl-paper-prose .nl-note-figure .nl-figure-control[aria-pressed="true"] {\n  border-color: #80aaa9;\n  background: #eaf4f3;\n  color: #205b5d;\n}\n.nl-paper-prose .nl-figure-arrow, .nl-paper-prose .nl-figure-scale { color: var(--nl-note-muted); }\n.nl-paper-prose .nl-figure-detail { background: var(--nl-note-wash); }\n.nl-paper-prose .nl-figure-graph .nl-card-track { background: #e9eeef; }\n.nl-paper-prose .nl-figure-graph .nl-card-fill { background: #327c7e; }\n.nl-paper-prose :not(pre) > code {\n  padding: .03em .28em;\n  border-radius: 4px;\n  background: var(--nl-note-wash);\n  font-size: .89em;\n}\n.nl-paper-edit pre {\n  padding: 5px 7px;\n  background: #eef3f8;\n  white-space: pre-wrap;\n}\n.nl-paper-edit.nl-paper-prose pre {\n  padding: .56em .72em;\n  border-radius: 7px;\n  background: var(--nl-note-wash);\n  font-size: .88em;\n}\n.nl-paper-move, .nl-paper-resize {\n  position: absolute;\n  display: none;\n  color: var(--nl-paper-blue);\n  background: #eff6ff;\n  border: 1px solid #94b3d9;\n  z-index: 4;\n  padding: 0;\n  touch-action: none;\n}\n.nl-paper-move {\n  left: -1px;\n  top: -22px;\n  height: 22px;\n  min-width: 26px;\n  border-radius: 4px 4px 0 0;\n  cursor: grab;\n}\n.nl-paper-resize {\n  right: -3px;\n  bottom: -3px;\n  width: 13px;\n  height: 13px;\n  border-radius: 3px;\n  cursor: nwse-resize;\n}\n.nl-paper-sheet[data-tool="select"] .nl-paper-block:is(.is-selected, :hover, :focus-within) :is(.nl-paper-move, .nl-paper-resize) {\n  display: block;\n}\n.nl-paper-object-image { display: block; width: 100%; object-fit: fill; user-select: none; }\n.nl-paper-file {\n  appearance: none;\n  display: block;\n  max-width: 100%;\n  margin: 4px;\n  padding: 5px 9px;\n  border: 1px solid var(--nl-paper-faint);\n  border-radius: 6px;\n  color: var(--nl-paper-blue);\n  background: #f4f7ff;\n  font: 15px/1.4 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}\n.nl-paper-reference {\n  display: block;\n  width: fit-content;\n  max-width: 100%;\n  margin: 1px 8px 4px;\n  color: #526b84;\n  font: 13px/1.35 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n}\n.nl-paper-reference:is(button) {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  text-align: start;\n  cursor: pointer;\n}\n.nl-paper-live:not(:empty) {\n  margin: 0;\n  padding: 5px 9px;\n  color: var(--ntl-muted, #45617f);\n  background: var(--ntl-rail, #f8fafc);\n  border-top: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n.nl-paper-live:empty { display: none; }\n';
+  var paper_default = '.nl-paper {\n  --nl-paper-ink: #26394f;\n  --nl-paper-page: #fffef9;\n  --nl-paper-faint: #e0e7ef;\n  --nl-paper-blue: #245fa2;\n  --nl-paper-mat: var(--ntl-mat, #edf1f5);\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n  background: var(--nl-paper-mat);\n  color: var(--ntl-ink, var(--nl-paper-ink));\n  font: 13px/1.45 var(--ntl-font, system-ui, "Microsoft YaHei", sans-serif);\n}\n\n.nl-paper *, .nl-paper *::before, .nl-paper *::after { box-sizing: border-box; }\n.nl-paper [hidden] { display: none; }\n\n.nl-paper-toolbar, .nl-paper-format, .nl-paper-pen, .nl-paper-link-form {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 3px 7px;\n  padding: 5px 9px;\n  background: var(--ntl-surface, #fff);\n  border-bottom: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n\n.nl-paper-toolbar { position: relative; z-index: 5; justify-content: space-between; }\n.nl-paper[data-mode="read"] .nl-paper-toolbar { justify-content: flex-end; }\n.nl-paper-format, .nl-paper-pen, .nl-paper-link-form { background: var(--ntl-rail, #f8fafc); }\n\n.nl-paper-tools, .nl-paper-actions, .nl-paper-zoom {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 2px;\n  min-width: 0;\n}\n\n.nl-paper-toolbar .nl-paper-shapes > summary,\n.nl-paper-button {\n  min-width: 27px;\n  min-height: 28px;\n  padding: 3px 5px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n}\n\n.nl-paper-button:hover {\n  background: var(--ntl-hover, #edf3fb);\n}\n\n.nl-paper-shapes[open] > summary,\n.nl-paper-shapes > summary[data-active="true"],\n.nl-paper-button:is([aria-pressed="true"], [aria-expanded="true"]) {\n  background: var(--ntl-tint, #e7f1fe);\n  color: var(--ntl-ink, var(--nl-paper-blue));\n  font-weight: 600;\n}\n\n.nl-paper-shapes > summary::after { width: 5px; height: 5px; }\n.nl-paper-shapes .ntl-menu-items { min-width: 94px; }\n\n.nl-paper-history { font-size: 16px; line-height: 1; }\n\n.nl-paper-delete {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n}\n\n.nl-paper-delete::before {\n  width: 9px;\n  height: 10px;\n  margin-top: 3px;\n  border: 1px solid currentColor;\n  border-radius: 0 0 2px 2px;\n  content: "";\n}\n\n.nl-paper-delete::after {\n  position: absolute;\n  inset-block-start: 7px;\n  width: 12px;\n  height: 1px;\n  background: currentColor;\n  content: "";\n}\n\n.nl-paper-ask:not(:disabled) {\n  padding-inline: 7px;\n  background: var(--ntl-fill, #245fa2);\n  color: var(--ntl-on-accent, #fff);\n  font-weight: 600;\n}\n\n.nl-paper-ask:not(:disabled):hover { background: var(--ntl-fill-hover, #184d92); }\n\n.nl-paper-button:disabled { opacity: .46; cursor: default; }\n.nl-paper-button:disabled:hover { background: transparent; }\n\n.nl-paper-button:focus-visible, .nl-paper :is(input, summary, .nl-paper-move, .nl-paper-resize):focus-visible {\n  outline: 2px solid var(--ntl-accent, var(--nl-paper-blue));\n  outline-offset: 1px;\n}\n\n.nl-paper-color {\n  width: 24px;\n  height: 24px;\n  padding: 2px;\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  background: var(--ntl-surface, #fff);\n}\n\n.nl-paper-size { width: 50px; accent-color: var(--ntl-accent, var(--nl-paper-blue)); }\n\n.nl-paper-link-form input {\n  min-width: 0;\n  color: inherit;\n  background: var(--ntl-surface, #fff);\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  padding: 5px 7px;\n  font: inherit;\n}\n\n.nl-paper-viewport {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 18px;\n}\n\n.nl-paper-sheet-frame {\n  position: relative;\n  margin-inline: auto;\n  overflow: hidden;\n  box-shadow: 0 0 0 1px #5a6a8126, 0 3px 10px #23344e14;\n}\n\n@container (max-width: 450px) {\n  .nl-paper-toolbar { padding-inline: 5px; gap: 2px 6px; }\n  .nl-paper-viewport { padding: 11px; }\n}\n.nl-paper-sheet {\n  position: relative;\n  isolation: isolate;\n  transform-origin: top left;\n  background: var(--nl-paper-page);\n  color: var(--nl-paper-ink);\n  overflow: hidden;\n}\n.nl-paper-sheet[data-reading] { --nl-paper-page: #fff; }\n.nl-paper-viewport[data-reflow] { padding: 0; background: var(--ntl-surface, white); }\n.nl-paper-viewport[data-reflow] .nl-paper-sheet-frame { box-shadow: none; }\n.nl-paper-sheet[data-reflow] { --nl-paper-page: var(--ntl-surface, white); }\n.nl-paper-sheet[data-reflow] .nl-paper-prose {\n  --nl-note-heading: var(--ntl-ink, #20272b);\n  --nl-note-muted: var(--ntl-muted, #526174);\n  --nl-note-line: var(--ntl-line, #dfe4e6);\n  --nl-note-wash: var(--ntl-rail, #f3f5f6);\n  color: var(--ntl-ink, #22282c);\n  font: 16px/1.72 var(--ntl-font, "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif);\n  padding: 0;\n}\n.nl-paper-sheet[data-reflow] .nl-paper-prose .nl-note-figure { min-width: 0; background: var(--nl-paper-page); }\n.nl-paper-sheet[data-reflow] .nl-paper-prose .nl-flow-steps { gap: .55em; }\n.nl-paper-sheet[data-reflow] .nl-flow-step { color: #243c35; container: nl-flow / inline-size; }\n@container nl-flow (min-width: 13em) and (max-width: 25em) {\n  .nl-flow-visual:has(> .nl-flow-branch:nth-child(4):last-child) {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n.nl-paper-sheet[data-reflow] .nl-paper-table-scroll { max-width: 100%; overflow-x: auto; }\n.nl-paper-sheet[data-reflow] .nl-math-frame { display: block; min-width: 0; }\n.nl-paper-sheet[data-reflow] .nl-math-frame[data-overflow]::after {\n  content: attr(data-overflow);\n  display: block;\n  margin: -.55em 0 .8em;\n  color: var(--nl-note-muted);\n  font: 12px/1.5 var(--ntl-font, system-ui, sans-serif);\n}\n.nl-paper-sheet[data-reflow] .nl-paper-prose :is(.nl-paper-display-math, .nl-paper-formula[data-display="block"]) math {\n  width: max-content;\n  min-width: 100%;\n}\n.nl-paper-sheet[data-tool="text"] { cursor: text; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) {\n  cursor: crosshair;\n  touch-action: none;\n  user-select: none;\n}\n.nl-paper-background, .nl-paper-ink, .nl-paper-objects, .nl-paper-selection {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.nl-paper-background {\n  object-fit: fill;\n  pointer-events: none;\n  user-select: none;\n}\n.nl-paper-ink, .nl-paper-selection { pointer-events: none; }\n.nl-paper-objects { z-index: 1; }\n.nl-paper-ink { z-index: 2; }\n.nl-paper-selection { z-index: 3; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-objects { pointer-events: none; }\n.nl-paper-block {\n  position: absolute;\n  border: 1px solid transparent;\n  min-width: 0;\n  min-height: var(--nl-paper-block-min-height, 0);\n  color: var(--nl-paper-ink);\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:not([data-placement="fixed"]) { min-height: 0; }\n.nl-paper[data-mode="edit"] .nl-paper-block:is(:hover, :focus-within, .is-selected),\n.nl-paper[data-mode="read"] .nl-paper-block.is-selected[data-kind="image"] { border-color: #94b3d9; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-block { border-color: transparent; }\n.nl-paper-edit {\n  outline: none;\n  min-height: 38px;\n  padding: 6px 8px;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  overflow-x: auto;\n  font: 18px/1.5 system-ui, "Microsoft YaHei", sans-serif;\n}\n.nl-paper-edit h2, .nl-paper-edit h3 { margin-block: 0.25em; font-weight: 700; line-height: 1.25; }\n.nl-paper-edit h2 { font-size: 1.35em; }\n.nl-paper-edit h3 { font-size: 1.15em; }\n.nl-paper-edit p { margin-block: 0.2em; }\n.nl-paper-edit ol, .nl-paper-edit ul { margin-block: 0.2em; padding-left: 1.45em; }\n.nl-paper-edit ol { list-style: decimal outside; }\n.nl-paper-edit ul { list-style: disc outside; }\n.nl-paper-edit a, .nl-paper-reference:is(a, button) { color: var(--nl-paper-blue); text-decoration: underline; }\n.nl-paper-edit table { border-collapse: collapse; max-width: 100%; }\n.nl-paper-edit th, .nl-paper-edit td {\n  min-width: 5em;\n  overflow-wrap: break-word;\n  padding: 3px 7px;\n  border: 1px solid #a2b4c7;\n}\n.nl-paper-edit th { font-weight: 700; }\n.nl-paper-edit input[type="checkbox"] { accent-color: var(--nl-paper-blue); cursor: pointer; }\n.nl-paper-edit input[type="checkbox"]:disabled { cursor: default; }\n.nl-note-original {\n  padding: 4px 8px;\n  color: #526174;\n  font-size: 14px;\n}\n.nl-note-original summary { cursor: pointer; }\n.nl-note-original p {\n  max-height: 11em;\n  margin: .35em 0 0;\n  overflow: auto;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.nl-two-card {\n  display: grid;\n  gap: 8px;\n  padding: 13px 15px;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n  font-size: 18px;\n}\n.nl-two-card h3 { margin: 0; font-size: 1.18em; }\n.nl-two-card p { margin: 0; }\n.nl-card-description, .nl-card-explanation { color: #526174; font-size: .9em; }\n.nl-card-rules { display: flex; gap: 5px; flex-wrap: wrap; }\n.nl-two-card .nl-paper-button { font-size: .9em; border-color: #c8d7e5; }\n.nl-two-card .nl-paper-button[aria-pressed="true"] { background: #dceaf9; color: #173e70; }\n.nl-card-graph { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }\n.nl-card-row { display: grid; grid-template-columns: 2em minmax(0, 1fr) 3em; gap: 8px; align-items: center; }\n.nl-card-percent { text-align: end; }\n.nl-card-track { display: block; height: .56em; border-radius: 4px; background: #e0e8f0; }\n.nl-card-fill { display: block; height: 100%; border-radius: inherit; background: #346bab; }\n.nl-card-field { display: grid; gap: 3px; font-size: .9em; font-weight: 600; }\n.nl-card-field p { white-space: pre-wrap; font-weight: 400; }\n.nl-card-field textarea {\n  width: 100%;\n  min-width: 0;\n  padding: 3px 6px;\n  border: 1px solid #c8d7e5;\n  border-radius: 4px;\n  background: #fff;\n  color: inherit;\n  font: inherit;\n  font-weight: 400;\n  resize: vertical;\n}\n.nl-card-ask { justify-self: start; }\n.nl-note-figure {\n  display: grid;\n  gap: .55em;\n  margin-block: .7em;\n  padding: .7em .85em;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n}\n.nl-note-figure h3, .nl-note-figure p { margin: 0; }\n.nl-figure-controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: .35em .45em;\n}\n.nl-figure-option {\n  display: flex;\n  align-items: center;\n  gap: .45em;\n  min-width: 0;\n  max-width: 100%;\n}\n.nl-figure-arrow { color: #52719b; }\n.nl-figure-control.nl-paper-button {\n  border-color: #b6c9de;\n  color: #25496d;\n  background: #fff;\n  font-size: .88em;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n.nl-figure-control.nl-paper-button[aria-pressed="true"] {\n  border-color: #759bc9;\n  color: #173e70;\n  background: #dceaf9;\n}\n.nl-figure-detail {\n  padding: .45em .6em;\n  border-radius: 4px;\n  background: #eaf2fa;\n  font-size: .9em;\n}\n.nl-figure-scale { color: #526174; font-size: .8em; }\n.nl-flow-steps {\n  display: grid; gap: .6em; padding: 0 !important; margin: 0 !important; list-style: none !important;\n}\n.nl-flow-step {\n  display: grid; gap: .23em; min-width: 0; padding: .36em .52em .48em;\n  border: 1px solid #d7ddd8; border-radius: 7px; background: #fbfcf9;\n}\n.nl-flow-step.is-current { border-color: #739b90; background: #f0f6f1; }\n.nl-flow-step .nl-flow-step-title { justify-self: start; max-width: 100%; min-height: 0; padding: .2em .56em; }\n.nl-flow-visual {\n  display: grid; gap: .36em;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6em, calc((100% - (var(--nl-flow-groups) - 1) * .36em) / var(--nl-flow-groups)))), 1fr));\n}\n.nl-flow-branch { display: grid; justify-items: center; align-content: start; min-width: 0; position: relative; row-gap: 1.18em; padding: .18em .13em .04em; }\n.nl-flow-inputs { align-self: end; display: flex; justify-content: center; align-items: end; flex-wrap: wrap; gap: .08em .25em; min-width: 0; max-width: 100%; }\n.nl-flow-input, .nl-flow-result { min-width: 0; max-width: 100%; box-sizing: border-box; padding: .06em .4em; border-radius: 4px; overflow-wrap: anywhere; text-align: center; font: 600 .94em/1.32 system-ui, sans-serif; }\n.nl-flow-input { border: 1px solid #acbeb6; background: #fff; color: #29443c; }\n.nl-flow-operator { align-self: center; color: #975136; font-weight: 700; }\n.nl-flow-result { border: 1px solid #28695d; background: #2c6558; color: white; }\n.nl-flow-inputs, .nl-flow-result { position: relative; z-index: 1; }\n.nl-flow-notes summary { cursor: pointer; font-size: .82em; color: #52635d; }\n.nl-flow-notes[hidden] { display: none; }\n.nl-figure-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(1em, 3fr) minmax(0, 1fr);\n  gap: .45em;\n  align-items: center;\n  font-size: .9em;\n}\n.nl-figure-value { text-align: end; }\n.nl-figure-error { color: #a92d39; }\n.nl-figure-canvas {\n  position: absolute;\n  inset: 0;\n  display: block;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n.nl-diagram-surface, .nl-plot-surface { position: relative; min-width: 0; }\n.nl-diagram-surface {\n  display: grid;\n  gap: 1.9em;\n  padding: .22em .55em;\n}\n.nl-diagram-surface[data-side-routes] { padding-inline-end: 1.85em; }\n.nl-diagram-level {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  align-items: stretch;\n  gap: .58em .8em;\n}\n.nl-note-figure .nl-diagram-node {\n  flex: 1 1 8.2em;\n  min-height: 2.55em;\n  max-width: 14.5em;\n  border-radius: 7px;\n}\n.nl-diagram-connections, .nl-figure-caption {\n  color: var(--nl-note-muted, #526174);\n  font-size: .85em;\n}\n.nl-plot-surface { height: clamp(172px, 11em, 285px); }\n.nl-plot-axis, .nl-plot-probe {\n  color: var(--nl-note-muted, #526174);\n  font-size: .88em;\n}\n.nl-plot-axis-x { text-align: center; }\n.nl-plot-legend .nl-plot-series { display: inline-flex; align-items: center; gap: .45em; }\n.nl-plot-key { flex: none; width: .62em; height: .62em; border-radius: 50%; }\n.nl-plot-probe { display: flex; align-items: center; gap: .7em; }\n.nl-plot-probe input { flex: 1; min-width: 0; accent-color: #2b777a; }\n.nl-plot-readout { display: block; font-variant-numeric: tabular-nums; }\n.nl-paper-formula {\n  display: inline-block;\n  max-width: 100%;\n  vertical-align: baseline;\n  border-radius: 3px;\n  cursor: text;\n}\n.nl-paper-formula[data-display="block"] {\n  display: block;\n  margin-block: .35em;\n  overflow: auto;\n}\n.nl-paper[data-mode="edit"] .nl-paper-formula:has(math):hover { background: #edf4fd; }\n.nl-paper-formula:focus-visible {\n  outline: 2px solid var(--nl-paper-blue);\n  outline-offset: 2px;\n}\n.nl-paper-formula-source {\n  display: inline-block;\n  width: min(20em, 100%);\n  min-width: 5em;\n  max-width: 100%;\n  padding: 2px 4px;\n  border: 1px solid #94b3d9;\n  border-radius: 4px;\n  background: #f4f8fd;\n  color: var(--nl-paper-ink);\n  resize: none;\n  vertical-align: middle;\n  font: 15px/1.4 Consolas, monospace;\n}\n.nl-paper-formula[data-display="block"] .nl-paper-formula-source {\n  display: block;\n  width: 100%;\n  resize: vertical;\n}\n.nl-paper-markdown-toggle {\n  display: block;\n  margin: 2px 4px 0 auto;\n  padding: 2px 6px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--nl-paper-blue);\n  font: inherit;\n  cursor: pointer;\n}\n.nl-paper-markdown-toggle:focus-visible, .nl-paper-markdown-toggle:hover { background: #e7f1fe; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-markdown-toggle {\n  visibility: hidden;\n}\n.nl-paper-markdown-source {\n  width: 100%;\n  min-height: 122px;\n  display: block;\n  resize: vertical;\n  padding: 6px 8px;\n  color: var(--nl-paper-ink);\n  background: #f4f8fd;\n  border: 0;\n  outline: 0;\n  font: 16px/1.5 Consolas, monospace;\n}\n.nl-paper-reading-block > .nl-paper-edit {\n  color: #1f242a;\n  font: 23px/1.64 "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;\n}\n.nl-paper-sheet[data-reading] .nl-paper-markdown-toggle {\n  position: absolute;\n  inset: -1.65em 0 auto auto;\n  opacity: 0;\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:is(:hover, :focus-within, .is-selected) .nl-paper-markdown-toggle {\n  opacity: 1;\n}\n.nl-paper-edit.nl-paper-prose {\n  --nl-note-line: #e0e3e7;\n  --nl-note-wash: #f3f5f6;\n  --nl-note-heading: #192026;\n  --nl-note-muted: #555d65;\n  padding-block: 8px;\n}\n.nl-paper-markdown-preview { white-space: normal; }\n.nl-paper-edit.nl-paper-prose > :first-child { margin-block-start: 0; }\n.nl-paper-edit.nl-paper-prose > :last-child { margin-block-end: 0; }\n.nl-paper-edit.nl-paper-prose p { margin-block: 0 .8em; }\n.nl-paper-edit.nl-paper-prose :is(h1, h2, h3, h4, h5, h6) {\n  margin-block: 1.35em .42em;\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  line-height: 1.36;\n}\n.nl-paper-edit.nl-paper-prose h1 { font-size: 1.43em; }\n.nl-paper-edit.nl-paper-prose h2 { font-size: 1.19em; }\n.nl-paper-edit.nl-paper-prose h3 { font-size: 1.04em; }\n.nl-paper-edit.nl-paper-prose h2 + h3 { margin-block-start: .62em; }\n.nl-paper-edit.nl-paper-prose :is(h4, h5, h6) { font-size: .98em; }\n.nl-paper-edit.nl-paper-prose :is(ol, ul) { margin-block: .4em .88em; }\n.nl-paper-edit.nl-paper-prose li + li { margin-block-start: .17em; }\n.nl-paper-edit.nl-paper-prose li::marker { color: var(--nl-note-muted); }\n.nl-paper-edit.nl-paper-prose blockquote {\n  margin: .8em 0 1em;\n  padding: .04em 0 .04em .85em;\n  border-inline-start: 3px solid #c8ced4;\n  color: var(--nl-note-muted);\n}\n.nl-paper-edit.nl-paper-prose blockquote > :last-child { margin-bottom: 0; }\n.nl-paper-edit.nl-paper-prose table {\n  width: 100%;\n  margin-block: .65em 1.15em;\n  font-size: .9em;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.5;\n}\n.nl-paper-edit.nl-paper-prose :is(td, th) {\n  min-width: 0;\n  padding: .48em .52em;\n  border: 0;\n  border-bottom: 1px solid var(--nl-note-line);\n  overflow-wrap: anywhere;\n  vertical-align: top;\n}\n.nl-paper-edit.nl-paper-prose th {\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  overflow-wrap: break-word;\n  text-align: start;\n}\n.nl-paper-edit.nl-paper-prose tr > :first-child { min-width: 5.4em; padding-inline-start: 0; }\n.nl-paper-edit.nl-paper-prose tr > :last-child { padding-inline-end: 0; }\n.nl-paper-edit.nl-paper-prose tbody tr:last-child > td { border-bottom: 0; }\n.nl-paper-edit.nl-paper-prose hr {\n  margin-block: 1.15em;\n  border: 0;\n  border-top: 1px solid var(--nl-note-line);\n}\n.nl-paper-markdown-preview .nl-paper-display-math,\n.nl-paper-reading-block .nl-paper-formula[data-display="block"] {\n  display: block;\n  max-width: 100%;\n  margin-block: .69em .87em;\n  padding-block: .18em;\n  overflow-x: auto;\n  overflow-y: hidden;\n  font-size: min(1em, 20px);\n}\n.nl-paper-markdown-preview :is(.katex-error, .nl-paper-math-delimiter-error) {\n  color: #982e30;\n  text-decoration: underline dotted;\n  text-underline-offset: .15em;\n}\n.nl-paper-prose .nl-note-figure {\n  gap: .65em;\n  margin-block: .85em 1.15em;\n  padding: .78em .84em;\n  border-color: var(--nl-note-line);\n  border-radius: 10px;\n  background: #fff;\n  color: inherit;\n}\n.nl-paper-prose .nl-note-figure :is(h3, p) { margin: 0; }\n.nl-paper-prose .nl-note-figure .nl-figure-control {\n  padding: .3em .58em;\n  border-color: #d9dfe3;\n  color: #414c55;\n  font-weight: 600;\n}\n.nl-paper-prose .nl-note-figure .nl-figure-control[aria-pressed="true"] {\n  border-color: #80aaa9;\n  background: #eaf4f3;\n  color: #205b5d;\n}\n.nl-paper-prose .nl-figure-arrow, .nl-paper-prose .nl-figure-scale { color: var(--nl-note-muted); }\n.nl-paper-prose .nl-figure-detail { background: var(--nl-note-wash); }\n.nl-paper-prose .nl-figure-graph .nl-card-track { background: #e9eeef; }\n.nl-paper-prose .nl-figure-graph .nl-card-fill { background: #327c7e; }\n.nl-paper-prose :not(pre) > code {\n  padding: .03em .28em;\n  border-radius: 4px;\n  background: var(--nl-note-wash);\n  font-size: .89em;\n}\n.nl-paper-edit pre {\n  padding: 5px 7px;\n  background: #eef3f8;\n  white-space: pre-wrap;\n}\n.nl-paper-edit.nl-paper-prose pre {\n  padding: .56em .72em;\n  border-radius: 7px;\n  background: var(--nl-note-wash);\n  font-size: .88em;\n}\n.nl-paper-move, .nl-paper-resize {\n  position: absolute;\n  display: none;\n  color: var(--nl-paper-blue);\n  background: #eff6ff;\n  border: 1px solid #94b3d9;\n  z-index: 4;\n  padding: 0;\n  touch-action: none;\n}\n.nl-paper-move {\n  left: -1px;\n  top: -22px;\n  height: 22px;\n  min-width: 26px;\n  border-radius: 4px 4px 0 0;\n  cursor: grab;\n}\n.nl-paper-resize {\n  right: -3px;\n  bottom: -3px;\n  width: 13px;\n  height: 13px;\n  border-radius: 3px;\n  cursor: nwse-resize;\n}\n.nl-paper-sheet[data-tool="select"] .nl-paper-block:is(.is-selected, :hover, :focus-within) :is(.nl-paper-move, .nl-paper-resize) {\n  display: block;\n}\n.nl-paper-object-image { display: block; width: 100%; object-fit: fill; user-select: none; }\n.nl-paper-file {\n  appearance: none;\n  display: block;\n  max-width: 100%;\n  margin: 4px;\n  padding: 5px 9px;\n  border: 1px solid var(--nl-paper-faint);\n  border-radius: 6px;\n  color: var(--nl-paper-blue);\n  background: #f4f7ff;\n  font: 15px/1.4 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}\n.nl-paper-reference {\n  display: block;\n  width: fit-content;\n  max-width: 100%;\n  margin: 1px 8px 4px;\n  color: #526b84;\n  font: 13px/1.35 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n}\n.nl-paper-reference:is(button) {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  text-align: start;\n  cursor: pointer;\n}\n.nl-paper-live:not(:empty) {\n  margin: 0;\n  padding: 5px 9px;\n  color: var(--ntl-muted, #45617f);\n  background: var(--ntl-rail, #f8fafc);\n  border-top: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n.nl-paper-live:empty { display: none; }\n';
 
   // lib/client.css
-  var client_default = ':is(.ntl-notebook, .ntl-dialog, .ntl-toast) {\n  --ntl-surface: var(--dsw-alias-bg-layer-1, #fff);\n  --ntl-ink: var(--dsw-alias-label-primary, #1b2433);\n  --ntl-muted: var(--dsw-alias-label-secondary, #526174);\n  --ntl-line: var(--dsw-alias-border-l2, #dfe4ec);\n  --ntl-accent: var(--dsw-alias-state-business-primary, #315fb4);\n  --ntl-on-accent: var(--dsw-alias-label-primary-foreground, #fff);\n  --ntl-fill: var(--dsw-alias-button-primary-fill, #315fb4);\n  --ntl-fill-hover: var(--dsw-alias-button-primary-hover, #254b93);\n  --ntl-hover: var(--dsw-alias-interactive-bg-hover, #edf0f5);\n  --ntl-tint: color-mix(in srgb, var(--ntl-accent) 11%, var(--ntl-surface));\n  --ntl-rail: color-mix(in srgb, var(--ntl-ink) 3%, var(--ntl-surface));\n  --ntl-mat: color-mix(in srgb, var(--ntl-ink) 5%, var(--ntl-surface));\n  --ntl-error: var(--dsw-alias-state-error, #bb3043);\n  --ntl-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;\n}\n\n.ntl-host, .ntl-notebook {\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  box-sizing: border-box;\n}\n\n.ntl-notebook {\n  display: flex;\n  flex-direction: column;\n  container-type: inline-size;\n  color: var(--ntl-ink);\n  background: var(--ntl-surface);\n  font: 13px/1.45 var(--ntl-font);\n}\n\n.ntl-notebook *, .ntl-notebook *::before, .ntl-notebook *::after {\n  box-sizing: border-box;\n}\n\n.ntl-notebook [hidden] { display: none; }\n\n.ntl-workspace-bar, .ntl-workspace-identity, .ntl-workspace-actions,\n.ntl-pagebar, .ntl-bookpick, .ntl-placement, .ntl-workspace-footer {\n  display: flex;\n  align-items: center;\n}\n\n.ntl-workspace-bar {\n  position: relative;\n  z-index: 14;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 6px 12px;\n  min-height: 50px;\n  padding: 8px 14px;\n  border-bottom: 1px solid var(--ntl-line);\n}\n\n.ntl-workspace-identity { gap: 8px; }\n.ntl-workspace-identity strong { font-size: 14px; font-weight: 650; white-space: nowrap; }\n.ntl-workspace-actions { gap: 6px; flex-wrap: wrap; }\n\n.ntl-workspace-bar button, .ntl-mode-toggle, .ntl-menu summary, .ntl-menu-items button,\n.ntl-placement button, .ntl-status button, .ntl-dialog button, .ntl-launch {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 30px;\n  padding: 4px 8px;\n  border: 1px solid transparent;\n  border-radius: 6px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  white-space: nowrap;\n}\n\n.ntl-workspace-bar button:hover, .ntl-mode-toggle:hover, .ntl-menu summary:hover, .ntl-menu[open] > summary,\n.ntl-menu-items button:hover, .ntl-placement button:hover, .ntl-status button:hover,\n.ntl-dialog button:hover, .ntl-tree:hover, .ntl-launch:hover {\n  background: var(--ntl-hover, var(--dsw-alias-interactive-bg-hover, #edf0f5));\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary {\n  border-color: var(--ntl-fill);\n  background: var(--ntl-fill);\n  color: var(--ntl-on-accent);\n  font-weight: 600;\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary:hover {\n  background: var(--ntl-fill-hover);\n  border-color: var(--ntl-fill-hover);\n}\n\n.ntl-dialog button:not(.ntl-primary), .ntl-placement button:not(.ntl-primary) {\n  border-color: var(--ntl-line);\n}\n\n.ntl-dialog button:disabled { opacity: .48; cursor: default; }\n\n.ntl-new-label { display: inline-flex; align-items: center; gap: 5px; }\n.ntl-new-label [aria-hidden] { font-size: 16px; line-height: 1; }\n.ntl-launch { margin-inline: 6px; }\n\n.ntl-workspace-bar .ntl-icon-button, .ntl-menu-icon > summary {\n  width: 30px;\n  min-width: 30px;\n  padding: 0;\n}\n\n.ntl-icon-button[aria-expanded="true"] {\n  background: var(--ntl-tint);\n  color: var(--ntl-accent);\n}\n\n.ntl-icon-library {\n  position: relative;\n  display: block;\n  width: 16px;\n  height: 13px;\n  border: 1.5px solid currentColor;\n  border-radius: 3px;\n}\n\n.ntl-icon-library::after {\n  position: absolute;\n  inset: 0 auto 0 4px;\n  width: 1.5px;\n  background: currentColor;\n  content: "";\n}\n\n:is(.ntl-notebook, .ntl-dialog) :is(button, summary, select, input, textarea):focus-visible,\n.ntl-pagebar h2:focus-visible {\n  outline: 2px solid var(--ntl-accent);\n  outline-offset: 2px;\n}\n\n.ntl-language, .ntl-bookpick select, .ntl-search input,\n.ntl-dialog :is(input, select, textarea) {\n  min-width: 0;\n  max-width: 100%;\n  min-height: 30px;\n  padding: 4px 7px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  font: inherit;\n}\n\n.ntl-language { cursor: pointer; color: var(--ntl-muted); background: var(--ntl-rail); }\n.ntl-language:disabled { opacity: .5; cursor: default; }\n\n.ntl-workspace-grid {\n  flex: 1;\n  display: grid;\n  grid-template-columns: clamp(160px, 25%, 220px) minmax(0, 1fr);\n  min-height: 0;\n}\n\n.ntl-notebook:is([data-library="closed"], [data-layout="compact"]) .ntl-workspace-grid {\n  grid-template-columns: minmax(0, 1fr);\n}\n\n.ntl-library {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  border-inline-end: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-nav-head {\n  position: relative;\n  z-index: 10;\n  display: grid;\n  gap: 8px;\n  padding: 12px 10px 8px;\n}\n\n.ntl-bookpick { gap: 4px; }\n.ntl-bookpick select {\n  flex: 1;\n  width: 100%;\n  font-weight: 600;\n}\n\n.ntl-search { position: relative; color: var(--ntl-muted); }\n\n.ntl-search::before, .ntl-search::after {\n  position: absolute;\n  inset-inline-start: 10px;\n  pointer-events: none;\n  content: "";\n}\n\n.ntl-search::before {\n  top: 10px;\n  width: 8px;\n  height: 8px;\n  border: 1.4px solid currentColor;\n  border-radius: 50%;\n}\n\n.ntl-search::after {\n  top: 17px;\n  inset-inline-start: 17px;\n  width: 4px;\n  height: 1.4px;\n  transform: rotate(45deg);\n  transform-origin: left;\n  background: currentColor;\n}\n\n.ntl-search input { width: 100%; padding-inline-start: 27px; }\n.ntl-search input::placeholder { color: var(--ntl-muted); }\n\n.ntl-nav-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 0 10px 12px;\n}\n\n.ntl-nav-label {\n  padding: 9px 8px 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  font-weight: 650;\n}\n\n.ntl-sections-wrap { margin-bottom: 8px; }\n\n.ntl-sections, .ntl-pages { display: grid; gap: 2px; }\n\n.ntl-tree {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  min-height: 32px;\n  padding: 5px 7px;\n  padding-inline-start: calc(7px + var(--ntl-indent, 0px));\n  border: 0;\n  border-inline-start: 2px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--ntl-ink);\n  cursor: pointer;\n  text-align: start;\n  font: inherit;\n}\n\n.ntl-tree[aria-current] {\n  border-inline-start-color: var(--ntl-accent);\n  background: var(--ntl-tint);\n  color: var(--ntl-ink);\n  font-weight: 650;\n}\n\n.ntl-tree:is(.ntl-section-row, .ntl-page-row)::before {\n  width: 10px;\n  height: 12px;\n  flex: 0 0 10px;\n  border: 1px solid currentColor;\n  border-radius: 2px;\n  opacity: .65;\n  content: "";\n}\n\n.ntl-tree.ntl-section-row::before { height: 10px; border-inline-start-width: 3px; }\n.ntl-tree[data-kind="group"]::before { border-top-width: 3px; }\n\n.ntl-row-title, .ntl-result-path, .ntl-page-section {\n  display: block;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-result { display: grid; min-width: 0; }\n.ntl-result-path { color: var(--ntl-muted); font-size: 11px; font-weight: 400; }\n.ntl-muted { margin: 6px 8px; color: var(--ntl-muted); }\n\n.ntl-document {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n\n.ntl-pagebar {\n  position: relative;\n  z-index: 7;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n  padding: 12px 15px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n}\n\n.ntl-pagebar:empty { display: none; }\n.ntl-page-heading { display: grid; gap: 2px; min-width: 0; }\n.ntl-page-section { color: var(--ntl-muted); font-size: 11px; }\n.ntl-page-actions { display: flex; align-items: center; gap: 4px; flex: none; }\n.ntl-mode-toggle { border-color: var(--ntl-line); font-weight: 600; }\n.ntl-mode-toggle[data-editing] { color: var(--ntl-accent); background: var(--ntl-tint); }\n\n.ntl-pagebar h2 {\n  display: -webkit-box;\n  overflow: hidden;\n  margin: 0;\n  overflow-wrap: anywhere;\n  font-size: 20px;\n  font-weight: 665;\n  line-height: 1.28;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.ntl-page-tags {\n  display: flex;\n  gap: 4px;\n  flex-wrap: wrap;\n  min-width: 0;\n  margin-top: 3px;\n}\n\n.ntl-tag {\n  max-width: 100%;\n  overflow: hidden;\n  padding: 1px 6px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-paper-root { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }\n\n.ntl-placement {\n  gap: 6px;\n  flex-wrap: wrap;\n  padding: 6px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n  background: var(--ntl-tint);\n}\n\n.ntl-placement-hint { margin-inline-end: auto; }\n\n.ntl-empty {\n  display: grid;\n  justify-items: center;\n  gap: 8px;\n  padding: 40px 18px;\n  color: var(--ntl-muted);\n  text-align: center;\n}\n\n.ntl-empty h2 { margin: 0; color: var(--ntl-ink); font-size: 17px; }\n.ntl-empty p { margin: 0; }\n\n.ntl-empty-sheet {\n  width: 25px;\n  height: 31px;\n  border: 1px solid currentColor;\n  border-radius: 4px;\n}\n\n.ntl-page-turns {\n  display: flex;\n  gap: 2px;\n}\n\n.ntl-page-turn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 26px;\n  min-height: 26px;\n  padding: 2px 6px;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: var(--ntl-muted);\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.ntl-page-turn:enabled:hover { background: var(--ntl-hover); color: var(--ntl-ink); }\n.ntl-page-turn:disabled { opacity: .45; cursor: default; }\n.ntl-page-turn-label {\n  display: flex;\n  align-items: center;\n  gap: 3px;\n}\n.ntl-page-turn[data-direction="next"] .ntl-page-turn-label { flex-direction: row-reverse; }\n.ntl-page-turn-arrow { font-size: 16px; line-height: 1; }\n\n.ntl-workspace-footer {\n  justify-content: space-between;\n  gap: 2px 8px;\n  flex-wrap: wrap;\n  min-height: 34px;\n  padding: 1px 8px 1px 13px;\n  border-top: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-status {\n  display: flex;\n  align-items: center;\n  gap: 4px 6px;\n  flex-wrap: wrap;\n  min-width: 0;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  overflow-wrap: anywhere;\n}\n\n.ntl-status::before {\n  display: block;\n  width: 6px;\n  height: 6px;\n  flex: 0 0 6px;\n  border-radius: 50%;\n  background: currentColor;\n  content: "";\n}\n\n.ntl-status[data-state="saved"]::before { background: #479276; }\n.ntl-status[data-state="pending"]::before { background: #ba842c; }\n.ntl-status[data-state="error"]::before, .ntl-error { color: var(--ntl-error); }\n.ntl-status button { border-color: var(--ntl-line); }\n.ntl-footer-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n.ntl-paper-controls:empty { display: none; }\n\n@container (max-width: 400px) {\n  .ntl-page-turn-text { display: none; }\n}\n\n.ntl-menu { position: relative; min-width: 0; }\n\n.ntl-menu > summary {\n  gap: 6px;\n  color: var(--ntl-muted);\n  list-style: none;\n}\n\n.ntl-menu > summary::-webkit-details-marker { display: none; }\n\n.ntl-menu > summary::after {\n  width: 6px;\n  height: 6px;\n  margin-block: -3px 0;\n  border: solid currentColor;\n  border-width: 0 1px 1px 0;\n  transform: rotate(45deg);\n  content: "";\n}\n\n.ntl-menu-items {\n  position: absolute;\n  inset-block-start: calc(100% + 4px);\n  inset-inline-end: 0;\n  z-index: 19;\n  display: grid;\n  min-width: max(100%, 128px);\n  max-height: min(55vh, 420px);\n  overflow: auto;\n  padding: 4px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  box-shadow: 0 6px 20px #121e342b;\n}\n\n.ntl-menu-items button { justify-content: flex-start; text-align: start; }\n\n.ntl-menu-icon .ntl-menu-label { display: none; }\n\n.ntl-menu-icon > summary::after {\n  width: auto;\n  height: auto;\n  margin: 0;\n  border: 0;\n  transform: none;\n  font-weight: 700;\n  letter-spacing: .08em;\n  content: "\xB7\xB7\xB7";\n}\n\n.ntl-dialog {\n  width: min(560px, calc(100vw - 28px));\n  max-height: min(80vh, 820px);\n  overflow: auto;\n  margin: auto;\n  padding: 18px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 10px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 14px 42px #2030473d;\n  font: 14px/1.47 var(--ntl-font);\n}\n\n.ntl-dialog::backdrop { background: #101d3560; }\n.ntl-dialog h2 { margin: 0 0 12px; font-size: 18px; }\n.ntl-dialog-content, .ntl-dialog-content label { display: grid; gap: 8px; }\n.ntl-dialog-content p { margin: 3px 0; }\n.ntl-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }\n.ntl-dialog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow-wrap: anywhere; }\n\n.ntl-materials, .ntl-material { display: grid; gap: 8px; min-width: 0; }\n\n.ntl-material {\n  padding: 8px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-rail);\n}\n\n.ntl-material img {\n  width: auto;\n  max-width: 100%;\n  max-height: 35vh;\n  object-fit: contain;\n  object-position: left center;\n}\n\n.ntl-material textarea { resize: vertical; }\n\n.ntl-toast {\n  position: fixed;\n  z-index: 2147483647;\n  inset: auto 18px 18px auto;\n  max-width: min(470px, calc(100vw - 40px));\n  box-sizing: border-box;\n  padding: 10px 14px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 5px 18px #20304738;\n  font: 14px/1.4 var(--ntl-font);\n}\n\n.ntl-toast-error { color: var(--ntl-error); }\n\n[data-composer-input].ntl-composer-ghost:not([data-composer-composing]) p:last-child::after {\n  content: var(--dsh-composer-hint, var(--ntl-composer-ghost));\n  color: var(--dsw-alias-label-caption, GrayText);\n  pointer-events: none;\n  user-select: none;\n}\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child { position: relative; }\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child::after {\n  position: absolute;\n  inset: 0 auto auto 0;\n  width: 100%;\n}\n\n.ntl-composer-ghost + [data-composer-placeholder] { visibility: hidden; }\n\n@container (max-width: 450px) {\n  .ntl-workspace-bar { padding-inline: 8px; }\n  .ntl-workspace-identity { gap: 5px; }\n  .ntl-pagebar { padding-inline: 10px; }\n  .ntl-pagebar h2 { font-size: 18px; }\n  .ntl-resource-menu .ntl-menu-label, .ntl-page-menu .ntl-menu-label { display: none; }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary {\n    width: 30px;\n    padding: 0;\n  }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary::after {\n    width: auto;\n    height: auto;\n    margin: 0;\n    border: 0;\n    transform: none;\n    font-weight: 700;\n    letter-spacing: .08em;\n    content: "\xB7\xB7\xB7";\n  }\n}\n';
+  var client_default = ':is(.ntl-notebook, .ntl-dialog, .ntl-toast, .nl-paper-export) {\n  --ntl-surface: var(--dsw-alias-bg-layer-1, #fff);\n  --ntl-ink: var(--dsw-alias-label-primary, #1b2433);\n  --ntl-muted: var(--dsw-alias-label-secondary, #526174);\n  --ntl-line: var(--dsw-alias-border-l2, #dfe4ec);\n  --ntl-accent: var(--dsw-alias-state-business-primary, #315fb4);\n  --ntl-on-accent: var(--dsw-alias-label-primary-foreground, #fff);\n  --ntl-fill: var(--dsw-alias-button-primary-fill, #315fb4);\n  --ntl-fill-hover: var(--dsw-alias-button-primary-hover, #254b93);\n  --ntl-hover: var(--dsw-alias-interactive-bg-hover, #edf0f5);\n  --ntl-tint: color-mix(in srgb, var(--ntl-accent) 11%, var(--ntl-surface));\n  --ntl-rail: color-mix(in srgb, var(--ntl-ink) 3%, var(--ntl-surface));\n  --ntl-mat: color-mix(in srgb, var(--ntl-ink) 5%, var(--ntl-surface));\n  --ntl-error: var(--dsw-alias-state-error, #bb3043);\n  --ntl-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;\n}\n\n.ntl-host, .ntl-notebook {\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  box-sizing: border-box;\n}\n\n.ntl-notebook {\n  display: flex;\n  flex-direction: column;\n  container-type: inline-size;\n  color: var(--ntl-ink);\n  background: var(--ntl-surface);\n  font: 13px/1.45 var(--ntl-font);\n}\n\n.ntl-notebook *, .ntl-notebook *::before, .ntl-notebook *::after {\n  box-sizing: border-box;\n}\n\n.ntl-notebook [hidden] { display: none; }\n\n.ntl-workspace-bar, .ntl-workspace-identity, .ntl-workspace-actions,\n.ntl-pagebar, .ntl-bookpick, .ntl-placement, .ntl-workspace-footer {\n  display: flex;\n  align-items: center;\n}\n\n.ntl-workspace-bar {\n  position: relative;\n  z-index: 14;\n  flex: none;\n  gap: 7px;\n  min-height: 40px;\n  padding: 4px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n}\n\n.ntl-workspace-identity { gap: 8px; }\n.ntl-workspace-identity strong { font-size: 14px; font-weight: 650; white-space: nowrap; }\n.ntl-workspace-actions { gap: 6px; flex-wrap: wrap; }\n\n.ntl-workspace-bar button, .ntl-mode-toggle, .ntl-menu summary, .ntl-menu-items button,\n.ntl-placement button, .ntl-status button, .ntl-dialog button, .ntl-launch {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 30px;\n  padding: 4px 8px;\n  border: 1px solid transparent;\n  border-radius: 6px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  white-space: nowrap;\n}\n\n.ntl-workspace-bar button:hover, .ntl-mode-toggle:hover, .ntl-menu summary:hover, .ntl-menu[open] > summary,\n.ntl-menu-items button:hover, .ntl-placement button:hover, .ntl-status button:hover,\n.ntl-dialog button:hover, .ntl-tree:hover, .ntl-launch:hover {\n  background: var(--ntl-hover, var(--dsw-alias-interactive-bg-hover, #edf0f5));\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary {\n  border-color: var(--ntl-fill);\n  background: var(--ntl-fill);\n  color: var(--ntl-on-accent);\n  font-weight: 600;\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary:hover {\n  background: var(--ntl-fill-hover);\n  border-color: var(--ntl-fill-hover);\n}\n\n.ntl-dialog button:not(.ntl-primary), .ntl-placement button:not(.ntl-primary) {\n  border-color: var(--ntl-line);\n}\n\n.ntl-dialog button:disabled { opacity: .48; cursor: default; }\n\n.ntl-new-label { display: inline-flex; align-items: center; gap: 5px; }\n.ntl-new-label [aria-hidden] { font-size: 16px; line-height: 1; }\n.ntl-launch { margin-inline: 6px; }\n\n.ntl-workspace-bar .ntl-icon-button, .ntl-menu-icon > summary {\n  width: 30px;\n  min-width: 30px;\n  padding: 0;\n}\n\n.ntl-icon-button[aria-expanded="true"] {\n  background: var(--ntl-tint);\n  color: var(--ntl-accent);\n}\n\n.ntl-icon-library {\n  position: relative;\n  display: block;\n  width: 16px;\n  height: 13px;\n  border: 1.5px solid currentColor;\n  border-radius: 3px;\n}\n\n.ntl-icon-library::after {\n  position: absolute;\n  inset: 0 auto 0 4px;\n  width: 1.5px;\n  background: currentColor;\n  content: "";\n}\n\n:is(.ntl-notebook, .ntl-dialog) :is(button, summary, select, input, textarea):focus-visible,\n.ntl-pagebar h2:focus-visible {\n  outline: 2px solid var(--ntl-accent);\n  outline-offset: 2px;\n}\n\n.ntl-language, .ntl-bookpick select, .ntl-search input,\n.ntl-dialog :is(input, select, textarea) {\n  min-width: 0;\n  max-width: 100%;\n  min-height: 30px;\n  padding: 4px 7px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  font: inherit;\n}\n\n.ntl-language { cursor: pointer; color: var(--ntl-muted); background: var(--ntl-rail); }\n.ntl-language:disabled { opacity: .5; cursor: default; }\n\n.ntl-workspace-grid {\n  flex: 1;\n  display: grid;\n  grid-template-columns: clamp(160px, 25%, 220px) minmax(0, 1fr);\n  min-height: 0;\n}\n\n.ntl-notebook:is([data-library="closed"], [data-layout="compact"]) .ntl-workspace-grid {\n  grid-template-columns: minmax(0, 1fr);\n}\n\n.ntl-library {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  border-inline-end: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-nav-head {\n  position: relative;\n  z-index: 10;\n  display: grid;\n  gap: 8px;\n  padding: 12px 10px 8px;\n}\n\n.ntl-bookpick { gap: 4px; }\n.ntl-bookpick select {\n  flex: 1;\n  width: 100%;\n  font-weight: 600;\n}\n\n.ntl-search { position: relative; color: var(--ntl-muted); }\n\n.ntl-search::before, .ntl-search::after {\n  position: absolute;\n  inset-inline-start: 10px;\n  pointer-events: none;\n  content: "";\n}\n\n.ntl-search::before {\n  top: 10px;\n  width: 8px;\n  height: 8px;\n  border: 1.4px solid currentColor;\n  border-radius: 50%;\n}\n\n.ntl-search::after {\n  top: 17px;\n  inset-inline-start: 17px;\n  width: 4px;\n  height: 1.4px;\n  transform: rotate(45deg);\n  transform-origin: left;\n  background: currentColor;\n}\n\n.ntl-search input { width: 100%; padding-inline-start: 27px; }\n.ntl-search input::placeholder { color: var(--ntl-muted); }\n\n.ntl-nav-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 0 10px 12px;\n}\n\n.ntl-nav-label {\n  padding: 9px 8px 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  font-weight: 650;\n}\n\n.ntl-sections-wrap { margin-bottom: 8px; }\n\n.ntl-sections, .ntl-pages { display: grid; gap: 2px; }\n\n.ntl-tree {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  min-height: 32px;\n  padding: 5px 7px;\n  padding-inline-start: calc(7px + var(--ntl-indent, 0px));\n  border: 0;\n  border-inline-start: 2px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--ntl-ink);\n  cursor: pointer;\n  text-align: start;\n  font: inherit;\n}\n\n.ntl-tree[aria-current] {\n  border-inline-start-color: var(--ntl-accent);\n  background: var(--ntl-tint);\n  color: var(--ntl-ink);\n  font-weight: 650;\n}\n\n.ntl-tree:is(.ntl-section-row, .ntl-page-row)::before {\n  width: 10px;\n  height: 12px;\n  flex: 0 0 10px;\n  border: 1px solid currentColor;\n  border-radius: 2px;\n  opacity: .65;\n  content: "";\n}\n\n.ntl-tree.ntl-section-row::before { height: 10px; border-inline-start-width: 3px; }\n.ntl-tree[data-kind="group"]::before { border-top-width: 3px; }\n\n.ntl-row-title, .ntl-result-path, .ntl-page-section {\n  display: block;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-result { display: grid; min-width: 0; }\n.ntl-result-path { color: var(--ntl-muted); font-size: 11px; font-weight: 400; }\n.ntl-muted { margin: 6px 8px; color: var(--ntl-muted); }\n\n.ntl-document {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n\n.ntl-pagebar {\n  position: relative;\n  z-index: 7;\n  align-items: center;\n  flex: 1;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n}\n\n.ntl-pagebar:empty { display: none; }\n.ntl-page-heading { display: grid; gap: 2px; min-width: 0; }\n.ntl-page-section { color: var(--ntl-muted); font-size: 11px; }\n.ntl-page-actions { display: flex; align-items: center; gap: 4px; flex: none; }\n.ntl-mode-toggle { border-color: var(--ntl-line); font-weight: 600; }\n.ntl-mode-toggle[data-editing] { color: var(--ntl-accent); background: var(--ntl-tint); }\n\n.ntl-pagebar h2 {\n  display: block;\n  min-width: 0;\n  overflow: hidden;\n  margin: 0;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 1.45;\n}\n\n.ntl-library-title { display: none; }\n.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-library-title { display: block; white-space: nowrap; }\n.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-pagebar { justify-content: flex-end; }\n.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-pagebar :is(h2, .ntl-reading-tools, .ntl-mode-toggle) { display: none; }\n.ntl-reading-tools .nl-paper-toolbar {\n  gap: 2px;\n  padding: 0;\n  flex-wrap: nowrap;\n  border: 0;\n  background: transparent;\n}\n.ntl-reading-tools:empty { display: none; }\n.ntl-page-meta { display: grid; gap: 4px; padding: 4px 8px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--ntl-line); }\n.ntl-menu-items .ntl-language { width: 100%; margin-top: 4px; }\n\n.ntl-page-tags {\n  display: flex;\n  gap: 4px;\n  flex-wrap: wrap;\n  min-width: 0;\n  margin-top: 3px;\n}\n\n.ntl-tag {\n  max-width: 100%;\n  overflow: hidden;\n  padding: 1px 6px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-paper-root { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }\n\n.ntl-placement {\n  gap: 6px;\n  flex-wrap: wrap;\n  padding: 6px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n  background: var(--ntl-tint);\n}\n\n.ntl-placement-hint { margin-inline-end: auto; }\n\n.ntl-empty {\n  display: grid;\n  justify-items: center;\n  gap: 8px;\n  padding: 40px 18px;\n  color: var(--ntl-muted);\n  text-align: center;\n}\n\n.ntl-empty h2 { margin: 0; color: var(--ntl-ink); font-size: 17px; }\n.ntl-empty p { margin: 0; }\n\n.ntl-empty-sheet {\n  width: 25px;\n  height: 31px;\n  border: 1px solid currentColor;\n  border-radius: 4px;\n}\n\n.ntl-page-turns {\n  display: flex;\n  gap: 2px;\n}\n\n.ntl-page-turn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 26px;\n  min-height: 26px;\n  padding: 2px 6px;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: var(--ntl-muted);\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.ntl-page-turn:enabled:hover { background: var(--ntl-hover); color: var(--ntl-ink); }\n.ntl-page-turn:disabled { opacity: .45; cursor: default; }\n.ntl-page-turn-label {\n  display: flex;\n  align-items: center;\n  gap: 3px;\n}\n.ntl-page-turn[data-direction="next"] .ntl-page-turn-label { flex-direction: row-reverse; }\n.ntl-page-turn-arrow { font-size: 16px; line-height: 1; }\n\n.ntl-workspace-footer {\n  justify-content: space-between;\n  gap: 2px 8px;\n  flex-wrap: wrap;\n  min-height: 34px;\n  padding: 1px 8px 1px 13px;\n  border-top: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-status {\n  display: flex;\n  align-items: center;\n  gap: 4px 6px;\n  flex-wrap: wrap;\n  min-width: 0;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  overflow-wrap: anywhere;\n}\n\n.ntl-status::before {\n  display: block;\n  width: 6px;\n  height: 6px;\n  flex: 0 0 6px;\n  border-radius: 50%;\n  background: currentColor;\n  content: "";\n}\n\n.ntl-status[data-state="saved"]::before { background: #479276; }\n.ntl-status[data-state="pending"]::before { background: #ba842c; }\n.ntl-status[data-state="error"]::before, .ntl-error { color: var(--ntl-error); }\n.ntl-status button { border-color: var(--ntl-line); }\n.ntl-footer-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n.ntl-paper-controls:empty { display: none; }\n\n@container (max-width: 400px) {\n  .ntl-page-turn-text { display: none; }\n}\n\n.ntl-menu { position: relative; min-width: 0; }\n\n.ntl-menu > summary {\n  gap: 6px;\n  color: var(--ntl-muted);\n  list-style: none;\n}\n\n.ntl-menu > summary::-webkit-details-marker { display: none; }\n\n.ntl-menu > summary::after {\n  width: 6px;\n  height: 6px;\n  margin-block: -3px 0;\n  border: solid currentColor;\n  border-width: 0 1px 1px 0;\n  transform: rotate(45deg);\n  content: "";\n}\n\n.ntl-menu-items {\n  position: absolute;\n  inset-block-start: calc(100% + 4px);\n  inset-inline-end: 0;\n  z-index: 19;\n  display: grid;\n  min-width: max(100%, 128px);\n  max-height: min(55vh, 420px);\n  overflow: auto;\n  padding: 4px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  box-shadow: 0 6px 20px #121e342b;\n}\n\n.ntl-menu-items button { justify-content: flex-start; text-align: start; }\n\n.ntl-menu-icon .ntl-menu-label { display: none; }\n\n.ntl-menu-icon > summary::after {\n  width: auto;\n  height: auto;\n  margin: 0;\n  border: 0;\n  transform: none;\n  font-weight: 700;\n  letter-spacing: .08em;\n  content: "\xB7\xB7\xB7";\n}\n\n.ntl-dialog {\n  width: min(560px, calc(100vw - 28px));\n  max-height: min(80vh, 820px);\n  overflow: auto;\n  margin: auto;\n  padding: 18px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 10px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 14px 42px #2030473d;\n  font: 14px/1.47 var(--ntl-font);\n}\n\n.ntl-dialog::backdrop { background: #101d3560; }\n.ntl-dialog h2 { margin: 0 0 12px; font-size: 18px; }\n.ntl-dialog-content, .ntl-dialog-content label { display: grid; gap: 8px; }\n.ntl-dialog-content p { margin: 3px 0; }\n.ntl-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }\n.ntl-dialog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow-wrap: anywhere; }\n\n.ntl-materials, .ntl-material { display: grid; gap: 8px; min-width: 0; }\n\n.ntl-material {\n  padding: 8px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-rail);\n}\n\n.ntl-material img {\n  width: auto;\n  max-width: 100%;\n  max-height: 35vh;\n  object-fit: contain;\n  object-position: left center;\n}\n\n.ntl-material textarea { resize: vertical; }\n\n.ntl-toast {\n  position: fixed;\n  z-index: 2147483647;\n  inset: auto 18px 18px auto;\n  max-width: min(470px, calc(100vw - 40px));\n  box-sizing: border-box;\n  padding: 10px 14px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 5px 18px #20304738;\n  font: 14px/1.4 var(--ntl-font);\n}\n\n.ntl-toast-error { color: var(--ntl-error); }\n\n[data-composer-input].ntl-composer-ghost:not([data-composer-composing]) p:last-child::after {\n  content: var(--dsh-composer-hint, var(--ntl-composer-ghost));\n  color: var(--dsw-alias-label-caption, GrayText);\n  pointer-events: none;\n  user-select: none;\n}\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child { position: relative; }\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child::after {\n  position: absolute;\n  inset: 0 auto auto 0;\n  width: 100%;\n}\n\n.ntl-composer-ghost + [data-composer-placeholder] { visibility: hidden; }\n\n@container (max-width: 450px) {\n  .ntl-workspace-bar { padding-inline: 8px; }\n  .ntl-workspace-identity { gap: 5px; }\n  .ntl-resource-menu .ntl-menu-label, .ntl-page-menu .ntl-menu-label { display: none; }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary {\n    width: 30px;\n    padding: 0;\n  }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary::after {\n    width: auto;\n    height: auto;\n    margin: 0;\n    border: 0;\n    transform: none;\n    font-weight: 700;\n    letter-spacing: .08em;\n    content: "\xB7\xB7\xB7";\n  }\n}\n';
 
   // lib/client.js
   var name = "dsh-note-to-learn";
@@ -71950,6 +72154,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   function mountPlugin(ctx, React) {
     const h = React.createElement;
     const libraries = /* @__PURE__ */ new Map();
+    const previewViewport = createPreviewViewport(document);
     const pending = /* @__PURE__ */ new Map();
     const listeners = /* @__PURE__ */ new Map();
     const draftQueue = /* @__PURE__ */ new Map();
@@ -72043,7 +72248,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       React.useEffect(() => {
         if (!container.current || !workspace) return void 0;
         if (!libraries.has(workspace)) libraries.set(workspace, createLibrary(workspace));
-        return mountNotebook(container.current, {
+        const unmount = mountNotebook(container.current, {
           library: libraries.get(workspace),
           preview: (materials, action) => useMaterials(materials, action, sessionId),
           startupPageId: lastPage.current?.sessionId === sessionId && lastPage.current.workspace === workspace ? lastPage.current.pageId : void 0,
@@ -72062,13 +72267,18 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
             return source.path ? openPdfSource(ctx.sidebarRight, document, sessionId, source) : openWeb(source.url);
           }
         });
+        const unobserve = previewViewport.observe(sessionId, container.current);
+        return () => {
+          unobserve();
+          unmount();
+        };
       }, [sessionId, workspace, language2]);
       return h("div", { className: "ntl-host", ref: container }, workspace ? null : t("\u8BF7\u5148\u6253\u5F00 DSH \u5DE5\u4F5C\u533A\u3002"));
     }
     ctx.effect(() => {
       const styles2 = element2("style", { "data-dsh-note-to-learn": "" }, client_default, paper_default);
       document.head.append(styles2);
-      const stopPreviews = connectNotePreviews(document, ctx.sidebarRight.mounted, paper_default);
+      const stopPreviews = connectNotePreviews(document, ctx.sidebarRight.mounted, paper_default, previewViewport);
       const dispose = installCapture({
         document,
         getContext() {

@@ -84,7 +84,7 @@ test('a saved seven-block page grows at 100% and 125%, and the Agent can inspect
     t.after(() => browser.close())
     const tab = await browser.newPage({ viewport: { width: 1250, height: 800 } })
     const bundle = await build({
-      stdin: { contents: 'export { mountPaper } from "./lib/paper.js"; export { connectNotePreviews } from "./lib/note-preview-client.js";',
+      stdin: { contents: 'export { mountPaper } from "./lib/paper.js"; export { connectNotePreviews, createPreviewViewport } from "./lib/note-preview-client.js";',
         resolveDir: root },
       bundle: true, format: 'iife', globalName: 'TestNotes', platform: 'browser', write: false,
     })
@@ -93,8 +93,14 @@ test('a saved seven-block page grows at 100% and 125%, and the Agent can inspect
     await tab.addStyleTag({ content: css })
     await tab.addScriptTag({ content: bundle.outputFiles[0].text })
     await tab.evaluate(({ original, sessionId, css }) => {
-      TestNotes.mountPaper(document.querySelector('#paper'), { page: original })
-      TestNotes.connectNotePreviews(document, { getSnapshot: () => sessionId, subscribe: () => () => {} }, css)
+      const root = document.querySelector('#paper')
+      root.className = 'ntl-paper-root'
+      root.dataset.ntlPage = original.id
+      window.paper = TestNotes.mountPaper(root, { page: original })
+      const viewport = TestNotes.createPreviewViewport(document)
+      viewport.observe(sessionId, document.body)
+      window.testViewport = viewport
+      TestNotes.connectNotePreviews(document, { getSnapshot: () => sessionId, subscribe: () => () => {} }, css, viewport)
     }, { original, sessionId, css })
     for (const zoom of ['100%', '125%']) {
       const layout = await tab.evaluate(async zoom => {
@@ -156,11 +162,55 @@ test('a saved seven-block page grows at 100% and 125%, and the Agent can inspect
       signal: new AbortController().signal,
     }
     const review = { pageId: original.id, preview: true }
+    const responsive = await tab.evaluate(async ({ original, sessionId }) => {
+      document.body.style.zoom = '100%'
+      const root = document.querySelector('#paper')
+      const originalData = JSON.stringify(window.paper.getPage())
+      window.paper.setEditing(false)
+      const measures = []
+      for (const width of [420, 360]) {
+        root.style.width = width + 'px'
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        const sheet = root.querySelector('.nl-paper-sheet')
+        const paper = root.querySelector('.nl-paper-viewport')
+        measures.push({ view: paper.clientWidth, sheet: sheet.offsetWidth, live: window.testViewport.get(sessionId, original.id).viewportWidth,
+          scale: sheet.getBoundingClientRect().width / sheet.offsetWidth, overflow: paper.scrollWidth - paper.clientWidth })
+      }
+      root.hidden = true
+      const last = window.testViewport.get(sessionId, original.id)
+      const fallback = window.testViewport.get('another-session', original.id)
+      root.hidden = false
+      window.paper.setEditing(true)
+      const fixedWidth = root.querySelector('.nl-paper-sheet').offsetWidth
+      const unchanged = JSON.stringify(window.paper.getPage()) === originalData
+      window.paper.setEditing(false)
+      const long = '$$' + Array.from({ length: 35 }, (_, i) => 'x_{' + i + '}').join('+') + '=42$$'
+      window.paper.setPage({ ...original, blocks: [{ ...original.blocks[0], markdown: long, text: long, placement: 'flow' }] })
+      const equation = root.querySelector('.nl-paper-display-math')
+      equation.scrollLeft = equation.scrollWidth
+      const lastNumber = [...equation.querySelectorAll('mn')].at(-1)
+      const localScroll = equation.scrollLeft > 0 && equation.tabIndex === 0 && lastNumber.textContent === '42' &&
+        lastNumber.getBoundingClientRect().right <= equation.getBoundingClientRect().right + 2 &&
+        root.querySelector('.nl-paper-viewport').scrollLeft === 0
+      window.paper.setPage(original)
+      return { measures, last, fallback, fixedWidth, unchanged, localScroll }
+    }, { original, sessionId })
+    assert.deepEqual(responsive.measures.map(m => m.live), [420, 360])
+    assert.ok(responsive.measures.every(m => m.sheet === m.view && m.scale === 1 && m.overflow <= 1))
+    assert.equal(responsive.last.viewportSource, 'last-note')
+    assert.equal(responsive.last.viewportWidth, 360)
+    assert.equal(responsive.fallback.viewportSource, 'fallback')
+    assert.equal(responsive.fixedWidth, 820)
+    assert.ok(responsive.unchanged)
+    assert.ok(responsive.localScroll, 'Only the equation scrolls and its final term can be reached.')
     const read = tools.get('note_read')
     const first = await read.execute(review, exec)
     assert.equal(first.preview.revision, revision)
     assert.equal(first.preview.status, 'ready', first.preview.message)
     assert.equal(first.preview.part, 1)
+    assert.equal(first.preview.viewportWidth, 360)
+    assert.equal(first.preview.viewportSource, 'visible-note')
+    assert.equal(first.preview.renderedWidth, responsive.measures[1].sheet)
     assert.ok(first.preview.partCount > 1)
     assert.deepEqual(first.preview.review.issues.map(({ kind, blockId }) => [kind, blockId]),
       [['formula_error', 'block-0'], ['math_delimiter', 'block-0']])
@@ -281,6 +331,14 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     const lasso = tab.getByRole('button', { name: 'Lasso', exact: true })
     const prose = tab.locator('[data-id="prose"] .nl-paper-edit')
     await edit.waitFor()
+    assert.ok(await tab.locator('.ntl-workspace-bar').evaluate(bar => {
+      const row = bar.getBoundingClientRect()
+      const nodes = [...bar.querySelectorAll('.ntl-mode-toggle, .nl-paper-ask, .ntl-icon-button')]
+      return nodes.length === 3 && row.height <= 46 && nodes.every(node => {
+        const box = node.getBoundingClientRect()
+        return box.top >= row.top && box.bottom <= row.bottom
+      })
+    }))
     assert.equal(await tab.locator('.nl-paper[data-mode="read"]').count(), 1)
     assert.equal(await tab.locator('.nl-paper [contenteditable="true"], .nl-paper textarea, .nl-paper-move').count(), 0)
     assert.ok(await prose.locator('input').isDisabled())
@@ -467,7 +525,8 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
       const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
       return pixels.some((channel, index) => index % 4 === 3 && channel > 0)
     }))
-    assert.deepEqual(painted, [true, true])
+    assert.equal(painted.length, 8)
+    assert.ok(painted.every(Boolean), 'The diagram, plot and six step branches must each draw real strokes')
     const review = await tab.evaluate(async css => {
       const { blob, review } = await window.paper.reviewPage({ css })
       const image = await createImageBitmap(blob)
@@ -488,9 +547,14 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
     assert.equal(review.figureSuggestions[0].heading, 'Training trajectory')
     assert.equal(review.figureSuggestions[0].type, 'plot')
     const flow = tab.getByRole('region', { name: 'Two draws', exact: true })
+    assert.equal(await flow.getByRole('img').count(), 2)
+    assert.equal(await flow.locator('.nl-figure-detail').isVisible(), false)
     const second = flow.getByRole('button', { name: 'Second draw' })
-    await second.click()
+    await second.press('Space')
     assert.equal(await second.getAttribute('aria-pressed'), 'true')
+    assert.equal(await flow.locator('.is-current .nl-flow-result').count(), 4)
+    await flow.locator('summary').click()
+    assert.equal(await flow.locator('.nl-figure-detail').isVisible(), true)
     assert.match(await flow.locator('.nl-figure-detail').textContent(), /does not change these probabilities/)
 
     const chart = tab.getByRole('region', { name: 'Probability of AA and AB' })
@@ -519,7 +583,7 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
       ctx.drawImage(bitmap, 0, 0)
       bitmap.close()
       const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height)
-      let paintedBar = false, paintedPlot = false
+      let paintedBar = false, paintedPlot = false, paintedStep = false
       for (let offset = 0; offset < data.length; offset += 4) {
         if (data[offset] === red && data[offset + 1] === green && data[offset + 2] === blue) {
           paintedBar = true
@@ -527,11 +591,13 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
         if (data[offset] === 37 && data[offset + 1] === 116 && data[offset + 2] === 120) {
           paintedPlot = true
         }
+        if (data[offset] === 44 && data[offset + 1] === 101 && data[offset + 2] === 88) paintedStep = true
       }
-      return { markdown: imported.blocks[0].markdown, paintedBar, paintedPlot }
+      return { markdown: imported.blocks[0].markdown, paintedBar, paintedPlot, paintedStep }
     }, page)
     assert.ok(exported.paintedBar, 'The preview includes the bar, not just its text label.')
     assert.ok(exported.paintedPlot, 'The export includes the plotted data.')
+    assert.ok(exported.paintedStep, 'The export includes the step diagrams and their result cells.')
     assert.ok(examples.every(example => exported.markdown.includes(example)))
     assert.ok(!exported.markdown.includes('<kbd>'))
 
@@ -549,4 +615,48 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
     assert.equal(await tab.locator('.nl-figure-error').count(), 1)
     assert.match(await tab.locator('code.language-note-figure').textContent(), /"values":\[25\]/)
     assert.equal(await flow.count(), 1)
+    const legacy = { type: 'flow', title: 'Legacy route', steps: [
+      { label: 'Collect', explanation: 'Gather the records.' },
+      { label: 'Check', explanation: 'Compare the records.' },
+    ] }
+    await toggle.click()
+    await editor.fill(['```note-figure', JSON.stringify(legacy), '```'].join('\n'))
+    await toggle.click()
+    const restored = tab.getByRole('region', { name: 'Legacy route' })
+    assert.equal(await restored.getByRole('img').count(), 2)
+    await restored.getByRole('button', { name: 'Check', exact: true }).click()
+    assert.equal(await restored.locator('.is-current .nl-flow-visual').getAttribute('aria-label'), 'Collect → Check')
+    assert.equal(await restored.locator('.nl-figure-detail').isVisible(), false)
+    await restored.locator('summary').click()
+    assert.equal(await restored.locator('.nl-figure-detail').innerText(), 'Compare the records.')
+
+    // DSH's KaTeX rules live outside the plugin stylesheet used inside the PNG.
+    await tab.addStyleTag({ content: '.katex { font: normal 1.21em/1.2 "Times New Roman", serif }' })
+    const widths = await tab.evaluate(async css => {
+      const root = document.querySelector('#paper')
+      root.style.width = '420px'
+      const formula = '$$a+b+c+d+e+f+g+h=42$$'
+      window.paper.setPage({ id: 'math-width', blocks: [{ id: 'eq', x: 38, y: 38, width: 744,
+        height: 80, placement: 'flow', kind: 'text', markdown: formula, text: formula }] })
+      window.paper.setEditing(false)
+      const visible = root.querySelector('math > semantics').getBoundingClientRect().width
+      const { blob } = await window.paper.reviewPage({ css })
+      const bitmap = await createImageBitmap(blob)
+      const canvas = document.createElement('canvas')
+      canvas.width = bitmap.width
+      canvas.height = bitmap.height
+      const ctx = canvas.getContext('2d')
+      ctx.drawImage(bitmap, 0, 0)
+      bitmap.close()
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height)
+      let left = canvas.width, right = 0
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 200 || data[i] > 110) continue
+        const x = (i / 4) % canvas.width
+        left = Math.min(left, x)
+        right = Math.max(right, x)
+      }
+      return { visible, image: right - left + 1 }
+    }, css)
+    assert.ok(widths.visible > 160 && Math.abs(widths.visible - widths.image) < 8, JSON.stringify(widths))
   })

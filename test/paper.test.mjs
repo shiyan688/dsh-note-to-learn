@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { lassoContains, renderPaperMarkdown, selectionBounds } from '../lib/paper.js'
 import { renderPaperLayout } from '../lib/paper-layout.js'
-import { measurePaperLayout } from '../lib/paper-flow.js'
+import { canReflowReading, measurePaperLayout } from '../lib/paper-flow.js'
 
 test('Markdown previews DSH math without treating code or currency as formulas', () => {
   const source = [
@@ -62,6 +62,10 @@ test('seven saved Agent blocks reflow to measured heights and extend the scrolla
   }
   assert.ok(layout.height >= boxes.at(-1).y + boxes.at(-1).height)
   assert.deepEqual(page.blocks.map(block => [block.y, block.height]), positions)
+  assert.ok(canReflowReading(page))
+  for (const fixed of [{ ...page, strokes: [{ points: [] }] }, { ...page, background: {} },
+    { ...page, blocks: [{ ...blocks[0], placement: 'fixed' }] },
+    { ...page, blocks: [blocks[0], { ...blocks[1], y: 44 }] }]) assert.equal(canReflowReading(fixed), false)
 })
 
 test('single blocks and fixed canvas positions keep their coordinates', () => {

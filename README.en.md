@@ -8,23 +8,25 @@
 
 ## Install on Windows
 
-Open the DSH Desktop plug-in manager, choose the official npm registry, and search for `dsh-note-to-learn`. If Desktop has registered the `dsh` command, close Desktop and run the following in PowerShell.
+### Install v0.1.10 from GitHub
+
+The plug-in targets DSH Desktop 0.2.2 release candidates. Open Desktop once to initialize its profile, then add the downloaded package in the plug-in manager. [Download the v0.1.10 package](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.1.10/dsh-note-to-learn-0.1.10.tgz)
+
+If Desktop has registered the `dsh` command, you can also close Desktop and run this command from the download directory in PowerShell.
 
 ```powershell
-dsh plugin --profile desktop add dsh-note-to-learn@0.1.9
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.10.tgz'
 ```
 
-[View the npm package](https://www.npmjs.com/package/dsh-note-to-learn/v/0.1.9)
+### Install from npm
 
-### Install from GitHub
-
-The plug-in targets DSH Desktop 0.2.2 release candidates. Open Desktop once to initialize its profile. Download the installation package from [GitHub Releases](https://github.com/shiyan688/dsh-note-to-learn/releases) and add it from the Desktop plug-in manager. If DSH Desktop has registered the `dsh` command, you can also close Desktop and install the downloaded package from PowerShell.
+In the plug-in manager, choose the official npm registry and search for `dsh-note-to-learn`. This command installs the version tagged `latest` on npm. [View npm versions](https://www.npmjs.com/package/dsh-note-to-learn)
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.9.tgz'
+dsh plugin --profile desktop add dsh-note-to-learn@latest
 ```
 
-Reopen Desktop, open a workspace session, and choose **学习笔记** in the right sidebar tools or at the bottom of the left sidebar. Choose **English** in the notebook's **语言 / Language** selector. Menus, dialogs, and new suggested questions follow that setting. Your existing note content and titles stay in the language you wrote them in.
+Reopen Desktop, open a workspace session, and choose **学习笔记** in the right sidebar tools or at the bottom of the left sidebar. Choose **English** under **Page actions (···) → 语言 / Language**. Menus, dialogs, and new suggested questions follow that setting. Your existing note content and titles stay in the language you wrote them in.
 
 ## Read, ask, and save the answer
 
@@ -33,12 +35,16 @@ Notes open in reading mode. Select text, lasso an area, ask AI, or explore a fig
 Use **Previous page** and **Next page** in the footer to follow the notebook's page order. In a narrow sidebar the buttons appear as arrows. Hover over a button to see the destination page title.
 
 1. Select text in the sidebar browser or PDF preview, then right-click to add it to the conversation draft or save it to a note. The same menu starts a region screenshot.
-2. On a note page, select text or an image, or lasso handwriting. Choose **Ask AI about selection** to add the material and its note location to the DSH composer. A locally generated question appears in gray. Press **Tab** to accept it, or **Esc** to dismiss it. Edit the draft and send it when ready. Image analysis requires a model that accepts images.
+2. On a note page, select text or an image, or lasso handwriting. Choose **Ask AI** to add the material and its note location to the DSH composer. A locally generated question appears in gray. Press **Tab** to accept it, or **Esc** to dismiss it. Edit the draft and send it when ready. Image analysis requires a model that accepts images.
 3. Select part of a DSH reply and right-click to save it. Choose **Edit** on the destination page, then click the canvas to place the excerpt or append it to the page. Comparisons, step-by-step derivations, and task lists become editable note content. The original excerpt stays available to expand.
 
-The **Import & backup** menu imports local PDF and Markdown files. An online PDF must allow direct access. If the site blocks it, download the file and import it locally. Imported PDFs keep their page numbers and support annotations.
+The **Page actions (···)** menu imports local PDF and Markdown files. An online PDF must allow direct access. If the site blocks it, download the file and import it locally. Imported PDFs keep their page numbers and support annotations.
 
 ## Local notebook and agent tools
+
+Single-column notes reflow as you resize the sidebar. The reading toolbar holds navigation, lasso, Ask AI, Edit and page actions. Page turns and zoom sit in the footer. Wide equations scroll locally. PDF pages and ink retain their paper coordinates.
+
+Use `note_read` with `preview: true` to inspect the note at its reading width. The result includes the reading pane width (`viewportWidth`) and the rendered image width (`renderedWidth`). The `viewportSource` field identifies the visible note, its session’s last measured note width, the sidebar, or a 420 px fallback. Preview images use DSH’s equation typography.
 
 Type or paste `$...$` for an inline formula or `$$...$$` for a display formula in a regular rich-text block. Click a formula to edit the LaTeX.
 
@@ -47,6 +53,8 @@ Use **Insert image or file attachment** on the paper toolbar or drop a local ima
 In edit mode, choose **Page actions → Insert Two Cards** to add a probability exercise. Switch between drawing without replacement and independent draws to compare the four outcomes. In reading mode, the switch is a temporary comparison. **Add to DSH draft** puts the current exercise state and your question into the editable composer.
 
 **Page actions** also has clickable diagrams, scientific plots, and interactive bar charts. Diagrams support branches, joins, and feedback. Plots support multiple lines, scatter points, and uncertainty intervals with labeled axes and a data-point slider. Use **Edit Markdown** to change the `note-figure` data. Markdown exports retain the figure data. Agent previews and exported PDFs show the default state.
+
+Step-by-step flows draw a separate illustration below each step title. Select a step and expand **Description** for its optional text. Supply `visual.groups` on each step. For example, `{"operator":"+","groups":[{"from":["12","14"],"to":"26"}]}` connects two addends to their sum. Notes saved with only step labels and explanations show the adjacent steps as a diagram.
 
 Agents can append or replace a standalone editable figure with `note_figure`. Use the same figure JSON beside the relevant text in `note_create` or `note_edit`. The render review suggests diagrams or plots for sections on workflows or trends.
 
