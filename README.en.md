@@ -1,6 +1,6 @@
 # Learn Notes for DeepSeek Harness
 
-[简体中文](README.md) · [35-second demo](https://www.bilibili.com/video/BV1eoyhz6EUp/)
+[简体中文](README.md) · [Interactive Loop Transformer walkthrough (Chinese)](https://www.bilibili.com/video/BV1tN1izyEJy/) · [35-second web and PDF capture demo](https://www.bilibili.com/video/BV1eoyhz6EUp/)
 
 **dsh-note-to-learn** is an independent, MIT-licensed plug-in for DeepSeek Harness Desktop. Read sources in the DSH sidebar, ask about a selection, and save the useful parts of the answer in an editable notebook.
 
@@ -8,14 +8,14 @@
 
 ## Install on Windows
 
-### Install v0.1.10 from GitHub
+### Install v0.1.11 from GitHub
 
-The plug-in targets DSH Desktop 0.2.2 release candidates. Open Desktop once to initialize its profile, then add the downloaded package in the plug-in manager. [Download the v0.1.10 package](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.1.10/dsh-note-to-learn-0.1.10.tgz)
+The plug-in targets DSH Desktop 0.2.2 release candidates. Open Desktop once to initialize its profile, then add the downloaded package in the plug-in manager. [Download the v0.1.11 package](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.1.11/dsh-note-to-learn-0.1.11.tgz)
 
 If Desktop has registered the `dsh` command, you can also close Desktop and run this command from the download directory in PowerShell.
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.10.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.11.tgz'
 ```
 
 ### Install from npm
@@ -26,7 +26,11 @@ In the plug-in manager, choose the official npm registry and search for `dsh-not
 dsh plugin --profile desktop add dsh-note-to-learn@latest
 ```
 
-Reopen Desktop, open a workspace session, and choose **学习笔记** in the right sidebar tools or at the bottom of the left sidebar. Choose **English** under **Page actions (···) → 语言 / Language**. Menus, dialogs, and new suggested questions follow that setting. Your existing note content and titles stay in the language you wrote them in.
+Reopen Desktop, open a workspace session, and select **学习笔记** (Learn Notes) near the top of the left sidebar. This opens notes alongside the current conversation. Choose **English** under **Page actions (···) → 语言 / Language**. Menus, dialogs, and new suggested questions follow that setting.
+
+Select **Enter focus mode** in a note or the native PDF toolbar to read with the same DSH composer, draft and references below the document. Each new question shows its current answer, with actions to collapse it, follow up or save it. Answers about PDFs are saved to a companion note with a link back to the source page. **Exit focus mode** returns to the conversation and sidebar.
+
+![Focus mode in DSH Desktop. The second step of the Loop Transformer note pairs four sums, with the DSH composer below.](docs/images/focus-reading.jpg)
 
 ## Read, ask, and save the answer
 

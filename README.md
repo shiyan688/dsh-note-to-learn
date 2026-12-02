@@ -1,6 +1,6 @@
 # dsh-note-to-learn
 
-[English](README.en.md) · [35 秒实机演示](https://www.bilibili.com/video/BV1eoyhz6EUp/)
+[English](README.en.md) · [Loop Transformer 图解演示：我让大肥鱼成为了讲解师。](https://www.bilibili.com/video/BV1tN1izyEJy/) · [35 秒网页和 PDF 摘录演示](https://www.bilibili.com/video/BV1eoyhz6EUp/)
 
 在 DeepSeek Harness 的右侧栏读资料、手写和整理笔记。把网页、PDF 或纸面选区放进当前 DSH 对话，选中有用的回答再放回纸面。
 
@@ -8,14 +8,14 @@
 
 ## 在 Windows 安装
 
-### 从 GitHub 安装 v0.1.10
+### 从 GitHub 安装 v0.1.11
 
-插件面向官方 DSH Desktop 0.2.2 候选版本。先启动一次 Desktop 初始化配置，再在插件管理中添加下载的安装包。[下载 v0.1.10 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.1.10/dsh-note-to-learn-0.1.10.tgz)
+插件面向官方 DSH Desktop 0.2.2 候选版本。先启动一次 Desktop 初始化配置，再在插件管理中添加下载的安装包。[下载 v0.1.11 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.1.11/dsh-note-to-learn-0.1.11.tgz)
 
 如果已通过 Desktop 注册 `dsh` 命令，也可以完全退出 Desktop，在安装包所在目录用 PowerShell 安装。
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.10.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.11.tgz'
 ```
 
 ### 通过 npm 安装
@@ -26,11 +26,15 @@ dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.10.tgz'
 dsh plugin --profile desktop add dsh-note-to-learn@latest
 ```
 
-重新打开 Desktop，进入一个有工作区的会话，在右侧栏的工具列表选择 **学习笔记**。左侧栏底部也提供 **学习笔记** 入口。
+重新打开 Desktop，进入一个有工作区的会话，点击左侧上方的 **学习笔记**。当前对话继续显示，笔记在右侧打开。
 
 在学习笔记 **页面操作（···）** 中的 **语言 / Language** 下拉框选择 **简体中文** 或 **English**。菜单、对话框和新生成的追问建议会使用所选语言。已有笔记正文与标题保留原文。
 
 ## 阅读、提问和摘录
+
+笔记和 DSH 原生 PDF 的工具栏都有 **进入专注模式**。点击后，主区显示当前资料，底部保留同一会话的 DSH 输入框、草稿和引用。阅读时新提的问题会在输入框上方显示本次回答，可以收起、追问或写入笔记。PDF 的回答保存到配套阅读笔记，批注带有返回原页的来源。点击 **退出专注模式** 回到对话和侧栏。
+
+![专注模式实机截图。Loop Transformer 笔记选中了第二轮，图中四个和两两配对，底部保留 DSH 输入框。](docs/images/focus-reading.jpg)
 
 打开笔记时默认进入阅读模式。可以选中文字、套索选图、提问或使用图示。需要亲自修改时，点击标题旁的 **编辑**，改完点 **完成**。Agent 可以在阅读模式下写回笔记。
 

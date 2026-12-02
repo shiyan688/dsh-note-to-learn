@@ -4258,6 +4258,21 @@
 
   // lib/messages.en.js
   var messages_en_default = {
+    "\u8FDB\u5165\u4E13\u6CE8\u6A21\u5F0F": "Enter focus mode",
+    "\u9000\u51FA\u4E13\u6CE8\u6A21\u5F0F": "Exit focus mode",
+    "\u672C\u6B21\u56DE\u7B54": "Current answer",
+    "\u6536\u8D77": "Collapse",
+    "\u5C55\u5F00": "Expand",
+    "\u5199\u5165\u7B14\u8BB0": "Save to notes",
+    "\u5DF2\u5199\u5165\u7B14\u8BB0": "Saved to notes",
+    "\u5DF2\u5199\u5165\u7B14\u8BB0\u3002": "Saved to notes.",
+    "\u8FFD\u95EE": "Ask a follow-up",
+    "\u8BF7\u5148\u5728\u5F53\u524D\u4F1A\u8BDD\u6253\u5F00\u7B14\u8BB0\u6216 PDF\u3002": "Open a note or PDF in the current conversation first.",
+    "\u8BF7\u5148\u6253\u5F00\u8981\u5199\u5165\u7684\u7B14\u8BB0\u6216 PDF\u3002": "Open a destination note or PDF first.",
+    "\u76EE\u6807\u7B14\u8BB0\u5DF2\u79FB\u9664\u3002": "The destination note was removed.",
+    "\u9605\u8BFB\u7B14\u8BB0": "Reading notes",
+    "{0} \xB7 \u9605\u8BFB\u7B14\u8BB0": "{0} \xB7 Reading notes",
+    "\u6B64\u9875\u7A7A\u95F4\u4E0D\u8DB3\uFF0C\u8BF7\u9009\u62E9\u5176\u4ED6\u7B14\u8BB0\u9875\u3002": "This page is full. Choose another note page.",
     "\u95EE AI": "Ask AI",
     "\u5DE6\u53F3\u6EDA\u52A8\u67E5\u770B\u5B8C\u6574\u516C\u5F0F": "Scroll horizontally to read the full equation",
     "\u6DFB\u52A0\u5230\u5B66\u4E60\u7B14\u8BB0": "Add to Learn Notes",
@@ -20134,7 +20149,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const name2 = clip2.blob.type === PNG2 ? t("\u5B66\u4E60\u622A\u56FE.png") : clip2.blob.name || t("\u5B66\u4E60\u56FE\u7247");
       const file = new document2.defaultView.File([clip2.blob], name2, { type: clip2.blob.type || PNG2 });
       await waitForAttachment(binding, target, file, sessionId);
-      if (location2) {
+      if (location2 || clip2.source?.origin === "pdf" && clip2.source.page) {
         await prepareTextInsertion(getBinding(sessionId), sessionId);
         if (!insertQuote(getBinding(sessionId), "", clip2.source, location2)) {
           throw new Error(t("\u5F53\u524D\u8349\u7A3F\u6682\u4E0D\u53EF\u7F16\u8F91\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002"));
@@ -71217,7 +71232,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     yield* visit(null, 0);
   }
-  function mountNotebook(root, { library, preview, getPending, setPending, openSource, openWeb, subscribePending, startupPageId, onPageChange }) {
+  function mountNotebook(root, { library, preview, getPending, setPending, openSource, openWeb, subscribePending, startupPageId, onPageChange, focusControl }) {
     root.classList.add("ntl-notebook");
     const view = root.ownerDocument.defaultView;
     const lifetime = new view.AbortController();
@@ -71236,7 +71251,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const footer = element2("footer", { className: "ntl-workspace-footer" }, status, footerControls);
     const navigationToggle = button2(element2("span", { "aria-hidden": "true", className: "ntl-icon-library" }), () => {
       setLibraryVisible(navigation.hidden);
-      if (!compact) wideLibraryVisible = !navigation.hidden;
+      if (!compact && !inFocusMode) wideLibraryVisible = !navigation.hidden;
       if (compact && !navigation.hidden) {
         const search = navigation.querySelector("input");
         if (search) search.focus({ preventScroll: true });
@@ -71257,6 +71272,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     let editing = false;
     let compact;
     let wideLibraryVisible = true;
+    let inFocusMode = false;
+    let previousDirectory;
     let query = "";
     let dragId;
     let alive = true;
@@ -71277,13 +71294,22 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const width = root.clientWidth;
       if (!width) return;
       const narrow = width < 590;
-      if (compact === narrow) return;
+      const focused = root.hasAttribute("data-ntl-reading-surface");
+      if (compact === narrow && focused === inFocusMode) return;
+      const entering = focused && !inFocusMode;
+      const leaving = !focused && inFocusMode;
+      if (entering) previousDirectory = { compact, open: !navigation.hidden };
       compact = narrow;
+      inFocusMode = focused;
       root.dataset.layout = compact ? "compact" : "wide";
-      setLibraryVisible(!compact && wideLibraryVisible);
+      if (entering) setLibraryVisible(false);
+      else if (leaving && previousDirectory?.compact === compact) setLibraryVisible(previousDirectory.open);
+      else setLibraryVisible(!compact && (focused ? !navigation.hidden : wideLibraryVisible));
     }
     const layoutObserver = new view.ResizeObserver(layout);
     layoutObserver.observe(root);
+    const modeObserver = new view.MutationObserver(layout);
+    modeObserver.observe(root, { attributes: true, attributeFilter: ["data-ntl-reading-surface"] });
     layout();
     document.addEventListener("pointerdown", (event) => {
       for (const open2 of root.querySelectorAll("details[data-ntl-menu][open]")) {
@@ -71955,6 +71981,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       return more;
     }
     toolbar.append(navigationToggle, element2("strong", { className: "ntl-library-title" }, t("\u7B14\u8BB0\u76EE\u5F55")), titlebar);
+    if (focusControl) toolbar.append(focusControl);
     library.load().then(() => {
       if (!alive) return;
       reconcileSelection();
@@ -71967,6 +71994,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     return () => {
       alive = false;
       layoutObserver.disconnect();
+      modeObserver.disconnect();
       lifetime.abort();
       clearInterval(refreshTimer);
       document.defaultView.removeEventListener("focus", refresh);
@@ -72093,6 +72121,239 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     return text3.length > 180 ? t("\u8BF7\u603B\u7ED3\u8FD9\u6BB5\u6750\u6599\u7684\u8981\u70B9\uFF0C\u5E76\u89E3\u91CA\u6700\u96BE\u7406\u89E3\u7684\u90E8\u5206\u3002") : t("\u8BF7\u89E3\u91CA\u8FD9\u6BB5\u5185\u5BB9\uFF0C\u5E76\u8BF4\u660E\u5B83\u4E3A\u4EC0\u4E48\u91CD\u8981\u3002");
   }
 
+  // lib/focus-reading.js
+  var materialPath = "data-ntl-material-path";
+  var composerPath = "data-ntl-compose-path";
+  function readingAnchor(surface) {
+    const first = surface.querySelector(".nl-paper-viewport, [data-pdf-page]");
+    if (!first) return;
+    let scroller = first;
+    while (scroller !== surface && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) {
+      scroller = scroller.parentElement;
+    }
+    const top = scroller.getBoundingClientRect().top + 8;
+    const items2 = scroller.querySelectorAll(".nl-paper-prose :is(p,h1,h2,h3,h4,table,figure), .nl-paper-block, [data-pdf-page]");
+    let anchor;
+    for (const item of items2) {
+      const box2 = item.getBoundingClientRect();
+      if (box2.height && box2.top <= top && box2.bottom > top) anchor = item;
+    }
+    const box = anchor?.getBoundingClientRect();
+    const fraction = box ? (top - box.top) / box.height : 0;
+    const oldTop = scroller.scrollTop;
+    return () => {
+      if (!scroller.isConnected) return;
+      const next = anchor?.isConnected && anchor.getBoundingClientRect();
+      scroller.scrollTop = next ? scroller.scrollTop + next.top + fraction * next.height - scroller.getBoundingClientRect().top - 8 : oldTop;
+    };
+  }
+  function createFocusReader(document2, mounted) {
+    const win = document2.defaultView;
+    const listeners = /* @__PURE__ */ new Set();
+    let active2 = null, cleanup, animation;
+    function publish() {
+      for (const listener of listeners) listener();
+    }
+    function restoreAfterResize(restore) {
+      win.cancelAnimationFrame(animation);
+      if (restore) animation = win.requestAnimationFrame(() => {
+        animation = win.requestAnimationFrame(restore);
+      });
+    }
+    function exit() {
+      if (!active2) return;
+      const restore = active2.surface.isConnected && readingAnchor(active2.surface);
+      active2 = null;
+      cleanup();
+      cleanup = void 0;
+      restoreAfterResize(restore);
+      publish();
+    }
+    function toggle(surface, sessionId) {
+      if (active2?.surface === surface) {
+        exit();
+        return;
+      }
+      exit();
+      const column = surface?.closest("[data-rightbar-col]");
+      const frame = column?.parentElement;
+      const panel = surface?.closest("[data-sidebar-right-session]");
+      const chat = [...frame?.querySelectorAll("[data-conversation-session][data-conversation-content]") ?? []].find((node2) => node2.dataset.conversationSession === sessionId && !column.contains(node2) && !node2.closest("[hidden]"));
+      const seat = chat?.querySelector("[data-composer-seat]");
+      if (!seat || !panel || panel.dataset.sidebarRightSession !== sessionId || mounted.getSnapshot() !== sessionId)
+        throw new Error(t("\u8BF7\u5148\u5728\u5F53\u524D\u4F1A\u8BDD\u6253\u5F00\u7B14\u8BB0\u6216 PDF\u3002"));
+      const center = [...frame.children].find((child) => child.contains(seat));
+      const marked = [];
+      function mark(node2, name2) {
+        node2.setAttribute(name2, "");
+        marked.push([node2, name2]);
+      }
+      const restore = readingAnchor(surface);
+      const chatScroll = seat.closest("[data-conversation-scroll]");
+      const chatTop = chatScroll?.scrollTop ?? 0;
+      const atBottom = chatScroll && chatScroll.scrollHeight - chatScroll.clientHeight - chatTop < 4;
+      mark(frame, "data-ntl-reading-frame");
+      mark(center, "data-ntl-reading-chat");
+      mark(surface, "data-ntl-reading-surface");
+      for (let node2 = surface.parentElement; node2 && node2 !== column; node2 = node2.parentElement) mark(node2, materialPath);
+      for (let node2 = seat.parentElement; node2 && node2 !== frame; node2 = node2.parentElement) mark(node2, composerPath);
+      const resize = () => {
+        const height = Math.ceil(seat.getBoundingClientRect().height);
+        if (height) frame.style.setProperty("--ntl-dock-height", height + "px");
+      };
+      const observer = new win.ResizeObserver(resize);
+      observer.observe(seat);
+      const verify = () => {
+        if (!surface.isConnected || !seat.isConnected || mounted.getSnapshot() !== sessionId || surface.closest('[hidden], [inert], [aria-hidden="true"]') || !panel.hasAttribute("data-sidebar-right-open") && !surface.closest("[data-dockkit-float]")) exit();
+      };
+      const mutation = new win.MutationObserver(verify);
+      mutation.observe(frame, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "inert", "aria-hidden", "data-sidebar-right-open"] });
+      const off = mounted.subscribe(verify);
+      cleanup = () => {
+        observer.disconnect();
+        mutation.disconnect();
+        off?.();
+        for (const [node2, name2] of marked) node2.removeAttribute(name2);
+        frame.style.removeProperty("--ntl-dock-height");
+        if (chatScroll?.isConnected) chatScroll.scrollTop = atBottom ? chatScroll.scrollHeight : chatTop;
+      };
+      active2 = { surface, sessionId, seat, since: Date.now() };
+      resize();
+      restoreAfterResize(restore);
+      publish();
+    }
+    return {
+      toggle,
+      exit,
+      get: () => active2,
+      subscribe(listener) {
+        listeners.add(listener);
+        return () => listeners.delete(listener);
+      },
+      dispose() {
+        exit();
+        win.cancelAnimationFrame(animation);
+        listeners.clear();
+      }
+    };
+  }
+
+  // lib/reading-answer.js
+  function latestReadingAnswer(chat, after) {
+    const nodes = chat?.nodes ?? [];
+    const question = nodes.findLast((node2) => node2.kind === "user" || node2.kind === "steering");
+    if (!question || question.seq <= after) return;
+    const settled = nodes.findLast((node2) => node2.kind === "assistant" && node2.seq > question.seq && node2.blocks.some((block2) => block2.kind === "text" && block2.text.trim()));
+    const previous = nodes.findLast((node2) => node2.kind === "assistant" && node2.seq < question.seq);
+    const stream2 = chat.partial;
+    const partial = stream2 && (!previous || stream2.turn > previous.turn) && (!settled || stream2.turn > settled.turn || stream2.turn === settled.turn && stream2.step >= settled.step) && stream2.blocks.some((block2) => block2.kind === "text" && block2.text.trim()) ? stream2 : void 0;
+    const reply = partial ?? settled;
+    if (!reply) return;
+    return {
+      question: question.seq,
+      text: reply.blocks.filter((block2) => block2.kind === "text").map((block2) => block2.text).join("\n\n"),
+      key: reply.messageId ?? [reply.turn, reply.step].join("/"),
+      complete: !partial
+    };
+  }
+  function readingDestination(surface, question) {
+    const submitted = (question?.content ?? []).filter((block2) => block2.type === "text").map((block2) => block2.text).join("\n");
+    const pageId = surface.querySelector(".ntl-paper-root")?.dataset.ntlPage;
+    if (pageId) {
+      const references2 = submitted.matchAll(/(?:笔记页 ID：|Note page ID:\s*)([\w-]+)(?:\r?\n[>\s]*(?:内容块 ID：|Note block ID:\s*)([\w-]+))?/gu);
+      const selected = [...references2].findLast((match) => match[1] === pageId);
+      return { pageId, blockId: selected?.[2] };
+    }
+    const label3 = surface.querySelector("[data-textpreview-path]");
+    const path2 = label3?.getAttribute("title") || label3?.textContent?.trim();
+    if (!path2) return;
+    const title = path2.split(/[\\/]/).pop();
+    const references = submitted.matchAll(/(?:来源：|Source: )([^\r\n]+?)(?:，第 (\d+)(?:–(\d+))? 页|, p\. (\d+)(?:–(\d+))?)/gu);
+    const cited = [...references].findLast((match) => match[1] === title);
+    const top = surface.getBoundingClientRect().top;
+    const visible = [...surface.querySelectorAll("[data-pdf-page]")].find((item) => item.getBoundingClientRect().bottom > top + 48);
+    const page = Number(cited?.[2] ?? cited?.[4]) || Number(visible?.dataset.pdfPage) || 1;
+    const endPage = Number(cited?.[3] ?? cited?.[5]);
+    return { pdf: { origin: "pdf", path: path2, title, page, ...endPage > page ? { endPage } : {} } };
+  }
+  function storeReadingAnswer(state, target, answer, key) {
+    if (!target) throw new Error(t("\u8BF7\u5148\u6253\u5F00\u8981\u5199\u5165\u7684\u7B14\u8BB0\u6216 PDF\u3002"));
+    let { notebooks, sections, pages } = state;
+    const pageMap = recordsById(pages);
+    const sectionMap = recordsById(sections);
+    const openBooks = new Set(notebooks.filter((book) => !book.deletedAt).map((book) => book.id));
+    const availableSection = (section) => isVisible(section, sectionMap, (item) => openBooks.has(item.notebookId));
+    const availablePage = (item) => isVisible(item, pageMap) && availableSection(sectionMap.get(item.sectionId));
+    let page = pages.find((item) => availablePage(item) && (target.pageId ? item.id === target.pageId : item.readerPdfPath === target.pdf.path));
+    if (target.pageId && !page) throw new Error(t("\u76EE\u6807\u7B14\u8BB0\u5DF2\u79FB\u9664\u3002"));
+    const parent = page?.background ? page : null;
+    if (parent) page = pages.find((p) => p.parentId === parent.id && p.readerCompanion && availablePage(p));
+    if (!page) {
+      let section = parent ? sectionMap.get(parent.sectionId) : sections.find((s) => s.kind !== "group" && availableSection(s));
+      if (!section) {
+        let book = notebooks.find((n) => !n.deletedAt);
+        if (!book) {
+          book = { id: crypto.randomUUID(), title: t("\u5B66\u4E60\u7B14\u8BB0") };
+          notebooks = [...notebooks, book];
+        }
+        section = { id: crypto.randomUUID(), notebookId: book.id, kind: "section", title: t("\u9605\u8BFB\u7B14\u8BB0") };
+        sections = [...sections, section];
+      }
+      page = {
+        id: crypto.randomUUID(),
+        sectionId: section.id,
+        title: t("{0} \xB7 \u9605\u8BFB\u7B14\u8BB0", parent?.title ?? target.pdf.title),
+        ...parent ? { parentId: parent.id, readerCompanion: true } : { readerPdfPath: target.pdf.path },
+        width: 820,
+        height: 1120,
+        tags: [],
+        strokes: [],
+        blocks: []
+      };
+      pages = [...pages, page];
+    }
+    if (page.blocks.some((b) => b.readerAnswerKey === key)) return state;
+    const blocks = [...page.blocks];
+    const width = Math.max(200, (page.width || 820) - 76);
+    const charsPerLine = Math.max(15, Math.floor(width / 13));
+    const lines = answer.split("\n").reduce((n, line) => n + Math.max(1, Math.ceil(line.length / charsPerLine)), 0);
+    const height = Math.max(48, lines * 24 + 26);
+    const anchor = target.blockId && canReflowReading(page) ? blocks.find((b) => b.id === target.blockId) : null;
+    let y = 38;
+    if (anchor) {
+      y = anchor.y + anchor.height + 24;
+      for (const [index, block3] of blocks.entries()) {
+        if (block3.y > anchor.y) blocks[index] = { ...block3, y: block3.y + height + 24 };
+      }
+    } else {
+      for (const block3 of blocks) y = Math.max(y, block3.y + block3.height + 24);
+      for (const stroke2 of page.strokes ?? []) {
+        for (const point of stroke2.points ?? []) y = Math.max(y, point.y + (stroke2.size || 0) + 24);
+      }
+    }
+    const source = target.pdf ?? (parent && { pageId: parent.id, title: parent.title });
+    const block2 = {
+      id: crypto.randomUUID(),
+      kind: "text",
+      placement: "flow",
+      x: 38,
+      y,
+      width,
+      height,
+      markdown: answer,
+      text: answer,
+      readerAnswerKey: key,
+      ...source ? { source } : {}
+    };
+    blocks.splice(anchor ? blocks.indexOf(anchor) + 1 : blocks.length, 0, block2);
+    const nextHeight = Math.max(page.height || 1120, ...blocks.map((b) => b.y + b.height + 36));
+    if (nextHeight > 8192) throw new Error(t("\u6B64\u9875\u7A7A\u95F4\u4E0D\u8DB3\uFF0C\u8BF7\u9009\u62E9\u5176\u4ED6\u7B14\u8BB0\u9875\u3002"));
+    return { ...state, notebooks, sections, pages: pages.map((p) => p.id === page.id ? { ...p, height: nextHeight, blocks } : p) };
+  }
+
+  // lib/focus-reading.css
+  var focus_reading_default = '/* The native New Session actions keep their first row; notes gets its own row. */\n:has(> [data-slot="sidebar.session.action"] .ntl-launch) { flex-wrap:wrap; row-gap:2px; }\n[data-slot="sidebar.session.action"] .ntl-launch {\n  order:100; flex:1 0 100%; justify-content:flex-start; gap:9px; min-height:32px;\n  margin:0; padding:4px 11px; color:var(--dsw-alias-label-primary,CanvasText);\n  background:transparent; border:0; border-radius:8px; font:inherit;\n}\n[data-slot="sidebar.session.action"] .ntl-launch:hover { background:var(--dsw-alias-interactive-bg-hover,#80808018); }\n.ntl-launch-book { display:inline-block; position:relative; width:15px; height:12px; flex:none; border:1.5px solid currentColor; border-radius:2px; }\n.ntl-launch-book::after { content:""; position:absolute; inset:0 auto 0 45%; border-left:1px solid currentColor; }\n.ntl-focus-toggle, .ntl-reading-answer button {\n  flex:none; display:inline-flex; align-items:center; justify-content:center; gap:4px;\n  padding:4px 7px; border:0; border-radius:5px; background:transparent;\n  color:var(--dsw-alias-label-primary,CanvasText); font:inherit; white-space:nowrap; cursor:pointer;\n}\n.ntl-focus-toggle::before {\n  content:""; width:14px; height:14px; flex:none;\n  background:linear-gradient(currentColor,currentColor) left top / 5px 1.5px,\n    linear-gradient(currentColor,currentColor) left top / 1.5px 5px,\n    linear-gradient(currentColor,currentColor) right top / 5px 1.5px,\n    linear-gradient(currentColor,currentColor) right top / 1.5px 5px,\n    linear-gradient(currentColor,currentColor) left bottom / 5px 1.5px,\n    linear-gradient(currentColor,currentColor) left bottom / 1.5px 5px,\n    linear-gradient(currentColor,currentColor) right bottom / 5px 1.5px,\n    linear-gradient(currentColor,currentColor) right bottom / 1.5px 5px;\n  background-repeat:no-repeat;\n}\n[data-slot="sidebar.session.action"] .ntl-launch:has(> .ntl-launch-book:only-child) { justify-content:center; }\n.ntl-focus-toggle:hover, .ntl-reading-answer button:hover { background:var(--dsw-alias-interactive-bg-hover,#80808018); }\n.ntl-focus-toggle:focus-visible, .ntl-launch:focus-visible { outline:2px solid Highlight; outline-offset:-2px; }\n@container (max-width:480px) {\n  .ntl-workspace-bar .ntl-focus-toggle { font-size:0; padding:5px; min-width:28px; }\n}\n[data-ntl-reading-frame] {\n  grid-template-columns:minmax(0,1fr) !important;\n  grid-template-rows:minmax(0,1fr) min(48%,var(--ntl-dock-height,112px)) !important;\n  transition:none !important;\n}\n[data-ntl-reading-frame] > :not([data-ntl-reading-chat],[data-rightbar-col],[data-shell-overlay]) { display:none !important; }\n[data-ntl-reading-frame] > [data-rightbar-col] { grid-area:1 / 1 !important; min-height:0; }\n[data-ntl-reading-frame] > [data-ntl-reading-chat] { grid-area:2 / 1 !important; min-height:0; padding:0 !important; border-radius:0 !important; }\n[data-ntl-compose-path] > :not([data-ntl-compose-path],[data-composer-seat]) { display:none !important; }\n[data-ntl-reading-chat] [data-conversation-scroll] { justify-content:safe flex-end !important; padding:0 !important; overflow:auto !important; }\n[data-ntl-reading-chat] [data-composer-seat] { flex:none; position:relative !important; inset:auto !important; width:min(100%,760px) !important; max-width:100% !important; margin:0 auto !important; }\n[data-ntl-material-path] > :not([data-ntl-material-path],[data-ntl-reading-surface]) { display:none !important; }\n[data-ntl-material-path] {\n  display:flex !important; flex-direction:column !important; flex:1 1 auto !important;\n  min-width:0 !important; min-height:0 !important; max-width:none !important; max-height:none !important;\n  position:relative !important; inset:auto !important; width:100% !important; height:100% !important;\n  margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; transform:none !important;\n}\n[data-ntl-reading-surface] { flex:1 1 auto; min-height:0; width:100%; pointer-events:auto; }\n.ntl-reading-answer { font:inherit; color:var(--dsw-alias-label-primary,CanvasText); padding:6px 12px; border-inline-start:2px solid var(--dsw-alias-state-business-primary,Highlight); margin:4px 0; }\n.ntl-reading-answer header, .ntl-reading-answer footer { display:flex; align-items:center; gap:8px; }\n.ntl-reading-answer header { justify-content:space-between; }\n.ntl-answer-text { max-height:clamp(56px,calc(44dvh - 218px),190px); overflow:auto; overflow-wrap:anywhere; }\n.ntl-answer-text :is(p,ul,ol,pre,table) { margin-block:5px; }\n.ntl-answer-text :is(pre,.katex-display) { max-width:100%; overflow-x:auto; }\n.ntl-reading-answer button:disabled { opacity:.55; }\n';
+
   // lib/paper.css
   var paper_default = '.nl-paper {\n  --nl-paper-ink: #26394f;\n  --nl-paper-page: #fffef9;\n  --nl-paper-faint: #e0e7ef;\n  --nl-paper-blue: #245fa2;\n  --nl-paper-mat: var(--ntl-mat, #edf1f5);\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n  background: var(--nl-paper-mat);\n  color: var(--ntl-ink, var(--nl-paper-ink));\n  font: 13px/1.45 var(--ntl-font, system-ui, "Microsoft YaHei", sans-serif);\n}\n\n.nl-paper *, .nl-paper *::before, .nl-paper *::after { box-sizing: border-box; }\n.nl-paper [hidden] { display: none; }\n\n.nl-paper-toolbar, .nl-paper-format, .nl-paper-pen, .nl-paper-link-form {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 3px 7px;\n  padding: 5px 9px;\n  background: var(--ntl-surface, #fff);\n  border-bottom: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n\n.nl-paper-toolbar { position: relative; z-index: 5; justify-content: space-between; }\n.nl-paper[data-mode="read"] .nl-paper-toolbar { justify-content: flex-end; }\n.nl-paper-format, .nl-paper-pen, .nl-paper-link-form { background: var(--ntl-rail, #f8fafc); }\n\n.nl-paper-tools, .nl-paper-actions, .nl-paper-zoom {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 2px;\n  min-width: 0;\n}\n\n.nl-paper-toolbar .nl-paper-shapes > summary,\n.nl-paper-button {\n  min-width: 27px;\n  min-height: 28px;\n  padding: 3px 5px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n}\n\n.nl-paper-button:hover {\n  background: var(--ntl-hover, #edf3fb);\n}\n\n.nl-paper-shapes[open] > summary,\n.nl-paper-shapes > summary[data-active="true"],\n.nl-paper-button:is([aria-pressed="true"], [aria-expanded="true"]) {\n  background: var(--ntl-tint, #e7f1fe);\n  color: var(--ntl-ink, var(--nl-paper-blue));\n  font-weight: 600;\n}\n\n.nl-paper-shapes > summary::after { width: 5px; height: 5px; }\n.nl-paper-shapes .ntl-menu-items { min-width: 94px; }\n\n.nl-paper-history { font-size: 16px; line-height: 1; }\n\n.nl-paper-delete {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n}\n\n.nl-paper-delete::before {\n  width: 9px;\n  height: 10px;\n  margin-top: 3px;\n  border: 1px solid currentColor;\n  border-radius: 0 0 2px 2px;\n  content: "";\n}\n\n.nl-paper-delete::after {\n  position: absolute;\n  inset-block-start: 7px;\n  width: 12px;\n  height: 1px;\n  background: currentColor;\n  content: "";\n}\n\n.nl-paper-ask:not(:disabled) {\n  padding-inline: 7px;\n  background: var(--ntl-fill, #245fa2);\n  color: var(--ntl-on-accent, #fff);\n  font-weight: 600;\n}\n\n.nl-paper-ask:not(:disabled):hover { background: var(--ntl-fill-hover, #184d92); }\n\n.nl-paper-button:disabled { opacity: .46; cursor: default; }\n.nl-paper-button:disabled:hover { background: transparent; }\n\n.nl-paper-button:focus-visible, .nl-paper :is(input, summary, .nl-paper-move, .nl-paper-resize):focus-visible {\n  outline: 2px solid var(--ntl-accent, var(--nl-paper-blue));\n  outline-offset: 1px;\n}\n\n.nl-paper-color {\n  width: 24px;\n  height: 24px;\n  padding: 2px;\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  background: var(--ntl-surface, #fff);\n}\n\n.nl-paper-size { width: 50px; accent-color: var(--ntl-accent, var(--nl-paper-blue)); }\n\n.nl-paper-link-form input {\n  min-width: 0;\n  color: inherit;\n  background: var(--ntl-surface, #fff);\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  padding: 5px 7px;\n  font: inherit;\n}\n\n.nl-paper-viewport {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 18px;\n}\n\n.nl-paper-sheet-frame {\n  position: relative;\n  margin-inline: auto;\n  overflow: hidden;\n  box-shadow: 0 0 0 1px #5a6a8126, 0 3px 10px #23344e14;\n}\n\n@container (max-width: 450px) {\n  .nl-paper-toolbar { padding-inline: 5px; gap: 2px 6px; }\n  .nl-paper-viewport { padding: 11px; }\n}\n.nl-paper-sheet {\n  position: relative;\n  isolation: isolate;\n  transform-origin: top left;\n  background: var(--nl-paper-page);\n  color: var(--nl-paper-ink);\n  overflow: hidden;\n}\n.nl-paper-sheet[data-reading] { --nl-paper-page: #fff; }\n.nl-paper-viewport[data-reflow] { padding: 0; background: var(--ntl-surface, white); }\n.nl-paper-viewport[data-reflow] .nl-paper-sheet-frame { box-shadow: none; }\n.nl-paper-sheet[data-reflow] { --nl-paper-page: var(--ntl-surface, white); }\n.nl-paper-sheet[data-reflow] .nl-paper-prose {\n  --nl-note-heading: var(--ntl-ink, #20272b);\n  --nl-note-muted: var(--ntl-muted, #526174);\n  --nl-note-line: var(--ntl-line, #dfe4e6);\n  --nl-note-wash: var(--ntl-rail, #f3f5f6);\n  color: var(--ntl-ink, #22282c);\n  font: 16px/1.72 var(--ntl-font, "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif);\n  padding: 0;\n}\n.nl-paper-sheet[data-reflow] .nl-paper-prose .nl-note-figure { min-width: 0; background: var(--nl-paper-page); }\n.nl-paper-sheet[data-reflow] .nl-paper-prose .nl-flow-steps { gap: .55em; }\n.nl-paper-sheet[data-reflow] .nl-flow-step { color: #243c35; container: nl-flow / inline-size; }\n@container nl-flow (min-width: 13em) and (max-width: 25em) {\n  .nl-flow-visual:has(> .nl-flow-branch:nth-child(4):last-child) {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n.nl-paper-sheet[data-reflow] .nl-paper-table-scroll { max-width: 100%; overflow-x: auto; }\n.nl-paper-sheet[data-reflow] .nl-math-frame { display: block; min-width: 0; }\n.nl-paper-sheet[data-reflow] .nl-math-frame[data-overflow]::after {\n  content: attr(data-overflow);\n  display: block;\n  margin: -.55em 0 .8em;\n  color: var(--nl-note-muted);\n  font: 12px/1.5 var(--ntl-font, system-ui, sans-serif);\n}\n.nl-paper-sheet[data-reflow] .nl-paper-prose :is(.nl-paper-display-math, .nl-paper-formula[data-display="block"]) math {\n  width: max-content;\n  min-width: 100%;\n}\n.nl-paper-sheet[data-tool="text"] { cursor: text; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) {\n  cursor: crosshair;\n  touch-action: none;\n  user-select: none;\n}\n.nl-paper-background, .nl-paper-ink, .nl-paper-objects, .nl-paper-selection {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.nl-paper-background {\n  object-fit: fill;\n  pointer-events: none;\n  user-select: none;\n}\n.nl-paper-ink, .nl-paper-selection { pointer-events: none; }\n.nl-paper-objects { z-index: 1; }\n.nl-paper-ink { z-index: 2; }\n.nl-paper-selection { z-index: 3; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-objects { pointer-events: none; }\n.nl-paper-block {\n  position: absolute;\n  border: 1px solid transparent;\n  min-width: 0;\n  min-height: var(--nl-paper-block-min-height, 0);\n  color: var(--nl-paper-ink);\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:not([data-placement="fixed"]) { min-height: 0; }\n.nl-paper[data-mode="edit"] .nl-paper-block:is(:hover, :focus-within, .is-selected),\n.nl-paper[data-mode="read"] .nl-paper-block.is-selected[data-kind="image"] { border-color: #94b3d9; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-block { border-color: transparent; }\n.nl-paper-edit {\n  outline: none;\n  min-height: 38px;\n  padding: 6px 8px;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  overflow-x: auto;\n  font: 18px/1.5 system-ui, "Microsoft YaHei", sans-serif;\n}\n.nl-paper-edit h2, .nl-paper-edit h3 { margin-block: 0.25em; font-weight: 700; line-height: 1.25; }\n.nl-paper-edit h2 { font-size: 1.35em; }\n.nl-paper-edit h3 { font-size: 1.15em; }\n.nl-paper-edit p { margin-block: 0.2em; }\n.nl-paper-edit ol, .nl-paper-edit ul { margin-block: 0.2em; padding-left: 1.45em; }\n.nl-paper-edit ol { list-style: decimal outside; }\n.nl-paper-edit ul { list-style: disc outside; }\n.nl-paper-edit a, .nl-paper-reference:is(a, button) { color: var(--nl-paper-blue); text-decoration: underline; }\n.nl-paper-edit table { border-collapse: collapse; max-width: 100%; }\n.nl-paper-edit th, .nl-paper-edit td {\n  min-width: 5em;\n  overflow-wrap: break-word;\n  padding: 3px 7px;\n  border: 1px solid #a2b4c7;\n}\n.nl-paper-edit th { font-weight: 700; }\n.nl-paper-edit input[type="checkbox"] { accent-color: var(--nl-paper-blue); cursor: pointer; }\n.nl-paper-edit input[type="checkbox"]:disabled { cursor: default; }\n.nl-note-original {\n  padding: 4px 8px;\n  color: #526174;\n  font-size: 14px;\n}\n.nl-note-original summary { cursor: pointer; }\n.nl-note-original p {\n  max-height: 11em;\n  margin: .35em 0 0;\n  overflow: auto;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.nl-two-card {\n  display: grid;\n  gap: 8px;\n  padding: 13px 15px;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n  font-size: 18px;\n}\n.nl-two-card h3 { margin: 0; font-size: 1.18em; }\n.nl-two-card p { margin: 0; }\n.nl-card-description, .nl-card-explanation { color: #526174; font-size: .9em; }\n.nl-card-rules { display: flex; gap: 5px; flex-wrap: wrap; }\n.nl-two-card .nl-paper-button { font-size: .9em; border-color: #c8d7e5; }\n.nl-two-card .nl-paper-button[aria-pressed="true"] { background: #dceaf9; color: #173e70; }\n.nl-card-graph { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }\n.nl-card-row { display: grid; grid-template-columns: 2em minmax(0, 1fr) 3em; gap: 8px; align-items: center; }\n.nl-card-percent { text-align: end; }\n.nl-card-track { display: block; height: .56em; border-radius: 4px; background: #e0e8f0; }\n.nl-card-fill { display: block; height: 100%; border-radius: inherit; background: #346bab; }\n.nl-card-field { display: grid; gap: 3px; font-size: .9em; font-weight: 600; }\n.nl-card-field p { white-space: pre-wrap; font-weight: 400; }\n.nl-card-field textarea {\n  width: 100%;\n  min-width: 0;\n  padding: 3px 6px;\n  border: 1px solid #c8d7e5;\n  border-radius: 4px;\n  background: #fff;\n  color: inherit;\n  font: inherit;\n  font-weight: 400;\n  resize: vertical;\n}\n.nl-card-ask { justify-self: start; }\n.nl-note-figure {\n  display: grid;\n  gap: .55em;\n  margin-block: .7em;\n  padding: .7em .85em;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n}\n.nl-note-figure h3, .nl-note-figure p { margin: 0; }\n.nl-figure-controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: .35em .45em;\n}\n.nl-figure-option {\n  display: flex;\n  align-items: center;\n  gap: .45em;\n  min-width: 0;\n  max-width: 100%;\n}\n.nl-figure-arrow { color: #52719b; }\n.nl-figure-control.nl-paper-button {\n  border-color: #b6c9de;\n  color: #25496d;\n  background: #fff;\n  font-size: .88em;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n.nl-figure-control.nl-paper-button[aria-pressed="true"] {\n  border-color: #759bc9;\n  color: #173e70;\n  background: #dceaf9;\n}\n.nl-figure-detail {\n  padding: .45em .6em;\n  border-radius: 4px;\n  background: #eaf2fa;\n  font-size: .9em;\n}\n.nl-figure-scale { color: #526174; font-size: .8em; }\n.nl-flow-steps {\n  display: grid; gap: .6em; padding: 0 !important; margin: 0 !important; list-style: none !important;\n}\n.nl-flow-step {\n  display: grid; gap: .23em; min-width: 0; padding: .36em .52em .48em;\n  border: 1px solid #d7ddd8; border-radius: 7px; background: #fbfcf9;\n}\n.nl-flow-step.is-current { border-color: #739b90; background: #f0f6f1; }\n.nl-flow-step .nl-flow-step-title { justify-self: start; max-width: 100%; min-height: 0; padding: .2em .56em; }\n.nl-flow-visual {\n  display: grid; gap: .36em;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6em, calc((100% - (var(--nl-flow-groups) - 1) * .36em) / var(--nl-flow-groups)))), 1fr));\n}\n.nl-flow-branch { display: grid; justify-items: center; align-content: start; min-width: 0; position: relative; row-gap: 1.18em; padding: .18em .13em .04em; }\n.nl-flow-inputs { align-self: end; display: flex; justify-content: center; align-items: end; flex-wrap: wrap; gap: .08em .25em; min-width: 0; max-width: 100%; }\n.nl-flow-input, .nl-flow-result { min-width: 0; max-width: 100%; box-sizing: border-box; padding: .06em .4em; border-radius: 4px; overflow-wrap: anywhere; text-align: center; font: 600 .94em/1.32 system-ui, sans-serif; }\n.nl-flow-input { border: 1px solid #acbeb6; background: #fff; color: #29443c; }\n.nl-flow-operator { align-self: center; color: #975136; font-weight: 700; }\n.nl-flow-result { border: 1px solid #28695d; background: #2c6558; color: white; }\n.nl-flow-inputs, .nl-flow-result { position: relative; z-index: 1; }\n.nl-flow-notes summary { cursor: pointer; font-size: .82em; color: #52635d; }\n.nl-flow-notes[hidden] { display: none; }\n.nl-figure-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(1em, 3fr) minmax(0, 1fr);\n  gap: .45em;\n  align-items: center;\n  font-size: .9em;\n}\n.nl-figure-value { text-align: end; }\n.nl-figure-error { color: #a92d39; }\n.nl-figure-canvas {\n  position: absolute;\n  inset: 0;\n  display: block;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n.nl-diagram-surface, .nl-plot-surface { position: relative; min-width: 0; }\n.nl-diagram-surface {\n  display: grid;\n  gap: 1.9em;\n  padding: .22em .55em;\n}\n.nl-diagram-surface[data-side-routes] { padding-inline-end: 1.85em; }\n.nl-diagram-level {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  align-items: stretch;\n  gap: .58em .8em;\n}\n.nl-note-figure .nl-diagram-node {\n  flex: 1 1 8.2em;\n  min-height: 2.55em;\n  max-width: 14.5em;\n  border-radius: 7px;\n}\n.nl-diagram-connections, .nl-figure-caption {\n  color: var(--nl-note-muted, #526174);\n  font-size: .85em;\n}\n.nl-plot-surface { height: clamp(172px, 11em, 285px); }\n.nl-plot-axis, .nl-plot-probe {\n  color: var(--nl-note-muted, #526174);\n  font-size: .88em;\n}\n.nl-plot-axis-x { text-align: center; }\n.nl-plot-legend .nl-plot-series { display: inline-flex; align-items: center; gap: .45em; }\n.nl-plot-key { flex: none; width: .62em; height: .62em; border-radius: 50%; }\n.nl-plot-probe { display: flex; align-items: center; gap: .7em; }\n.nl-plot-probe input { flex: 1; min-width: 0; accent-color: #2b777a; }\n.nl-plot-readout { display: block; font-variant-numeric: tabular-nums; }\n.nl-paper-formula {\n  display: inline-block;\n  max-width: 100%;\n  vertical-align: baseline;\n  border-radius: 3px;\n  cursor: text;\n}\n.nl-paper-formula[data-display="block"] {\n  display: block;\n  margin-block: .35em;\n  overflow: auto;\n}\n.nl-paper[data-mode="edit"] .nl-paper-formula:has(math):hover { background: #edf4fd; }\n.nl-paper-formula:focus-visible {\n  outline: 2px solid var(--nl-paper-blue);\n  outline-offset: 2px;\n}\n.nl-paper-formula-source {\n  display: inline-block;\n  width: min(20em, 100%);\n  min-width: 5em;\n  max-width: 100%;\n  padding: 2px 4px;\n  border: 1px solid #94b3d9;\n  border-radius: 4px;\n  background: #f4f8fd;\n  color: var(--nl-paper-ink);\n  resize: none;\n  vertical-align: middle;\n  font: 15px/1.4 Consolas, monospace;\n}\n.nl-paper-formula[data-display="block"] .nl-paper-formula-source {\n  display: block;\n  width: 100%;\n  resize: vertical;\n}\n.nl-paper-markdown-toggle {\n  display: block;\n  margin: 2px 4px 0 auto;\n  padding: 2px 6px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--nl-paper-blue);\n  font: inherit;\n  cursor: pointer;\n}\n.nl-paper-markdown-toggle:focus-visible, .nl-paper-markdown-toggle:hover { background: #e7f1fe; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-markdown-toggle {\n  visibility: hidden;\n}\n.nl-paper-markdown-source {\n  width: 100%;\n  min-height: 122px;\n  display: block;\n  resize: vertical;\n  padding: 6px 8px;\n  color: var(--nl-paper-ink);\n  background: #f4f8fd;\n  border: 0;\n  outline: 0;\n  font: 16px/1.5 Consolas, monospace;\n}\n.nl-paper-reading-block > .nl-paper-edit {\n  color: #1f242a;\n  font: 23px/1.64 "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;\n}\n.nl-paper-sheet[data-reading] .nl-paper-markdown-toggle {\n  position: absolute;\n  inset: -1.65em 0 auto auto;\n  opacity: 0;\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:is(:hover, :focus-within, .is-selected) .nl-paper-markdown-toggle {\n  opacity: 1;\n}\n.nl-paper-edit.nl-paper-prose {\n  --nl-note-line: #e0e3e7;\n  --nl-note-wash: #f3f5f6;\n  --nl-note-heading: #192026;\n  --nl-note-muted: #555d65;\n  padding-block: 8px;\n}\n.nl-paper-markdown-preview { white-space: normal; }\n.nl-paper-edit.nl-paper-prose > :first-child { margin-block-start: 0; }\n.nl-paper-edit.nl-paper-prose > :last-child { margin-block-end: 0; }\n.nl-paper-edit.nl-paper-prose p { margin-block: 0 .8em; }\n.nl-paper-edit.nl-paper-prose :is(h1, h2, h3, h4, h5, h6) {\n  margin-block: 1.35em .42em;\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  line-height: 1.36;\n}\n.nl-paper-edit.nl-paper-prose h1 { font-size: 1.43em; }\n.nl-paper-edit.nl-paper-prose h2 { font-size: 1.19em; }\n.nl-paper-edit.nl-paper-prose h3 { font-size: 1.04em; }\n.nl-paper-edit.nl-paper-prose h2 + h3 { margin-block-start: .62em; }\n.nl-paper-edit.nl-paper-prose :is(h4, h5, h6) { font-size: .98em; }\n.nl-paper-edit.nl-paper-prose :is(ol, ul) { margin-block: .4em .88em; }\n.nl-paper-edit.nl-paper-prose li + li { margin-block-start: .17em; }\n.nl-paper-edit.nl-paper-prose li::marker { color: var(--nl-note-muted); }\n.nl-paper-edit.nl-paper-prose blockquote {\n  margin: .8em 0 1em;\n  padding: .04em 0 .04em .85em;\n  border-inline-start: 3px solid #c8ced4;\n  color: var(--nl-note-muted);\n}\n.nl-paper-edit.nl-paper-prose blockquote > :last-child { margin-bottom: 0; }\n.nl-paper-edit.nl-paper-prose table {\n  width: 100%;\n  margin-block: .65em 1.15em;\n  font-size: .9em;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.5;\n}\n.nl-paper-edit.nl-paper-prose :is(td, th) {\n  min-width: 0;\n  padding: .48em .52em;\n  border: 0;\n  border-bottom: 1px solid var(--nl-note-line);\n  overflow-wrap: anywhere;\n  vertical-align: top;\n}\n.nl-paper-edit.nl-paper-prose th {\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  overflow-wrap: break-word;\n  text-align: start;\n}\n.nl-paper-edit.nl-paper-prose tr > :first-child { min-width: 5.4em; padding-inline-start: 0; }\n.nl-paper-edit.nl-paper-prose tr > :last-child { padding-inline-end: 0; }\n.nl-paper-edit.nl-paper-prose tbody tr:last-child > td { border-bottom: 0; }\n.nl-paper-edit.nl-paper-prose hr {\n  margin-block: 1.15em;\n  border: 0;\n  border-top: 1px solid var(--nl-note-line);\n}\n.nl-paper-markdown-preview .nl-paper-display-math,\n.nl-paper-reading-block .nl-paper-formula[data-display="block"] {\n  display: block;\n  max-width: 100%;\n  margin-block: .69em .87em;\n  padding-block: .18em;\n  overflow-x: auto;\n  overflow-y: hidden;\n  font-size: min(1em, 20px);\n}\n.nl-paper-markdown-preview :is(.katex-error, .nl-paper-math-delimiter-error) {\n  color: #982e30;\n  text-decoration: underline dotted;\n  text-underline-offset: .15em;\n}\n.nl-paper-prose .nl-note-figure {\n  gap: .65em;\n  margin-block: .85em 1.15em;\n  padding: .78em .84em;\n  border-color: var(--nl-note-line);\n  border-radius: 10px;\n  background: #fff;\n  color: inherit;\n}\n.nl-paper-prose .nl-note-figure :is(h3, p) { margin: 0; }\n.nl-paper-prose .nl-note-figure .nl-figure-control {\n  padding: .3em .58em;\n  border-color: #d9dfe3;\n  color: #414c55;\n  font-weight: 600;\n}\n.nl-paper-prose .nl-note-figure .nl-figure-control[aria-pressed="true"] {\n  border-color: #80aaa9;\n  background: #eaf4f3;\n  color: #205b5d;\n}\n.nl-paper-prose .nl-figure-arrow, .nl-paper-prose .nl-figure-scale { color: var(--nl-note-muted); }\n.nl-paper-prose .nl-figure-detail { background: var(--nl-note-wash); }\n.nl-paper-prose .nl-figure-graph .nl-card-track { background: #e9eeef; }\n.nl-paper-prose .nl-figure-graph .nl-card-fill { background: #327c7e; }\n.nl-paper-prose :not(pre) > code {\n  padding: .03em .28em;\n  border-radius: 4px;\n  background: var(--nl-note-wash);\n  font-size: .89em;\n}\n.nl-paper-edit pre {\n  padding: 5px 7px;\n  background: #eef3f8;\n  white-space: pre-wrap;\n}\n.nl-paper-edit.nl-paper-prose pre {\n  padding: .56em .72em;\n  border-radius: 7px;\n  background: var(--nl-note-wash);\n  font-size: .88em;\n}\n.nl-paper-move, .nl-paper-resize {\n  position: absolute;\n  display: none;\n  color: var(--nl-paper-blue);\n  background: #eff6ff;\n  border: 1px solid #94b3d9;\n  z-index: 4;\n  padding: 0;\n  touch-action: none;\n}\n.nl-paper-move {\n  left: -1px;\n  top: -22px;\n  height: 22px;\n  min-width: 26px;\n  border-radius: 4px 4px 0 0;\n  cursor: grab;\n}\n.nl-paper-resize {\n  right: -3px;\n  bottom: -3px;\n  width: 13px;\n  height: 13px;\n  border-radius: 3px;\n  cursor: nwse-resize;\n}\n.nl-paper-sheet[data-tool="select"] .nl-paper-block:is(.is-selected, :hover, :focus-within) :is(.nl-paper-move, .nl-paper-resize) {\n  display: block;\n}\n.nl-paper-object-image { display: block; width: 100%; object-fit: fill; user-select: none; }\n.nl-paper-file {\n  appearance: none;\n  display: block;\n  max-width: 100%;\n  margin: 4px;\n  padding: 5px 9px;\n  border: 1px solid var(--nl-paper-faint);\n  border-radius: 6px;\n  color: var(--nl-paper-blue);\n  background: #f4f7ff;\n  font: 15px/1.4 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}\n.nl-paper-reference {\n  display: block;\n  width: fit-content;\n  max-width: 100%;\n  margin: 1px 8px 4px;\n  color: #526b84;\n  font: 13px/1.35 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n}\n.nl-paper-reference:is(button) {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  text-align: start;\n  cursor: pointer;\n}\n.nl-paper-live:not(:empty) {\n  margin: 0;\n  padding: 5px 9px;\n  color: var(--ntl-muted, #45617f);\n  background: var(--ntl-rail, #f8fafc);\n  border-top: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n.nl-paper-live:empty { display: none; }\n';
 
@@ -72159,6 +72420,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const listeners = /* @__PURE__ */ new Map();
     const draftQueue = /* @__PURE__ */ new Map();
     const getSessionId = () => ctx.sidebarRight.mounted.getSnapshot();
+    const reader = createFocusReader(document, ctx.sidebarRight.mounted);
     const bridge = createDraftBridge(ctx, { React, document, getSessionId });
     const report = (message) => toast(message?.message ?? String(message), true);
     const needActive = (sessionId) => {
@@ -72185,12 +72447,127 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
       ctx.sidebarRight.openTab("browser", { params: { url: address.href }, preferNewPane: true });
     }
-    function openNotes() {
+    async function openNotes() {
+      if (ctx.layout.panelInfo.getSnapshot().activePanelId) {
+        ctx.layout.selectPanel(null);
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
       if (!getSessionId()) {
         toast(t("\u8BF7\u5148\u6253\u5F00\u4E00\u4E2A DSH \u4F1A\u8BDD\u3002"), true);
         return;
       }
       ctx.sidebarRight.openTab(name);
+    }
+    function focusButton(surface, sessionId) {
+      const control = button2("", () => {
+        try {
+          reader.toggle(surface, sessionId);
+        } catch (cause) {
+          report(cause);
+        }
+      }, { className: "ntl-focus-toggle" });
+      const update = () => {
+        const active2 = reader.get()?.surface === surface;
+        const label3 = t(active2 ? "\u9000\u51FA\u4E13\u6CE8\u6A21\u5F0F" : "\u8FDB\u5165\u4E13\u6CE8\u6A21\u5F0F");
+        control.textContent = label3;
+        control.title = control.ariaLabel = label3;
+        control.setAttribute("aria-pressed", String(active2));
+      };
+      update();
+      const unsubscribe = reader.subscribe(update);
+      return { control, dispose() {
+        unsubscribe();
+        if (reader.get()?.surface === surface) reader.exit();
+      } };
+    }
+    function PdfFocus({ absolutePath, sessionId }) {
+      const owner = React.useRef(null);
+      React.useSyncExternalStore(subscribeLanguage, getLanguage);
+      const active2 = React.useSyncExternalStore(reader.subscribe, reader.get);
+      React.useEffect(() => () => {
+        if (owner.current && reader.get()?.surface === owner.current) reader.exit();
+        owner.current = null;
+      }, [absolutePath, sessionId]);
+      if (!/\.pdf$/i.test(absolutePath)) return null;
+      const pressed = Boolean(active2 && active2.surface === owner.current);
+      const label3 = t(pressed ? "\u9000\u51FA\u4E13\u6CE8\u6A21\u5F0F" : "\u8FDB\u5165\u4E13\u6CE8\u6A21\u5F0F");
+      return h("button", {
+        className: "ntl-focus-toggle",
+        type: "button",
+        title: label3,
+        "aria-label": label3,
+        "aria-pressed": pressed,
+        onClick(event) {
+          owner.current = event.currentTarget.closest("[data-textpreview-state], [data-document-preview]");
+          try {
+            reader.toggle(owner.current, sessionId);
+          } catch (cause) {
+            report(cause);
+          }
+        }
+      }, label3);
+    }
+    function ReadingAnswer({ active: active2, sessionId, useConversation, useSessions }) {
+      const chat = useConversation((state) => state.views.get("chat")?.legacy);
+      const workspace = useSessions((state) => state.byId[sessionId]?.cwd);
+      const question = chat?.nodes.findLast((node2) => node2.kind === "user" || node2.kind === "steering");
+      const watermark = React.useRef(question?.seq ?? -1);
+      const reply = latestReadingAnswer(chat, watermark.current);
+      const target = React.useMemo(() => readingDestination(active2.surface, question), [active2, question?.seq]);
+      const [collapsedQuestion, setCollapsedQuestion] = React.useState(null);
+      const [saved, setSaved] = React.useState(null);
+      const [busy, setBusy] = React.useState(false);
+      const collapsed = reply?.question === collapsedQuestion;
+      const rendered = React.useMemo(() => !collapsed && reply?.text ? renderPaperMarkdown(reply.text) : "", [collapsed, reply?.text]);
+      if (!reply || question.time && question.time < active2.since) return null;
+      const key = sessionId + "/" + reply.key;
+      async function saveReply() {
+        if (busy || !workspace || !target) return;
+        setBusy(true);
+        try {
+          if (!libraries.has(workspace)) libraries.set(workspace, createLibrary(workspace));
+          const library = libraries.get(workspace);
+          await library.load();
+          needActive(sessionId);
+          library.edit((state) => storeReadingAnswer(state, target, reply.text, key), null, true);
+          await library.save();
+          setSaved(key);
+          toast(t("\u5DF2\u5199\u5165\u7B14\u8BB0\u3002"));
+        } catch (cause) {
+          report(cause);
+        } finally {
+          setBusy(false);
+        }
+      }
+      return h(
+        "section",
+        { className: "ntl-reading-answer", "aria-label": t("\u672C\u6B21\u56DE\u7B54") },
+        h(
+          "header",
+          {},
+          h("strong", {}, t("\u672C\u6B21\u56DE\u7B54")),
+          h("button", {
+            type: "button",
+            "aria-expanded": !collapsed,
+            onClick: () => setCollapsedQuestion(collapsed ? null : reply.question)
+          }, t(collapsed ? "\u5C55\u5F00" : "\u6536\u8D77"))
+        ),
+        !collapsed && h("div", { className: "nl-paper-prose ntl-answer-text", dangerouslySetInnerHTML: { __html: rendered } }),
+        !collapsed && h(
+          "footer",
+          {},
+          h("button", {
+            type: "button",
+            disabled: busy || !workspace || !reply.complete || saved === key || !target,
+            onClick: saveReply
+          }, t(saved === key ? "\u5DF2\u5199\u5165\u7B14\u8BB0" : "\u5199\u5165\u7B14\u8BB0")),
+          h("button", { type: "button", onClick: () => active2.seat.querySelector("[data-composer-input]")?.focus() }, t("\u8FFD\u95EE"))
+        )
+      );
+    }
+    function AnswerDock(props) {
+      const active2 = React.useSyncExternalStore(reader.subscribe, reader.get);
+      return active2?.sessionId === props.sessionId ? h(ReadingAnswer, { ...props, active: active2, key: active2.since }) : null;
     }
     function queueDraft(materials, sessionId) {
       needActive(sessionId);
@@ -72234,7 +72611,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         const clips = choice.filter((item) => item.kind !== "text" || item.text.trim());
         if (!clips.length) throw new Error(t("\u8BF7\u4FDD\u7559\u4E00\u9879\u6587\u5B57\u6216\u56FE\u7247\u3002"));
         setPending(sessionId, [...pending.get(sessionId) ?? [], ...clips]);
-        openNotes();
+        await openNotes();
       } catch (cause) {
         report(cause);
       }
@@ -72248,7 +72625,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       React.useEffect(() => {
         if (!container.current || !workspace) return void 0;
         if (!libraries.has(workspace)) libraries.set(workspace, createLibrary(workspace));
+        const focus = focusButton(container.current, sessionId);
         const unmount = mountNotebook(container.current, {
+          focusControl: focus.control,
           library: libraries.get(workspace),
           preview: (materials, action) => useMaterials(materials, action, sessionId),
           startupPageId: lastPage.current?.sessionId === sessionId && lastPage.current.workspace === workspace ? lastPage.current.pageId : void 0,
@@ -72269,6 +72648,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         });
         const unobserve = previewViewport.observe(sessionId, container.current);
         return () => {
+          focus.dispose();
           unobserve();
           unmount();
         };
@@ -72276,7 +72656,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       return h("div", { className: "ntl-host", ref: container }, workspace ? null : t("\u8BF7\u5148\u6253\u5F00 DSH \u5DE5\u4F5C\u533A\u3002"));
     }
     ctx.effect(() => {
-      const styles2 = element2("style", { "data-dsh-note-to-learn": "" }, client_default, paper_default);
+      const styles2 = element2("style", { "data-dsh-note-to-learn": "" }, client_default, paper_default, focus_reading_default);
       document.head.append(styles2);
       const stopPreviews = connectNotePreviews(document, ctx.sidebarRight.mounted, paper_default, previewViewport);
       const dispose = installCapture({
@@ -72291,6 +72671,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         reportError: report
       });
       return () => {
+        reader.dispose();
         stopPreviews();
         dispose();
         bridge.dispose();
@@ -72301,26 +72682,33 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       id: name,
       kind: name,
       title: () => t("\u5B66\u4E60\u7B14\u8BB0"),
-      guide: [{ id: name, order: 40, title: () => t("\u5B66\u4E60\u7B14\u8BB0") }]
+      guide: []
     }));
     ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({ name: "sidebar.right.pane.tab", key: name }, Tab));
-    function Launcher() {
+    ctx.slots.inject("sidebar.right.tab.document.actions", () => ctx.slots.register({ name: "sidebar.right.tab.document.actions", id: name }, PdfFocus));
+    ctx.slots.inject("conversation.input.dock", () => ctx.slots.register({ name: "conversation.input.dock", id: name }, AnswerDock));
+    function Launcher({ children, wide }) {
       React.useSyncExternalStore(subscribeLanguage, getLanguage);
-      return h("button", { className: "ntl-launch", type: "button", onClick: () => {
-        try {
-          openNotes();
-        } catch (cause) {
-          report(cause);
-        }
-      } }, t("\u5B66\u4E60\u7B14\u8BB0"));
+      return h(React.Fragment, null, children, h(
+        "button",
+        {
+          className: "ntl-launch",
+          type: "button",
+          "aria-label": t("\u5B66\u4E60\u7B14\u8BB0"),
+          title: t("\u5B66\u4E60\u7B14\u8BB0"),
+          onClick: () => openNotes().catch(report)
+        },
+        h("span", { className: "ntl-launch-book", "aria-hidden": true }),
+        wide && h("span", {}, t("\u5B66\u4E60\u7B14\u8BB0"))
+      ));
     }
-    ctx.slots.inject("sidebar.footer.action", () => ctx.slots.register({ name: "sidebar.footer.action", id: name, order: 48, label: () => t("\u5B66\u4E60\u7B14\u8BB0") }, Launcher));
+    ctx.slots.inject("sidebar.session.action", () => ctx.slots.register({ name: "sidebar.session.action", id: name, order: 48 }, Launcher));
   }
   window.__ModuleLoader__.load({
     id: name,
     factory(require2) {
       const React = require2("react");
-      return { name, inject: ["slots", "sidebarRight", "sidebarRightTabs"], apply: (ctx) => mountPlugin(ctx, React) };
+      return { name, inject: ["slots", "layout", "sidebarRight", "sidebarRightTabs"], apply: (ctx) => mountPlugin(ctx, React) };
     }
   });
 })();
