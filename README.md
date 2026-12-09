@@ -48,6 +48,8 @@ dsh plugin --profile desktop add dsh-note-to-learn@latest
 
 ## 本地笔记
 
+**平板联动（可选）**。在 **页面操作 → 连接 PadNote** 为当前会话开启桌面端接收。平板选中的笔记可经支持 DSH 的 PadNote 电脑连接助手进入可编辑草稿，文字和 PNG 按原任务返回。真机扫码需要 PadNote 客户端和连接助手接入 DSH 实例类型。[对接说明](docs/padnote.md)
+
 普通单栏笔记随侧栏宽度重新换行。目录、套索、选区提问和编辑共用一行工具栏，翻页和适宽在页脚。长公式可以在公式内横向滚动，PDF 和手写页按原纸面坐标缩放。
 
 Agent 使用 `note_read` 的 `preview: true` 可以按当前阅读栏宽检查公式和图。结果里的 `viewportWidth` 是阅读栏宽，`renderedWidth` 是渲染图的宽度。`viewportSource` 表明宽度取自当前笔记、同一会话上次打开的笔记、侧栏或 420 像素的默认值。预览使用 DSH 的公式字号。
