@@ -2,3 +2,4 @@ node_modules/
 /dist/*
 !/dist/client.js
 *.tgz
+__pycache__/

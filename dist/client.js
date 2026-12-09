@@ -4258,6 +4258,28 @@
 
   // lib/messages.en.js
   var messages_en_default = {
+    "\u8FDE\u63A5 PadNote": "Connect PadNote",
+    "PadNote \u8FDE\u63A5\u5931\u8D25\u3002": "Could not connect PadNote.",
+    "\u5DE5\u4F5C\u533A\uFF1A{0}": "Workspace: {0}",
+    "\u5F00\u542F\u540E\uFF0C\u652F\u6301 DSH \u7684 PadNote \u7535\u8111\u8FDE\u63A5\u52A9\u624B\u53EF\u5C06\u5DF2\u914D\u5BF9\u5E73\u677F\u7684\u4EFB\u52A1\u653E\u5165\u6B64\u4F1A\u8BDD\u7684\u7A7A\u8349\u7A3F\u3002\u7531\u4F60\u70B9\u51FB\u53D1\u9001\u3002": "Allow a DSH-compatible PadNote Connection Assistant to place tasks from a paired tablet in this conversation\u2019s empty draft. You choose when to send.",
+    "\u5728\u540C\u4E00 Wi\u2011Fi \u7684 PadNote \u7535\u8111\u8FDE\u63A5\u52A9\u624B\u91CC\u9009\u62E9\u6B64\u5DE5\u4F5C\u533A\uFF0C\u626B\u7801\u5E76\u6279\u51C6\u8BBE\u5907\u3002": "In PadNote Connection Assistant, choose this workspace, scan the code on the same Wi-Fi, and approve the device.",
+    "\u6253\u5F00\u672C\u673A\u8FDE\u63A5\u52A9\u624B": "Open local Connection Assistant",
+    "\u4E3A\u6B64\u4F1A\u8BDD\u5F00\u542F": "Enable for this conversation",
+    "\u5173\u95ED\u6B64\u8FDE\u63A5": "Disconnect",
+    "\u64A4\u9500\u8BBE\u5907": "Revoke device",
+    "\u53D6\u6D88\u4EFB\u52A1": "Cancel task",
+    "\u5237\u65B0": "Refresh",
+    "\u653E\u5165\u7A7A\u8349\u7A3F": "Place in empty draft",
+    "\u7B49\u5F85\u8349\u7A3F": "Waiting for a draft",
+    "\u7B49\u5F85\u4F60\u53D1\u9001": "Waiting for you to send",
+    "DSH \u6B63\u5728\u5904\u7406": "Running in DSH",
+    "\u7ED3\u679C\u5DF2\u53EF\u9886\u53D6": "Result available",
+    "\u672A\u80FD\u4EA4\u4ED8": "Delivery failed",
+    "\u56DE\u7B54\u5DF2\u8FD4\u56DE\uFF0C\u56FE\u7247\u672A\u4EA4\u4ED8": "Answer ready, image missing",
+    "\u8BF7\u7B49\u5F85\u5F53\u524D\u56DE\u7B54\u5B8C\u6210\u3002": "Wait for the current answer to finish.",
+    "\u5DF2\u53D6\u6D88": "Canceled",
+    "\u5DF2\u6709\u5DE5\u4F5C\u533A\u5F00\u542F\u4E86 PadNote\u3002": "Another workspace is using this PadNote connection.",
+    "\u8BF7\u5148\u5728\u8FD9\u4E2A\u5DE5\u4F5C\u533A\u6253\u5F00\u4E00\u4E2A DSH \u4F1A\u8BDD\u3002": "Open a DSH conversation in this workspace first.",
     "\u8FDB\u5165\u4E13\u6CE8\u6A21\u5F0F": "Enter focus mode",
     "\u9000\u51FA\u4E13\u6CE8\u6A21\u5F0F": "Exit focus mode",
     "\u672C\u6B21\u56DE\u7B54": "Current answer",
@@ -19960,6 +19982,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const attachmentIds = props.useInput((state) => state.attachmentIds);
       const draftRev = props.useInput((state) => state.draftRev);
       const phase = props.useInput((state) => state.phase);
+      const hasDraft = props.useInput((state) => Boolean(state.draft?.length || state.quotes?.length || state.occurrences?.length));
       const canUpload = props.useAccess("fileUploads/upload");
       const removed = props.useSession((state) => state.removed);
       const { sessionId, inputActions } = props;
@@ -19976,10 +19999,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         };
       }, [binding, sessionId]);
       React.useLayoutEffect(() => {
-        Object.assign(binding, { inputActions, attachmentIds, canUpload, removed, draftRev, phase });
+        Object.assign(binding, { inputActions, attachmentIds, canUpload, removed, draftRev, phase, hasDraft });
         for (const observe of pending) observe();
         if (suggestion?.binding === binding) refreshSuggestion();
-      }, [binding, inputActions, attachmentIds, canUpload, removed, draftRev, phase]);
+      }, [binding, inputActions, attachmentIds, canUpload, removed, draftRev, phase, hasDraft]);
       return React.createElement("span", { ref: marker, hidden: true, "aria-hidden": "true" });
     }
     const off = ctx.slots.inject(OVERLAY_SLOT, () => ctx.slots.register({
@@ -20164,7 +20187,25 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       for (const observe of pending) observe();
       bindings.clear();
     }
-    return { add, suggest, clearSuggestion, dispose };
+    function emptyPadNoteDraft(sessionId) {
+      let binding;
+      try {
+        binding = getBinding(sessionId);
+      } catch {
+        return;
+      }
+      const editor = composerEditor(binding);
+      if (!editor || !canFocusComposer(document2, editor) || binding.phase !== "plain" || binding.hasDraft || binding.attachmentIds?.length || editor.textContent.trim() || editor.querySelector('[contenteditable="false"],img') || editor.closest("[data-composer-card]")?.querySelector("[data-draft-quote]")) return;
+      const span = binding.inputActions.captureInsertion();
+      if (span?.start === 0 && span.end === 0) return { binding, span };
+    }
+    function placePadNoteDraft(text3, sessionId) {
+      const empty = emptyPadNoteDraft(sessionId);
+      if (!empty) return false;
+      clearSuggestion(sessionId);
+      return empty.binding.inputActions.insertText(text3, empty.span);
+    }
+    return { add, suggest, clearSuggestion, dispose, canPlacePadNoteDraft: (id2) => Boolean(emptyPadNoteDraft(id2)), placePadNoteDraft };
   }
   function pdfResourceAddress(sessionId, path2) {
     const encode3 = (segment) => encodeURIComponent(segment).replaceAll("%3A", ":");
@@ -20208,6 +20249,272 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       timer = view.setTimeout(() => stop(t("PDF \u5DF2\u53D1\u8D77\u6253\u5F00\uFF0C\u4F46\u672A\u80FD\u5B9A\u4F4D\u5230\u8BB0\u5F55\u7684\u9875\u7801\u3002")), 5e3);
       findPage();
     });
+  }
+
+  // lib/note-ui.js
+  function element2(tag, options = {}, ...children) {
+    const node2 = document.createElement(tag);
+    for (const [key, value] of Object.entries(options)) {
+      if (value == null) continue;
+      if (key === "className" || key === "textContent" || key === "value" || key === "checked" || key === "disabled") node2[key] = value;
+      else node2.setAttribute(key, value);
+    }
+    node2.append(...children.filter((child) => child != null));
+    return node2;
+  }
+  function button2(text3, action, options = {}) {
+    const node2 = element2("button", { type: "button", ...options }, text3);
+    node2.addEventListener("click", action);
+    return node2;
+  }
+  function pickFile(accept, multiple = false) {
+    return new Promise((resolve) => {
+      const input = element2("input", { type: "file", accept });
+      input.multiple = multiple;
+      input.hidden = true;
+      const finish = (files) => {
+        input.remove();
+        resolve(files);
+      };
+      input.addEventListener("change", () => finish(Array.from(input.files)), { once: true });
+      input.addEventListener("cancel", () => finish([]), { once: true });
+      document.body.append(input);
+      input.click();
+    });
+  }
+  function openDialog(title, render3) {
+    return new Promise((resolve) => {
+      const dialog = element2("dialog", { className: "ntl-dialog", "aria-label": title });
+      const body = element2("div", { className: "ntl-dialog-content" });
+      const actions = element2("div", { className: "ntl-dialog-actions" });
+      let value;
+      const leave = (result) => {
+        value = result;
+        dialog.close();
+      };
+      dialog.addEventListener("close", () => {
+        dialog.remove();
+        resolve(value);
+      }, { once: true });
+      dialog.append(element2("h2", {}, title), body, actions);
+      render3({ body, actions, leave });
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  }
+  function inputDialog(title, label3, initial = "") {
+    return openDialog(title, ({ body, actions, leave }) => {
+      const input = element2("input", { type: "text", value: initial, maxlength: 160, autofocus: "" });
+      const form = element2("form", {}, element2("label", {}, label3, input));
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (input.value.trim()) leave(input.value.trim());
+      });
+      body.append(form);
+      actions.append(button2(t("\u53D6\u6D88"), () => leave()), button2(t("\u786E\u5B9A"), () => form.requestSubmit(), { className: "ntl-primary" }));
+    });
+  }
+  function chooseDialog(title, label3, options) {
+    return openDialog(title, ({ body, actions, leave }) => {
+      const select = element2("select", { autofocus: "" }, ...options.map(([id2, text3]) => element2("option", { value: id2 }, text3)));
+      body.append(element2("label", {}, label3, select));
+      actions.append(button2(t("\u53D6\u6D88"), () => leave()), button2(t("\u786E\u5B9A"), () => leave(select.value), { className: "ntl-primary" }));
+    });
+  }
+  function confirmDialog(title, description, confirmText) {
+    return openDialog(title, ({ body, actions, leave }) => {
+      body.append(element2("p", {}, description));
+      actions.append(button2(t("\u53D6\u6D88"), () => leave(false)), button2(confirmText, () => leave(true), { className: "ntl-primary" }));
+    });
+  }
+  function toast(message, isError = false) {
+    const item = element2("div", { className: `ntl-toast${isError ? " ntl-toast-error" : ""}`, role: isError ? "alert" : "status" }, message);
+    document.body.append(item);
+    setTimeout(() => item.remove(), 5e3);
+  }
+
+  // lib/padnote-client.js
+  var api = "/api/dsh-note-to-learn/padnote?";
+  var phases = {
+    queued: "\u7B49\u5F85\u8349\u7A3F",
+    draft: "\u7B49\u5F85\u4F60\u53D1\u9001",
+    running: "DSH \u6B63\u5728\u5904\u7406",
+    completed: "\u7ED3\u679C\u5DF2\u53EF\u9886\u53D6",
+    failed: "\u672A\u80FD\u4EA4\u4ED8",
+    canceled: "\u5DF2\u53D6\u6D88"
+  };
+  function createPadNoteControls(bridge, mounted) {
+    let active2, disposed = false;
+    function request(target, action, id2, keepalive = false) {
+      return fetch(api + new URLSearchParams({ workspace: target.workspace }), {
+        method: "POST",
+        credentials: "same-origin",
+        keepalive,
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action, session: target.session, owner: target.owner, id: id2 })
+      }).then(async (r) => {
+        const value = await r.json();
+        if (!r.ok) throw Error(t(value.error || "PadNote \u8FDE\u63A5\u5931\u8D25\u3002"));
+        return value;
+      });
+    }
+    function close2(target = active2) {
+      if (!target || target !== active2) return;
+      active2 = void 0;
+      clearInterval(target.timer);
+      target.off?.();
+      window.removeEventListener("pagehide", target.onHide);
+      return request(target, "close", void 0, true).catch(() => {
+      });
+    }
+    async function receive(target) {
+      if (active2 !== target || target.busy) return;
+      if (mounted.getSnapshot() !== target.session) {
+        await close2(target);
+        return;
+      }
+      target.busy = true;
+      try {
+        const state = await request(target, "status");
+        if (active2 !== target) return;
+        if (!state.enabled) {
+          await close2(target);
+          return;
+        }
+        target.state = state;
+        if (state.conversationBusy || state.tasks.some((task) => task.status === "running")) return;
+        const next = state.tasks.find((task) => task.status === "draft") ?? state.tasks.findLast((task) => task.status === "queued");
+        if (!next || target.presented.has(next.id) || !bridge.canPlacePadNoteDraft(target.session)) return;
+        const { text: text3 } = await request(target, "draft", next.id);
+        if (active2 === target && bridge.placePadNoteDraft(text3, target.session)) target.presented.add(next.id);
+      } catch (err2) {
+        if (active2 === target && target.lastError !== err2.message) {
+          target.lastError = err2.message;
+          toast(err2.message, true);
+        }
+      } finally {
+        target.busy = false;
+      }
+    }
+    async function enable(target) {
+      target.state = await request(target, "enable");
+      if (disposed || mounted.getSnapshot() !== target.session) {
+        await request(target, "close");
+        return;
+      }
+      active2 = target;
+      target.off = mounted.subscribe(() => {
+        if (mounted.getSnapshot() !== target.session) close2(target);
+      });
+      target.onHide = () => close2(target);
+      window.addEventListener("pagehide", target.onHide);
+      target.timer = setInterval(() => receive(target), 2500);
+    }
+    async function show(workspace, session) {
+      const target = active2 ?? { workspace, session, owner: crypto.randomUUID(), presented: /* @__PURE__ */ new Set() };
+      if (target.session !== session || target.workspace !== workspace) throw Error(t("\u5DF2\u6709\u5DE5\u4F5C\u533A\u5F00\u542F\u4E86 PadNote\u3002"));
+      if (active2 === target) target.state = await request(target, "status");
+      return openDialog(t("\u8FDE\u63A5 PadNote"), ({ body, actions, leave }) => {
+        let pending = false;
+        function act(name2, work) {
+          return button2(t(name2), async () => {
+            if (pending) return;
+            pending = true;
+            try {
+              await work();
+            } catch (err2) {
+              toast(err2.message, true);
+            } finally {
+              pending = false;
+            }
+          });
+        }
+        function draw() {
+          body.replaceChildren(element2("p", {}, t("\u5DE5\u4F5C\u533A\uFF1A{0}", workspace)));
+          actions.replaceChildren();
+          if (active2 !== target) {
+            body.append(
+              element2(
+                "p",
+                {},
+                t("\u5F00\u542F\u540E\uFF0C\u652F\u6301 DSH \u7684 PadNote \u7535\u8111\u8FDE\u63A5\u52A9\u624B\u53EF\u5C06\u5DF2\u914D\u5BF9\u5E73\u677F\u7684\u4EFB\u52A1\u653E\u5165\u6B64\u4F1A\u8BDD\u7684\u7A7A\u8349\u7A3F\u3002\u7531\u4F60\u70B9\u51FB\u53D1\u9001\u3002")
+              )
+            );
+            actions.append(
+              act("\u4E3A\u6B64\u4F1A\u8BDD\u5F00\u542F", async () => {
+                await enable(target);
+                if (active2 === target) draw();
+                else leave();
+              })
+            );
+          } else {
+            body.append(
+              element2("p", {}, t("\u5728\u540C\u4E00 Wi\u2011Fi \u7684 PadNote \u7535\u8111\u8FDE\u63A5\u52A9\u624B\u91CC\u9009\u62E9\u6B64\u5DE5\u4F5C\u533A\uFF0C\u626B\u7801\u5E76\u6279\u51C6\u8BBE\u5907\u3002")),
+              element2(
+                "a",
+                { href: "http://127.0.0.1:8766/", target: "_blank", rel: "noopener noreferrer" },
+                t("\u6253\u5F00\u672C\u673A\u8FDE\u63A5\u52A9\u624B")
+              )
+            );
+            for (const device of target.state.devices)
+              body.append(
+                element2(
+                  "div",
+                  { className: "ntl-dialog-row" },
+                  element2("span", {}, device.name),
+                  act("\u64A4\u9500\u8BBE\u5907", async () => {
+                    target.state = await request(target, "revoke", device.id);
+                    draw();
+                  })
+                )
+              );
+            for (const task of target.state.tasks) {
+              const phase = task.status === "completed" && task.error ? "\u56DE\u7B54\u5DF2\u8FD4\u56DE\uFF0C\u56FE\u7247\u672A\u4EA4\u4ED8" : phases[task.status];
+              const row = element2(
+                "div",
+                { className: "ntl-dialog-row" },
+                element2("span", {}, task.title + " \xB7 " + t(phase ?? task.status))
+              );
+              if (task.status === "draft" || task.status === "queued")
+                row.append(
+                  act("\u53D6\u6D88\u4EFB\u52A1", async () => {
+                    target.state = await request(target, "cancel", task.id);
+                    draw();
+                  })
+                );
+              if (task.status === "draft")
+                row.append(
+                  act("\u653E\u5165\u7A7A\u8349\u7A3F", () => {
+                    target.presented.delete(task.id);
+                    leave();
+                    setTimeout(() => receive(target), 0);
+                  })
+                );
+              body.append(row);
+            }
+            actions.append(
+              act("\u5237\u65B0", async () => {
+                target.state = await request(target, "status");
+                draw();
+              }),
+              act("\u5173\u95ED\u6B64\u8FDE\u63A5", async () => {
+                await close2(target);
+                leave();
+              })
+            );
+          }
+          actions.append(button2(t("\u5173\u95ED"), () => leave()));
+        }
+        draw();
+      });
+    }
+    return {
+      show,
+      dispose() {
+        disposed = true;
+        close2();
+      }
+    };
   }
 
   // lib/library-client.js
@@ -62487,88 +62794,6 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     return new Blob([await document2.save()], { type: "application/pdf" });
   }
 
-  // lib/note-ui.js
-  function element2(tag, options = {}, ...children) {
-    const node2 = document.createElement(tag);
-    for (const [key, value] of Object.entries(options)) {
-      if (value == null) continue;
-      if (key === "className" || key === "textContent" || key === "value" || key === "checked" || key === "disabled") node2[key] = value;
-      else node2.setAttribute(key, value);
-    }
-    node2.append(...children.filter((child) => child != null));
-    return node2;
-  }
-  function button2(text3, action, options = {}) {
-    const node2 = element2("button", { type: "button", ...options }, text3);
-    node2.addEventListener("click", action);
-    return node2;
-  }
-  function pickFile(accept, multiple = false) {
-    return new Promise((resolve) => {
-      const input = element2("input", { type: "file", accept });
-      input.multiple = multiple;
-      input.hidden = true;
-      const finish = (files) => {
-        input.remove();
-        resolve(files);
-      };
-      input.addEventListener("change", () => finish(Array.from(input.files)), { once: true });
-      input.addEventListener("cancel", () => finish([]), { once: true });
-      document.body.append(input);
-      input.click();
-    });
-  }
-  function openDialog(title, render3) {
-    return new Promise((resolve) => {
-      const dialog = element2("dialog", { className: "ntl-dialog", "aria-label": title });
-      const body = element2("div", { className: "ntl-dialog-content" });
-      const actions = element2("div", { className: "ntl-dialog-actions" });
-      let value;
-      const leave = (result) => {
-        value = result;
-        dialog.close();
-      };
-      dialog.addEventListener("close", () => {
-        dialog.remove();
-        resolve(value);
-      }, { once: true });
-      dialog.append(element2("h2", {}, title), body, actions);
-      render3({ body, actions, leave });
-      document.body.append(dialog);
-      dialog.showModal();
-    });
-  }
-  function inputDialog(title, label3, initial = "") {
-    return openDialog(title, ({ body, actions, leave }) => {
-      const input = element2("input", { type: "text", value: initial, maxlength: 160, autofocus: "" });
-      const form = element2("form", {}, element2("label", {}, label3, input));
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (input.value.trim()) leave(input.value.trim());
-      });
-      body.append(form);
-      actions.append(button2(t("\u53D6\u6D88"), () => leave()), button2(t("\u786E\u5B9A"), () => form.requestSubmit(), { className: "ntl-primary" }));
-    });
-  }
-  function chooseDialog(title, label3, options) {
-    return openDialog(title, ({ body, actions, leave }) => {
-      const select = element2("select", { autofocus: "" }, ...options.map(([id2, text3]) => element2("option", { value: id2 }, text3)));
-      body.append(element2("label", {}, label3, select));
-      actions.append(button2(t("\u53D6\u6D88"), () => leave()), button2(t("\u786E\u5B9A"), () => leave(select.value), { className: "ntl-primary" }));
-    });
-  }
-  function confirmDialog(title, description, confirmText) {
-    return openDialog(title, ({ body, actions, leave }) => {
-      body.append(element2("p", {}, description));
-      actions.append(button2(t("\u53D6\u6D88"), () => leave(false)), button2(confirmText, () => leave(true), { className: "ntl-primary" }));
-    });
-  }
-  function toast(message, isError = false) {
-    const item = element2("div", { className: `ntl-toast${isError ? " ntl-toast-error" : ""}`, role: isError ? "alert" : "status" }, message);
-    document.body.append(item);
-    setTimeout(() => item.remove(), 5e3);
-  }
-
   // node_modules/mdurl/index.mjs
   var mdurl_exports = {};
   __export(mdurl_exports, {
@@ -71232,7 +71457,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     yield* visit(null, 0);
   }
-  function mountNotebook(root, { library, preview, getPending, setPending, openSource, openWeb, subscribePending, startupPageId, onPageChange, focusControl }) {
+  function mountNotebook(root, { library, preview, getPending, setPending, openSource, openWeb, subscribePending, startupPageId, onPageChange, focusControl, openPadNote }) {
     root.classList.add("ntl-notebook");
     const view = root.ownerDocument.defaultView;
     const lifetime = new view.AbortController();
@@ -71968,6 +72193,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           const url = await inputDialog(t("\u6253\u5F00\u7F51\u9875"), t("\u7F51\u9875\u5730\u5740"));
           if (url) openWeb(url);
         }],
+        ...openPadNote ? [[t("\u8FDE\u63A5 PadNote"), openPadNote]] : [],
         [t("\u5BFC\u5165 PDF \u6216 Markdown"), async () => {
           const [file] = await pickFile(".pdf,.md,.markdown,application/pdf,text/markdown");
           await importContent(file);
@@ -72422,6 +72648,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const getSessionId = () => ctx.sidebarRight.mounted.getSnapshot();
     const reader = createFocusReader(document, ctx.sidebarRight.mounted);
     const bridge = createDraftBridge(ctx, { React, document, getSessionId });
+    const padnote = createPadNoteControls(bridge, ctx.sidebarRight.mounted);
     const report = (message) => toast(message?.message ?? String(message), true);
     const needActive = (sessionId) => {
       if (!sessionId || getSessionId() !== sessionId) throw new Error(t("\u5F53\u524D\u4F1A\u8BDD\u5DF2\u5207\u6362\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u6750\u6599\u3002"));
@@ -72641,6 +72868,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
             needActive(sessionId);
             openWeb(url);
           },
+          openPadNote() {
+            needActive(sessionId);
+            return padnote.show(workspace, sessionId);
+          },
           openSource(source) {
             needActive(sessionId);
             return source.path ? openPdfSource(ctx.sidebarRight, document, sessionId, source) : openWeb(source.url);
@@ -72671,6 +72902,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         reportError: report
       });
       return () => {
+        padnote.dispose();
         reader.dispose();
         stopPreviews();
         dispose();
