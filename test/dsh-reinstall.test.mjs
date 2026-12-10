@@ -1,11 +1,69 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import test from 'node:test'
+import { transform } from 'esbuild'
 import * as notesPlugin from '../lib/index.js'
 
 const runtime = process.env.DSH_NOTE_TEST_RUNTIME
+
+test('official DSH alpha.2 Agent.followup queues and claims native nextTurn without a model call', { skip: !runtime }, async t => {
+  const require = createRequire(resolve(runtime, 'package.json'))
+  assert.equal(require('@deepseek-ai/dsh-agent-loop/package.json').version, '0.2.3-alpha.2')
+  const { Context } = await import(pathToFileURL(require.resolve('@deepseek-ai/cordis')).href)
+  const agentLoopSource = resolve(runtime, 'node_modules/@deepseek-ai/dsh-agent-loop/src')
+  const copiedSource = await mkdtemp(resolve(runtime, 'padnote-host-api-test-'))
+  t.after(() => rm(copiedSource, { recursive: true, force: true }))
+  for (const file of ['agent', 'inbox', 'runtime-context', 'assistant-stream']) {
+    const source = await readFile(resolve(agentLoopSource, file + '.ts'), 'utf8')
+    const { code } = await transform(source, { loader: 'ts', format: 'esm', target: 'node24' })
+    await writeFile(resolve(copiedSource, file + '.mjs'), code.replaceAll(/\.ts(?=["'])/g, '.mjs'))
+  }
+  const { ReactLoopAgent } = await import(pathToFileURL(resolve(copiedSource, 'agent.mjs')).href)
+  const { inboxProjectionDefinition } = await import(pathToFileURL(resolve(copiedSource, 'inbox.mjs')).href)
+  const { createUserMessage } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-llm')).href)
+  const ctx = new Context()
+  t.after(() => ctx.fiber.dispose())
+  let inboxState = inboxProjectionDefinition.init()
+  const events = []
+  const session = {
+    id: 'padnote-native-queue-test',
+    header: { cwd: '/tmp' },
+    surface: { contentGeneration: 0, nodes: [] },
+    snapshotEvents: () => events,
+    append(type, data) {
+      const event = { type, seq: events.length, data }
+      events.push(event)
+      inboxState = inboxProjectionDefinition.apply(inboxState, event)
+      ctx.emit('session/event', this, event)
+      return event
+    },
+  }
+  const lifetime = new AbortController()
+  lifetime.abort(new Error('Test only: suppress the turn driver and all model calls'))
+  const agent = new ReactLoopAgent(
+    ctx,
+    session.id,
+    {},
+    session,
+    { modelSelection: () => ({ pending: null, lastUsed: null }), inbox: () => inboxState },
+    0,
+    lifetime.signal,
+  )
+  const message = createUserMessage({
+    content: [{ type: 'text', text: '[PadNote task 00000000-0000-4000-8000-000000000000]\nOffline host API check' }],
+    source: { kind: 'user' },
+  })
+  agent.followup(message)
+  assert.deepEqual(agent.inbox.nextTurn, [message])
+  assert.deepEqual(agent.inbox.nextStep, [])
+  assert.deepEqual(agent.inbox.claim('next-turn', 1), [message])
+  assert.deepEqual(agent.inbox.nextTurn, [])
+  assert.ok(events.some(event => event.type === 'agent/inbox/spliced' && event.data.inserted[0]?.id === message.id))
+})
 
 test('DSH alpha.2 admits all note tool schemas after the bundle reloads', { skip: !runtime }, async t => {
   const require = createRequire(resolve(runtime, 'package.json'))
