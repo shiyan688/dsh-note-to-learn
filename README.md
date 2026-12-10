@@ -8,6 +8,10 @@
 
 ## 在 Windows 安装
 
+### 连接 PadNote 平板
+
+Windows x64 的 [PadNote 实验版插件](https://github.com/shiyan688/padnote/releases/tag/v0.18.0-beta.47)支持在 DSH 内扫码配对。可以批准这台平板直接向当前会话发实验，完成后在原笔记查看结论和图。[使用说明](docs/padnote.md)
+
 ### 从 GitHub 安装 v0.1.11
 
 插件面向官方 DSH Desktop 0.2.2 候选版本。先启动一次 Desktop 初始化配置，再在插件管理中添加下载的安装包。[下载 v0.1.11 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.1.11/dsh-note-to-learn-0.1.11.tgz)
@@ -48,7 +52,7 @@ dsh plugin --profile desktop add dsh-note-to-learn@latest
 
 ## 本地笔记
 
-**平板联动（可选）**。在 **页面操作 → 连接 PadNote** 为当前会话开启桌面端接收。平板选中的笔记可经支持 DSH 的 PadNote 电脑连接助手进入可编辑草稿，文字和 PNG 按原任务返回。真机扫码需要 PadNote 客户端和连接助手接入 DSH 实例类型。[对接说明](docs/padnote.md)
+**平板联动（可选）**。在 **页面操作 → 连接 PadNote** 为当前会话开启接收。Windows x64 的实验版插件可直接为平板配对。你可以让任务进入草稿，或批准这台设备直接发起实验。DSH 按工作区的原有设置处理工具权限。文字和 PNG 按原任务返回。[对接说明](docs/padnote.md)
 
 普通单栏笔记随侧栏宽度重新换行。目录、套索、选区提问和编辑共用一行工具栏，翻页和适宽在页脚。长公式可以在公式内横向滚动，PDF 和手写页按原纸面坐标缩放。
 

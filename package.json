@@ -1,6 +1,6 @@
 {
   "name": "dsh-note-to-learn",
-  "version": "0.1.11",
+  "version": "0.1.12-padnote.47",
   "description": "Capture web and PDF excerpts, ask AI about selections, and save replies in editable DeepSeek Harness notes.",
   "repository": {
     "type": "git",
@@ -26,6 +26,8 @@
     "lib/note-previews.js",
     "lib/padnote-provider.js",
     "lib/padnote-tasks.js",
+    "lib/padnote-lan.js",
+    "integrations/padnote/bridge-win32-x64",
     "integrations/padnote/dsh_provider.py",
     "docs/padnote.md",
     "lib/note-components.js",

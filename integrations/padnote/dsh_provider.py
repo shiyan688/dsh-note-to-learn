@@ -28,6 +28,7 @@ class DshProvider:
         self.workspace = record["workspace"]
         self.session_id = record["session_id"]
         self.instance_id = record["instance_id"]
+        self.auto_dispatch_supported = False
 
     @classmethod
     def discover(cls, dsh_home=None):
@@ -35,7 +36,9 @@ class DshProvider:
         for file in (home / "storages/dsh-note-to-learn/padnote/active").glob("*.json"):
             try:
                 item = cls(json.loads(file.read_text(encoding="utf-8")))
-                if item._call("GET", "/capabilities").get("instance_id") == item.instance_id:
+                capabilities = item._call("GET", "/capabilities")
+                if capabilities.get("instance_id") == item.instance_id:
+                    item.auto_dispatch_supported = capabilities.get("auto_dispatch") is True
                     yield item
             except (OSError, ValueError, KeyError, http.client.HTTPException):
                 continue
@@ -66,8 +69,16 @@ class DshProvider:
     def _device(connection_id):
         return "/connections/" + quote(connection_id, safe="")
 
-    def approve(self, connection_id, device_name):
-        return self._call("PUT", self._device(connection_id), {"device_name": device_name})
+    def approve(self, connection_id, device_name, auto_dispatch=False):
+        if auto_dispatch and not self.auto_dispatch_supported:
+            raise ValueError("This DSH host does not support automatic dispatch")
+        result = self._call("PUT", self._device(connection_id), {
+            "device_name": device_name,
+            "auto_dispatch": auto_dispatch is True,
+        })
+        if result.get("auto_dispatch", False) is not (auto_dispatch is True):
+            raise ValueError("DSH did not confirm the requested dispatch setting")
+        return result
 
     def revoke(self, connection_id):
         return self._call("DELETE", self._device(connection_id))
