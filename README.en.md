@@ -46,7 +46,7 @@ The **Page actions (···)** menu imports local PDF and Markdown files. An onli
 
 ## Local notebook and agent tools
 
-**Optional PadNote cooperation.** Choose **Page actions → Connect PadNote** to enable tablet tasks for one conversation. A DSH-compatible PadNote Connection Assistant can put selected notes into an empty, editable draft. Text and PNG results go back to the original task. On-device pairing also requires DSH support in PadNote and the Windows assistant. [Desktop integration and test cases](docs/padnote.md)
+**PadNote on Windows x64.** The preview plugin can pair a tablet in **Page actions → Connect PadNote**. Approve that device for drafts or direct experiments in the selected session. DSH retains its normal tool approval flow. The tablet can preview the resulting text and PNG in the source note. [Desktop integration and test cases](docs/padnote.md)
 
 Single-column notes reflow as you resize the sidebar. The reading toolbar holds navigation, lasso, Ask AI, Edit and page actions. Page turns and zoom sit in the footer. Wide equations scroll locally. PDF pages and ink retain their paper coordinates.
 

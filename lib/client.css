@@ -540,6 +540,9 @@
 .ntl-dialog-content p { margin: 3px 0; }
 .ntl-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }
 .ntl-dialog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow-wrap: anywhere; }
+.ntl-padnote-qr { display: grid; place-items: center; padding: 12px; background: #fff; border-radius: 12px; }
+.ntl-padnote-qr svg { width: min(72vw, 320px); height: auto; shape-rendering: crispEdges; }
+.ntl-padnote-payload { overflow-wrap: anywhere; user-select: all; }
 
 .ntl-materials, .ntl-material { display: grid; gap: 8px; min-width: 0; }
 

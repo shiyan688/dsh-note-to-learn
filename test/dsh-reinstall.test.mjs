@@ -10,6 +10,17 @@ const runtime = process.env.DSH_NOTE_TEST_RUNTIME
 test('DSH alpha.2 admits all note tool schemas after the bundle reloads', { skip: !runtime }, async t => {
   const require = createRequire(resolve(runtime, 'package.json'))
   assert.equal(require('@deepseek-ai/dsh-tools/package.json').version, '0.2.3-alpha.2')
+  assert.equal(require('@deepseek-ai/dsh-agent/package.json').version, '0.2.3-alpha.2')
+  assert.equal(require('@deepseek-ai/dsh-session/package.json').version, '0.2.3-alpha.2')
+  assert.equal(require('@deepseek-ai/dsh-llm/package.json').version, '0.2.3-alpha.2')
+  const { createUserMessage } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-llm')).href)
+  const hostMessage = createUserMessage({
+    content: [{ type: 'text', text: '[PadNote task 00000000-0000-4000-8000-000000000000]\nResearch idea' }],
+    source: { kind: 'user' },
+  })
+  assert.equal(hostMessage.role, 'user')
+  assert.match(hostMessage.id, /^[0-9a-f-]{36}$/)
+  assert.deepEqual(hostMessage.source, { kind: 'user' })
   const { Context } = await import(pathToFileURL(require.resolve('@deepseek-ai/cordis')).href)
   const { ToolsService, assertSupportedJsonSchema, validateJsonSchemaValue } =
     await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-tools')).href)

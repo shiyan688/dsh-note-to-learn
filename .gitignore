@@ -3,3 +3,5 @@ node_modules/
 !/dist/client.js
 *.tgz
 __pycache__/
+
+/integrations/padnote/bridge-win32-x64/
