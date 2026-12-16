@@ -10,20 +10,20 @@
 
 ### 通过 npm 安装与一键更新
 
-v0.2.0 已在 DSH 0.3.0-rc.2 和 0.3.0-rc.3 验证。先启动一次 Desktop 完成初始化，在插件管理中选择官方 npm 注册表，搜索并安装 [dsh-note-to-learn](https://www.npmjs.com/package/dsh-note-to-learn)。如果已经注册 `dsh` 命令，也可以退出 Desktop 后用 PowerShell 安装。
+v0.2.1 已在 DSH 0.3.0-rc.2 和 0.3.0-rc.3 验证。先启动一次 Desktop 完成初始化，在插件管理中选择官方 npm 注册表，输入 [dsh-note-to-learn@0.2.1](https://www.npmjs.com/package/dsh-note-to-learn/v/0.2.1) 安装。刚发布时，`@latest` 可能因 pnpm 的新版本等待期选中旧版。如果已经注册 `dsh` 命令，也可以退出 Desktop 后用 PowerShell 安装。
 
 ```powershell
-dsh plugin --profile desktop add dsh-note-to-learn@latest
+dsh plugin --profile desktop add dsh-note-to-learn@0.2.1
 ```
 
 以后打开 **学习笔记 → 页面操作（···）→ 检查插件更新**，有兼容的正式版时点击 **一键更新**。插件先保存已打开的笔记，再交给 DSH 安装。保存失败或 PadNote 还有未完成的任务时会暂停更新。若提示重启，请重新打开 DSH。
 
-### 从 GitHub 安装 v0.2.0
+### 从 GitHub 安装 v0.2.1
 
-[下载 v0.2.0 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.2.0/dsh-note-to-learn-0.2.0.tgz) 后在插件管理中添加，或退出 Desktop，在下载目录执行以下命令。`.tgz` 和 Git 安装由插件管理维护。要改用一键更新，请先保存笔记，在插件管理中移除旧插件并保留数据，再从 npm 安装一次。
+[下载 v0.2.1 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.2.1/dsh-note-to-learn-0.2.1.tgz) 后在插件管理中添加，或退出 Desktop，在下载目录执行以下命令。`.tgz` 和 Git 安装由插件管理维护。要改用一键更新，请先保存笔记，在插件管理中移除旧插件并保留数据，再从 npm 安装一次。
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.2.0.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.2.1.tgz'
 ```
 
 重新打开 Desktop，进入一个有工作区的会话，点击左侧上方的 **学习笔记**。当前对话继续显示，笔记在右侧打开。
@@ -44,7 +44,9 @@ dsh plugin --profile desktop add '.\dsh-note-to-learn-0.2.0.tgz'
 - 摘录文字或截图直接进入 DSH 原生草稿，草稿可以编辑和移除材料。点击 DSH 的发送按钮后由当前模型处理。图像分析需要支持图像输入的模型。
 - 在纸面上选中文字、图片或套索圈选笔迹，再选 **问 AI**。草稿会带上对应的笔记页，单块文字选区还会标出内容块。输入框会按选区类型给出一条本地生成的灰色问题建议。按 Tab 接受，按 Esc 或直接输入可忽略。接受建议只修改草稿。
 - 在 DSH 回答中选中段落、公式或图片并右键保存。打开目标笔记页并点 **编辑**，再点击纸面放置，或选择追加到页面。比较表、分步推导和待办清单会整理为可编辑内容，并保留可展开的摘录原文。
-- 从 **页面操作（···）** 可以导入本地 PDF 或 Markdown。在线 PDF 需要站点允许直接读取，站点限制时可先下载再导入。PDF 页面按原页码导入并可在上面写批注。
+- 打开 **学习笔记**，点击顶部目录按钮旁的 **导入**，选择本地 PDF、Markdown（`.md`、`.markdown`）或纯文本（`.txt`）。空分区也有 **导入文件** 按钮。支持多选，阅读时也可把文件直接拖入笔记。编辑时拖放仍用于插入图片或附件。
+- 同批文件按顺序加入开始导入时的分区。底栏显示进度并支持取消。取消或某个文件解析失败时，整批不写入。文本每个最多 2 MiB，支持 UTF-8、带字节序标记的 UTF-16 和 GB18030。PDF 每个最多 36 MiB，单批转成笔记后最多 70 MiB。
+- PDF 每页成为一张可批注的笔记页，保留原页码。Markdown 成为可编辑的笔记，能显示标题、表格和 LaTeX 公式。TXT 按原有换行导入，文件名作为页标题。在线 PDF 可从 **页面操作 → 打开在线 PDF** 导入，站点限制直接读取时可先下载。
 
 ## 本地笔记
 

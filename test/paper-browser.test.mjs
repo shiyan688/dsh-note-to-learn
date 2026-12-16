@@ -6,6 +6,7 @@ import { Readable } from 'node:stream'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { build } from 'esbuild'
+import { PDFDocument } from 'pdf-lib'
 import { chromium } from 'playwright-core'
 import { registerNoteRoutes } from '../lib/index.js'
 import { createNotePreviews, renderNotePreview } from '../lib/note-previews.js'
@@ -296,7 +297,7 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
       return notes.write(cwd, json)
     })
     await tab.goto(origin)
-    for (const css of ['client.css', 'paper.css']) {
+    for (const css of ['client.css', 'paper.css', 'focus-reading.css']) {
       await tab.addStyleTag({ content: await readFile(join(root, 'lib', css), 'utf8') })
     }
     const bundle = await build({
@@ -316,6 +317,7 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
       } }
       TestNotes.mountNotebook(document.querySelector('main'), {
         library, startupPageId: pageId, getPending: () => pending,
+        focusControl: Object.assign(document.createElement('button'), { className: 'ntl-focus-toggle', textContent: 'Enter focus mode' }),
         setPending(items) { pending = items; subscribers.forEach(listener => listener()) },
         subscribePending(listener) { subscribers.add(listener); return () => subscribers.delete(listener) },
         preview(materials) {
@@ -455,6 +457,130 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     await tab.getByRole('navigation', { name: 'Notebook navigation' }).getByRole('button', { name: 'Next page', exact: true }).click()
     assert.ok(await edit.isVisible())
     assert.equal(await tab.locator('.nl-paper[data-mode="read"]').count(), 1)
+
+    await t.test('an empty section and the narrow reading toolbar both import local files', async () => {
+      tab.setDefaultTimeout(4000)
+      const toolbar = tab.locator('.ntl-workspace-bar')
+      const importFile = toolbar.getByRole('button', { name: 'Import file', exact: true })
+      await tab.setViewportSize({ width: 320, height: 780 })
+      assert.equal(await importFile.innerText(), 'Import')
+      assert.ok(await toolbar.evaluate(bar => {
+        const box = bar.getBoundingClientRect()
+        return [...bar.querySelectorAll('button, summary')].filter(node => node.checkVisibility()).every(node => {
+          const bounds = node.getBoundingClientRect()
+          return bounds.left >= box.left && bounds.right <= box.right
+        })
+      }))
+      await toggleDirectory.click()
+      await tab.getByRole('button', { name: 'Empty', exact: true }).click()
+      await toggleDirectory.click()
+      const emptyImport = tab.locator('.ntl-empty').getByRole('button', { name: 'Import file', exact: true })
+      async function pick(button) {
+        const [chooser] = await Promise.all([tab.waitForEvent('filechooser'), button.click()])
+        return chooser
+      }
+      const chooseMarkdown = await pick(emptyImport)
+      assert.equal(await chooseMarkdown.isMultiple(), true)
+      const accept = await chooseMarkdown.element().getAttribute('accept')
+      assert.ok(['.pdf', '.md', '.markdown', '.txt'].every(ext => accept.split(',').includes(ext)))
+      await chooseMarkdown.setFiles({ name: 'study.MARKDOWN', mimeType: 'text/plain', buffer: Buffer.from('# Import sample\n\n| A | B |\n|---|---|\n| One | Two |') })
+      await tab.locator('.ntl-pagebar').getByRole('heading', { name: 'Import sample' }).waitFor()
+      await tab.locator('.nl-paper table').waitFor()
+      const source = '  # Literal title\n**原文**\n<tag>\n'
+      const chooseText = await pick(importFile)
+      await chooseText.setFiles({ name: '测量.TXT', mimeType: 'text/plain', buffer: Buffer.from('\uFEFF'+source.replaceAll('\n', '\r\n'), 'utf16le') })
+      await tab.locator('.ntl-pagebar').getByRole('heading', { name: '测量' }).waitFor()
+      assert.equal(await tab.locator('.nl-paper-edit').textContent(), source)
+      await tab.locator('.ntl-status[data-state="saved"]').waitFor()
+      const after = await notes.read(cwd)
+      assert.deepEqual(after.state.pages.slice(-2).map(page => page.sectionId), ['empty-section', 'empty-section'])
+      assert.equal(after.state.pages.at(-1).blocks[0].text, source)
+      const unsupported = await pick(importFile)
+      await unsupported.setFiles({ name: 'archive.zip', mimeType: 'application/zip', buffer: Buffer.from([0x50,0x4b]) })
+      await tab.getByRole('alert').filter({ hasText: 'Choose a PDF, Markdown or TXT file.' }).waitFor()
+      const cancelled = await pick(importFile)
+      await cancelled.element().dispatchEvent('cancel')
+      assert.equal((await notes.read(cwd)).revision, after.revision)
+      assert.ok(await importFile.isEnabled())
+
+      const pdf = await PDFDocument.create()
+      pdf.addPage([440, 600])
+      pdf.addPage([540, 700])
+      const pdfBytes = Buffer.from(await pdf.save())
+      await tab.route('**/asset?file=build/pdf.worker.min.mjs', route => route.fulfill({
+        contentType: 'text/javascript', path: join(root, 'node_modules/pdfjs-dist/build/pdf.worker.min.mjs'),
+      }))
+      const mixed = await pick(importFile)
+      await mixed.setFiles([
+        { name: 'chapter.MD', mimeType: 'text/plain', buffer: Buffer.from('# Study notes\n\nInline $x^2$.\n\n| A | B |\n|---|---|\n| 1 | 2 |') },
+        { name: 'example.PDF', mimeType: 'application/pdf', buffer: pdfBytes },
+        { name: 'windows.txt', mimeType: 'text/plain', buffer: Buffer.from([0xd6, 0xd0, 0xce, 0xc4]) },
+      ])
+      await tab.getByRole('heading', { name: 'Study notes' }).waitFor({ timeout: 6500 })
+      await tab.locator('.nl-paper table').waitFor({ timeout: 2000 })
+      await tab.locator('.nl-paper .katex').first().waitFor({ timeout: 2000 })
+      await tab.locator('.ntl-status[data-state="saved"]').waitFor()
+      const batch = await notes.read(cwd)
+      const added = batch.state.pages.slice(-4)
+      assert.equal(batch.revision, after.revision + 1)
+      assert.deepEqual(added.map(p => p.title), ['Study notes', 'example · 1', 'example · 2', 'windows'])
+      assert.ok(added.every(p => p.sectionId === 'empty-section'))
+      assert.equal(added[1].background.collectionId, added[2].background.collectionId)
+      assert.equal(added[2].background.source.page, 2)
+      assert.equal(added[3].blocks[0].text, '中文')
+      if (process.env.DSH_NOTE_TEST_SCREENSHOTS) {
+        await tab.screenshot({path: join(process.env.DSH_NOTE_TEST_SCREENSHOTS, 'import-narrow.png')})
+      }
+
+      const bad = await pick(importFile)
+      await bad.setFiles([
+        { name: 'valid.md', mimeType: 'text/markdown', buffer: Buffer.from('Kept out of a failed batch') },
+        { name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('broken') },
+      ])
+      await tab.getByRole('alert').filter({ hasText: 'broken.pdf' }).waitFor({ timeout: 5000 })
+      assert.match(await tab.locator('.ntl-toast-error').innerText(), /PDF is complete/)
+      assert.equal((await notes.read(cwd)).revision, batch.revision)
+
+      await tab.route('https://example.test/book.pdf', async route => {
+        await new Promise(resolve => setTimeout(resolve, 1200))
+        await route.fulfill({ contentType: 'application/pdf', body: pdfBytes, headers: { 'Access-Control-Allow-Origin': '*' } }).catch(() => {})
+      })
+      await tab.locator('.ntl-page-menu > summary').click()
+      await tab.getByRole('button', { name: 'Open online PDF' }).click()
+      await tab.locator('dialog input').fill('https://example.test/book.pdf')
+      await tab.locator('dialog .ntl-primary').click()
+      const stop = tab.getByRole('button', { name: 'Cancel import' })
+      await stop.waitFor({timeout: 2000})
+      assert.ok(await importFile.isDisabled())
+      await stop.click()
+      await tab.locator('.ntl-status[data-state="saved"]').waitFor({timeout: 2000})
+      assert.equal((await notes.read(cwd)).revision, batch.revision)
+
+      await tab.evaluate(() => {
+        const dataTransfer = new DataTransfer()
+        dataTransfer.items.add(new File(['Plain text'], 'Dropped.txt'))
+        const target = document.querySelector('.nl-paper-sheet')
+        for (const type of ['dragover', 'drop']) target.dispatchEvent(new DragEvent(type, { dataTransfer, bubbles: true, cancelable: true }))
+      })
+      await tab.getByRole('heading', { name: 'Dropped' }).waitFor({timeout: 2000})
+      await tab.locator('.ntl-status[data-state="saved"]').waitFor()
+      const dropped = await notes.read(cwd)
+      assert.equal(dropped.revision, batch.revision + 1)
+      assert.equal(dropped.state.pages.at(-1).blocks[0].text, 'Plain text')
+
+      await edit.click()
+      await tab.evaluate(() => {
+        const dataTransfer = new DataTransfer()
+        dataTransfer.items.add(new File(['Attachment text'], 'attach.txt', {type:'text/plain'}))
+        document.querySelector('.nl-paper-sheet').dispatchEvent(new DragEvent('drop', {
+          dataTransfer, bubbles: true, cancelable: true, clientX: 80, clientY: 180,
+        }))
+      })
+      await tab.waitForFunction(() => window.modeTest.library.data.pages.at(-1).blocks.some(block => block.kind === 'file'))
+      await done.click()
+      await tab.locator('.ntl-status[data-state="saved"]').waitFor()
+      assert.equal((await notes.read(cwd)).state.pages.length, dropped.state.pages.length)
+    })
   })
 
 test('Agent note figures work alongside LaTeX and tables, and appear in exported previews',

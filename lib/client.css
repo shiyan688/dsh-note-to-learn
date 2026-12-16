@@ -23,6 +23,7 @@
 }
 
 .ntl-notebook {
+  position: relative;
   display: flex;
   flex-direction: column;
   container-type: inline-size;
@@ -36,6 +37,21 @@
 }
 
 .ntl-notebook [hidden] { display: none; }
+
+.ntl-notebook[data-file-drop]::after {
+  content: attr(data-file-drop);
+  position: absolute;
+  inset: 46px 10px 10px;
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--ntl-accent);
+  border-radius: 10px;
+  color: var(--ntl-accent);
+  background: color-mix(in srgb, var(--ntl-surface) 93%, transparent);
+  font-weight: 600;
+  pointer-events: none;
+}
 
 .ntl-workspace-bar, .ntl-workspace-identity, .ntl-workspace-actions,
 .ntl-pagebar, .ntl-bookpick, .ntl-placement, .ntl-workspace-footer {
@@ -96,6 +112,8 @@
 }
 
 .ntl-dialog button:disabled { opacity: .48; cursor: default; }
+.ntl-workspace-bar .ntl-import { color: var(--ntl-accent); font-weight: 600; padding-inline: 6px; }
+.ntl-notebook .ntl-import:disabled, .ntl-empty button:disabled { opacity: .5; cursor: wait; }
 
 .ntl-new-label { display: inline-flex; align-items: center; gap: 5px; }
 .ntl-new-label [aria-hidden] { font-size: 16px; line-height: 1; }
@@ -381,7 +399,9 @@
 }
 
 .ntl-empty h2 { margin: 0; color: var(--ntl-ink); font-size: 17px; }
-.ntl-empty p { margin: 0; }
+.ntl-empty p { margin: 0; max-width: 30em; text-wrap: balance; }
+.ntl-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ntl-empty-actions button:first-child { color: var(--ntl-accent); background: var(--ntl-tint); }
 
 .ntl-empty-sheet {
   width: 25px;
@@ -540,6 +560,8 @@
 .ntl-dialog-content p { margin: 3px 0; }
 .ntl-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }
 .ntl-dialog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow-wrap: anywhere; }
+.ntl-install-spec { flex-wrap: wrap; border-radius: 8px; background: var(--ntl-rail); padding: 8px 10px; }
+.ntl-install-spec code { user-select: all; }
 .ntl-padnote-qr { display: grid; place-items: center; padding: 12px; background: #fff; border-radius: 12px; }
 .ntl-padnote-qr svg { width: min(72vw, 320px); height: auto; shape-rendering: crispEdges; }
 .ntl-padnote-payload { overflow-wrap: anywhere; user-select: all; }
@@ -566,7 +588,9 @@
 .ntl-toast {
   position: fixed;
   z-index: 2147483647;
-  inset: auto 18px 18px auto;
+  inset: auto 18px 50px auto;
+  pointer-events: none;
+  overflow-wrap: anywhere;
   max-width: min(470px, calc(100vw - 40px));
   box-sizing: border-box;
   padding: 10px 14px;
@@ -598,7 +622,19 @@
 .ntl-composer-ghost + [data-composer-placeholder] { visibility: hidden; }
 
 @container (max-width: 450px) {
-  .ntl-workspace-bar { padding-inline: 8px; }
+  .ntl-workspace-bar { padding-inline: 6px; gap: 3px; }
+  .ntl-pagebar { gap: 3px; }
+  .ntl-page-actions { gap: 1px; }
+  .ntl-page-actions :is(.nl-paper-button, .ntl-mode-toggle) { padding-inline: 4px; }
+  .ntl-reading-tools .nl-paper-lasso { font-size: 0; width: 28px; align-items: center; }
+  .ntl-reading-tools .nl-paper-lasso::before {
+    content: "";
+    width: 17px;
+    height: 17px;
+    display: block;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-width='2'%3E%3Cpath d='M5.5 15.5C3.3 14.4 2 12.6 2 10.3 2 6.3 6.5 3 12 3s10 3.3 10 7.3c0 3.8-4.3 7-9.5 7.2'/%3E%3Ccircle cx='8.8' cy='16.5' r='2.6'/%3E%3Cpath d='M10 19q2 4 7 2'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
   .ntl-workspace-identity { gap: 5px; }
   .ntl-resource-menu .ntl-menu-label, .ntl-page-menu .ntl-menu-label { display: none; }
 

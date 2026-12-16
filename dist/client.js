@@ -4267,7 +4267,10 @@
     "\u4E00\u952E\u66F4\u65B0": "Update now",
     "\u6B63\u5728\u5B89\u88C5 v{0}\u2026": "Installing v{0}\u2026",
     "\u5DF2\u662F\u6700\u65B0\u517C\u5BB9\u7248\u672C v{0}\u3002": "You have the latest compatible version, v{0}.",
-    "\u5F53\u524D v{0}\u3002\u672C\u5730\u5B89\u88C5\u5305\u6216 Git \u7248\u672C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u5347\u7EA7\u3002\u901A\u8FC7 npm \u5B89\u88C5\u540E\u5373\u53EF\u4E00\u952E\u66F4\u65B0\u3002": "Installed v{0}. Use the plugin manager for local archives or Git installations. Install from npm for one-click updates.",
+    "\u5F53\u524D v{0}\u3002\u672C\u5730\u5B89\u88C5\u5305\u6216 Git \u7248\u672C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u5347\u7EA7\u3002\u5207\u6362\u81F3 npm \u53EF\u542F\u7528\u4E00\u952E\u66F4\u65B0\u3002\u4E0B\u65B9\u5B89\u88C5\u540D\u5BF9\u5E94\u5F53\u524D\u7248\u672C\u3002": "Installed v{0}. Manage local archives and Git installations in the plugin manager. Switch to npm for one-click updates. The package below matches your installed version.",
+    "\u590D\u5236\u5B89\u88C5\u540D": "Copy package name",
+    "\u5DF2\u590D\u5236": "Copied",
+    "\u8BF7\u624B\u52A8\u590D\u5236": "Copy manually",
     "\u65B0\u7248\u672C\u4E0E\u5F53\u524D DSH \u4E0D\u517C\u5BB9\uFF0C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u67E5\u770B\u8981\u6C42\u3002": "Newer releases are incompatible with this DSH installation. Check requirements in the plugin manager.",
     "DSH \u53EA\u8FD4\u56DE\u4E86\u90E8\u5206\u7248\u672C\uFF0C\u672A\u627E\u5230\u517C\u5BB9\u7684\u6B63\u5F0F\u7248\u3002": "DSH returned a partial version list with no compatible stable release.",
     "\u5F53\u524D DSH \u672A\u63D0\u4F9B\u63D2\u4EF6\u66F4\u65B0\u670D\u52A1\u3002": "Plugin updates are unavailable in this DSH session.",
@@ -4466,8 +4469,23 @@
     "\u9875\u9762": "Pages",
     "\u70B9\u51FB\u7EB8\u9762\u653E\u7F6E {0} \u9879": "Click the page to place {0} items",
     "\u8FFD\u52A0\u5230\u9875\u9762": "Append to page",
-    "\u6B63\u5728\u5BFC\u5165 PDF {0}/{1}": "Importing PDF {0}/{1}",
-    "\u8BF7\u5BFC\u5165 2 MiB \u4EE5\u5185\u7684 Markdown \u6587\u4EF6\u3002": "Choose a Markdown file up to 2 MiB.",
+    "\u6B63\u5728\u5BFC\u5165 {0}/{1}": "Importing {0}/{1}",
+    "PDF \u7B2C {0}/{1} \u9875": "PDF page {0}/{1}",
+    "\u6B63\u5728\u4FDD\u5B58\u2026": "Saving\u2026",
+    "\u677E\u5F00\u4EE5\u5BFC\u5165\u5F53\u524D\u5206\u533A": "Drop to import into this section",
+    "\u53D6\u6D88\u5BFC\u5165": "Cancel import",
+    "\u5DF2\u5BFC\u5165 {0} \u4E2A\u6587\u4EF6\uFF0C\u5171 {1} \u9875\u3002": "Imported {0} files ({1} pages).",
+    "\u65E0\u6CD5\u5BFC\u5165\u300C{0}\u300D\u3002{1}": "Could not import \u201C{0}\u201D. {1}",
+    "\u8BF7\u68C0\u67E5 PDF \u662F\u5426\u5B8C\u6574\u3002": "Check that the PDF is complete.",
+    "\u8BF7\u5148\u79FB\u9664 PDF \u7684\u5BC6\u7801\u4FDD\u62A4\u3002": "Choose a PDF without password protection.",
+    "\u539F\u5206\u533A\u5DF2\u53D8\u66F4\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u5BFC\u5165\u4F4D\u7F6E\u3002": "The original section changed. Choose a destination again.",
+    "\u5BFC\u5165\u5185\u5BB9\u8D85\u8FC7 70 MiB\uFF0C\u8BF7\u5206\u6279\u5BFC\u5165\u6216\u62C6\u5206 PDF\u3002": "Import exceeds 70 MiB. Import fewer files or split the PDF.",
+    "\u5BFC\u5165\u540E\u7B14\u8BB0\u5E93\u5C06\u8D85\u8FC7 128 MiB\uFF0C\u8BF7\u5148\u7CBE\u7B80\u7B14\u8BB0\u5E93\u3002": "This import would exceed the 128 MiB library limit. Reduce the size of the library first.",
+    "\u65E0\u6CD5\u8BFB\u53D6\u6587\u672C\uFF0C\u8BF7\u53E6\u5B58\u4E3A UTF-8 \u540E\u518D\u5BFC\u5165\u3002": "Cannot read this text. Save it as UTF-8 and try again.",
+    "\u8BF7\u7B49\u5F85\u5BFC\u5165\u6216\u6062\u590D\u5B8C\u6210\u540E\u518D\u66F4\u65B0\u3002": "Wait for the import or restore to finish before updating.",
+    "\u6B63\u5728\u5BFC\u5165\u2026": "Importing\u2026",
+    "\u8BF7\u5BFC\u5165 2 MiB \u4EE5\u5185\u7684 Markdown \u6216 TXT \u6587\u4EF6\u3002": "Choose a Markdown or TXT file up to 2 MiB.",
+    "\u8BF7\u9009\u62E9 PDF\u3001Markdown \u6216 TXT \u6587\u4EF6\u3002": "Choose a PDF, Markdown or TXT file.",
     "\u6253\u5F00\u5728\u7EBF PDF": "Open online PDF",
     "HTTPS \u94FE\u63A5": "HTTPS URL",
     "\u8BF7\u8F93\u5165\u53EF\u516C\u5F00\u8BFB\u53D6\u7684 HTTPS PDF \u94FE\u63A5\u3002": "Enter a public HTTPS URL for a PDF.",
@@ -4489,7 +4507,7 @@
     "\u8BC6\u522B\u51FA\u7684\u6587\u5B57": "Recognized text",
     "\u653E\u5230\u7EB8\u9762": "Place on page",
     "\u65B0\u5EFA\u9875\u9762\u540E\u5373\u53EF\u653E\u7F6E\u6458\u5F55\u3002": "Create a page to place your excerpts.",
-    "\u521B\u5EFA\u9875\u9762\uFF0C\u6216\u4ECE\u7F51\u9875\u548C PDF \u6458\u5F55\u5185\u5BB9\u3002": "Create a page or capture something from a web page or PDF.",
+    "\u62D6\u5165 PDF\u3001Markdown \u6216 TXT\uFF0C\u4E5F\u53EF\u4EE5\u4E00\u6B21\u9009\u62E9\u591A\u4E2A\u6587\u4EF6\u3002": "Drop PDF, Markdown or TXT files here, or select multiple files at once.",
     "\u79FB\u52A8\u5230\u5206\u533A": "Move to section",
     "\u590D\u5236\u5230\u5206\u533A": "Copy to section",
     "\u66F4\u6539\u4E0A\u7EA7\u9875\u9762": "Change parent page",
@@ -4527,7 +4545,9 @@
     "\u5728\u4FA7\u680F\u6253\u5F00\u7F51\u9875": "Open web page in sidebar",
     "\u6253\u5F00\u7F51\u9875": "Open web page",
     "\u7F51\u9875\u5730\u5740": "URL",
-    "\u5BFC\u5165 PDF \u6216 Markdown": "Import PDF or Markdown",
+    "\u5BFC\u5165": "Import",
+    "\u5BFC\u5165\u6587\u4EF6": "Import file",
+    "\u5BFC\u5165 PDF\u3001Markdown \u6216 TXT": "Import PDF, Markdown or TXT",
     "\u5BFC\u51FA\u53EF\u7F16\u8F91\u5907\u4EFD": "Export editable backup",
     "\u9009\u62E9": "Select",
     "\u753B\u7B14": "Pen",
@@ -20370,10 +20390,16 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       actions.append(button2(t("\u53D6\u6D88"), () => leave(false)), button2(confirmText, () => leave(true), { className: "ntl-primary" }));
     });
   }
+  var activeToast;
   function toast(message, isError = false) {
+    activeToast?.remove();
     const item = element2("div", { className: `ntl-toast${isError ? " ntl-toast-error" : ""}`, role: isError ? "alert" : "status" }, message);
+    activeToast = item;
     document.body.append(item);
-    setTimeout(() => item.remove(), 5e3);
+    setTimeout(() => {
+      item.remove();
+      if (activeToast === item) activeToast = void 0;
+    }, 5e3);
   }
 
   // lib/padnote-lan-ui.js
@@ -20717,7 +20743,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   // package.json
   var package_default = {
     name: "dsh-note-to-learn",
-    version: "0.2.0",
+    version: "0.2.1",
     description: "Capture web and PDF excerpts, ask AI about selections, and save replies in editable DeepSeek Harness notes.",
     repository: {
       type: "git",
@@ -20877,8 +20903,21 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           return;
         }
         if (update.kind === "local") {
-          status.textContent = t("\u5F53\u524D v{0}\u3002\u672C\u5730\u5B89\u88C5\u5305\u6216 Git \u7248\u672C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u5347\u7EA7\u3002\u901A\u8FC7 npm \u5B89\u88C5\u540E\u5373\u53EF\u4E00\u952E\u66F4\u65B0\u3002", version2);
-          body.append(element2("code", {}, name + "@latest"));
+          status.textContent = t("\u5F53\u524D v{0}\u3002\u672C\u5730\u5B89\u88C5\u5305\u6216 Git \u7248\u672C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u5347\u7EA7\u3002\u5207\u6362\u81F3 npm \u53EF\u542F\u7528\u4E00\u952E\u66F4\u65B0\u3002\u4E0B\u65B9\u5B89\u88C5\u540D\u5BF9\u5E94\u5F53\u524D\u7248\u672C\u3002", version2);
+          const spec = name + "@" + version2;
+          const row = element2("div", { className: "ntl-dialog-row ntl-install-spec" }, element2("code", {}, spec));
+          if (navigator.clipboard?.writeText) {
+            const copy = button2(t("\u590D\u5236\u5B89\u88C5\u540D"), async () => {
+              try {
+                await navigator.clipboard.writeText(spec);
+                copy.textContent = t("\u5DF2\u590D\u5236");
+              } catch {
+                copy.textContent = t("\u8BF7\u624B\u52A8\u590D\u5236");
+              }
+            });
+            row.append(copy);
+          }
+          body.append(row);
         } else if (update.kind === "incompatible") {
           status.textContent = t("\u65B0\u7248\u672C\u4E0E\u5F53\u524D DSH \u4E0D\u517C\u5BB9\uFF0C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u67E5\u770B\u8981\u6C42\u3002");
         } else if (update.kind === "limited") {
@@ -63107,12 +63146,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     setTimeout(() => URL.revokeObjectURL(a.href), 2e4);
   }
   async function readPdf(file, progress = () => {
-  }) {
+  }, signal) {
+    signal?.throwIfAborted();
     if (file.size > maxPdfBytes) throw new Error(t("\u8BF7\u5BFC\u5165 36 MiB \u4EE5\u5185\u7684 PDF\u3002"));
     GlobalWorkerOptions.workerSrc = new URL(`${assets}build/pdf.worker.min.mjs`, location.href).href;
     const assetUrl = (path2) => new URL(`${assets}${path2}/`, location.href).href;
+    const data = await file.arrayBuffer();
+    signal?.throwIfAborted();
     const loading = getDocument({
-      data: await file.arrayBuffer(),
+      data,
       cMapUrl: assetUrl("cmaps"),
       cMapPacked: true,
       standardFontDataUrl: assetUrl("standard_fonts"),
@@ -63120,11 +63162,17 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       isEvalSupported: false,
       useWorkerFetch: false
     });
+    let closing;
+    const stop = () => {
+      closing ??= loading.destroy();
+    };
+    signal?.addEventListener("abort", stop, { once: true });
     try {
       const doc = await loading.promise;
       const result = [];
       let encodedBytes = 0;
       for (let number = 1; number <= doc.numPages; number++) {
+        signal?.throwIfAborted();
         progress(number, doc.numPages);
         const pdfPage = await doc.getPage(number);
         const natural = pdfPage.getViewport({ scale: 1 });
@@ -63151,7 +63199,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
       return result;
     } finally {
-      await loading.destroy();
+      signal?.removeEventListener("abort", stop);
+      stop();
+      await closing;
     }
   }
   async function makePdf(pages, rasterize) {
@@ -68705,6 +68755,33 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     return inspectMarkdown.parse(source, {}).every(safeToken);
   }
+  function importedTextPage({ id: id2, title, sectionId, parentId = null }, text3, format2, fields) {
+    const lines = text3.split("\n").reduce((count, line) => count + Math.max(1, Math.ceil(line.length / 64)), 0);
+    const height = Math.max(60, Math.min(8e3, lines * 24 + 24));
+    return {
+      id: id2,
+      sectionId,
+      parentId,
+      title: title || t("\u5BFC\u5165\u7B14\u8BB0"),
+      width: 820,
+      height: Math.max(1120, height + 76),
+      strokes: [],
+      blocks: text3 ? [{
+        id: `${id2}-${format2}`,
+        kind: "text",
+        x: 38,
+        y: 38,
+        width: 744,
+        height,
+        text: text3,
+        ...fields
+      }] : []
+    };
+  }
+  function importPageText(text3, options) {
+    const body = String(text3 ?? "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+    return importedTextPage(options, body, "text");
+  }
   function importPageMarkdown(markdown2, { id: id2, title, sectionId, parentId = null, document: doc = globalThis.document }) {
     const text3 = String(markdown2 ?? "").replace(/^\uFEFF/, "").trim();
     const environment = {};
@@ -68715,28 +68792,88 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const html = markdownParser.renderer.render(tokens, markdownParser.options, environment);
     const headingText = inline2?.children?.map((child) => child.content).join("") || inline2?.content;
     const body = heading2 ? text3.split(/\r?\n/).slice(heading2.map[1]).join("\n").trim() : text3;
-    const lines = body.split("\n").reduce((count, line) => count + Math.max(1, Math.ceil(line.length / 64)), 0);
-    const height = Math.max(60, Math.min(8e3, lines * 24 + 24));
-    return {
-      id: id2,
-      sectionId,
-      parentId,
-      title: headingText || title || t("\u5BFC\u5165\u7B14\u8BB0"),
-      width: 820,
-      height: Math.max(1120, height + 76),
-      strokes: [],
-      blocks: body ? [{
-        id: `${id2}-markdown`,
-        kind: "text",
-        x: 38,
-        y: 38,
-        width: 744,
-        height,
-        text: body,
-        markdown: body,
-        html: doc ? sanitizePaperHtml(doc, html) : html
-      }] : []
+    return importedTextPage({ id: id2, title: headingText || title, sectionId, parentId }, body, "markdown", {
+      markdown: body,
+      html: doc ? sanitizePaperHtml(doc, html) : html
+    });
+  }
+
+  // lib/note-import.js
+  var noteFileTypes = ".pdf,.md,.markdown,.txt,application/pdf,text/markdown,text/plain";
+  var MiB = 1024 * 1024;
+  function fileKind(file) {
+    const ext = /\.([^.]+)$/.exec(file.name)?.[1];
+    const format2 = (ext ?? file.type.split(";")[0]).toLowerCase();
+    if (format2 === "pdf" || format2 === "application/pdf") return "pdf";
+    if (format2 === "txt" || format2 === "text/plain") return "text";
+    if (["md", "markdown", "text/markdown"].includes(format2)) return "markdown";
+    throw new Error(t("\u8BF7\u9009\u62E9 PDF\u3001Markdown \u6216 TXT \u6587\u4EF6\u3002"));
+  }
+  function decodeNoteText(bytes) {
+    const utf16 = bytes[0] === 255 && bytes[1] === 254 ? "utf-16le" : bytes[0] === 254 && bytes[1] === 255 ? "utf-16be" : null;
+    const encodings = utf16 ? [utf16] : ["utf-8", "gb18030"];
+    for (const encoding of encodings) {
+      let text3;
+      try {
+        text3 = new TextDecoder(encoding, { fatal: true }).decode(bytes);
+      } catch {
+        continue;
+      }
+      if (!text3.includes("\0")) return text3;
+      break;
+    }
+    throw new Error(t("\u65E0\u6CD5\u8BFB\u53D6\u6587\u672C\uFF0C\u8BF7\u53E6\u5B58\u4E3A UTF-8 \u540E\u518D\u5BFC\u5165\u3002"));
+  }
+  async function prepareImport(files, { readPdf: readPdf2, signal, progress, fromUrl } = {}) {
+    const kinds = files.map((file) => {
+      const kind = fileKind(file);
+      if (kind !== "pdf" && file.size > 2 * MiB) throw new Error(t("\u8BF7\u5BFC\u5165 2 MiB \u4EE5\u5185\u7684 Markdown \u6216 TXT \u6587\u4EF6\u3002"));
+      if (kind === "pdf" && file.size > 36 * MiB) throw new Error(t("\u8BF7\u5BFC\u5165 36 MiB \u4EE5\u5185\u7684 PDF\u3002"));
+      return kind;
+    });
+    const pages = [];
+    let bytes = 0;
+    const append = (page) => {
+      bytes += new Blob([JSON.stringify(page)]).size;
+      if (bytes > 70 * MiB) throw new Error(t("\u5BFC\u5165\u5185\u5BB9\u8D85\u8FC7 70 MiB\uFF0C\u8BF7\u5206\u6279\u5BFC\u5165\u6216\u62C6\u5206 PDF\u3002"));
+      pages.push(page);
     };
+    for (const [index, file] of files.entries()) {
+      signal?.throwIfAborted();
+      const title = file.name.replace(/\.[^.]+$/, "") || t("\u5BFC\u5165\u7B14\u8BB0");
+      const report = (page, total) => progress?.(index + 1, files.length, page, total);
+      report();
+      try {
+        if (kinds[index] === "pdf") {
+          const parts = await readPdf2(file, report, signal);
+          const collectionId = crypto.randomUUID();
+          for (const part of parts) {
+            append({
+              id: crypto.randomUUID(),
+              parentId: null,
+              title: title + " \xB7 " + part.pageNumber,
+              tags: [],
+              blocks: [],
+              strokes: [],
+              width: part.width,
+              height: part.height,
+              background: { ...part, collectionId, source: { title: file.name, page: part.pageNumber, url: fromUrl } }
+            });
+          }
+        } else {
+          const bytes2 = new Uint8Array(await file.arrayBuffer());
+          signal?.throwIfAborted();
+          const parse2 = kinds[index] === "text" ? importPageText : importPageMarkdown;
+          append(parse2(decodeNoteText(bytes2), { id: crypto.randomUUID(), title }));
+        }
+      } catch (error3) {
+        signal?.throwIfAborted();
+        const reason = error3.name === "InvalidPDFException" ? t("\u8BF7\u68C0\u67E5 PDF \u662F\u5426\u5B8C\u6574\u3002") : error3.name === "PasswordException" ? t("\u8BF7\u5148\u79FB\u9664 PDF \u7684\u5BC6\u7801\u4FDD\u62A4\u3002") : error3.message;
+        throw new Error(t("\u65E0\u6CD5\u5BFC\u5165\u300C{0}\u300D\u3002{1}", file.name, reason), { cause: error3 });
+      }
+    }
+    signal?.throwIfAborted();
+    return pages;
   }
 
   // lib/figure-canvas.js
@@ -70313,6 +70450,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     const tools = element3(doc, "div", "nl-paper-tools");
     const toolButtons = new Map(TOOLS.map(([key, label3]) => [key, button3(tools, t(label3), () => selectTool(key))]));
+    toolButtons.get("lasso").classList.add("nl-paper-lasso");
+    toolButtons.get("lasso").setAttribute("aria-label", t("\u5957\u7D22"));
     const shapes = element3(doc, "details", "ntl-menu nl-paper-shapes");
     shapes.dataset.ntlMenu = "";
     const shapesSummary = element3(doc, "summary", "", t("\u5F62\u72B6"));
@@ -71875,6 +72014,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     let dragId;
     let alive = true;
     let importing = false;
+    let currentImport = null;
+    let pickingFile = false;
+    let libraryLocked = false;
     let applying = false;
     let busy = "";
     function setLibraryVisible(visible) {
@@ -71934,6 +72076,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         if (alive) showError(cause);
       }
     };
+    const importLabel = t("\u5BFC\u5165 PDF\u3001Markdown \u6216 TXT");
+    const toolbarImport = button2(t("\u5BFC\u5165"), run(chooseImport), {
+      className: "ntl-import",
+      "aria-label": t("\u5BFC\u5165\u6587\u4EF6"),
+      title: importLabel,
+      disabled: true
+    });
+    const emptyImport = button2(t("\u5BFC\u5165\u6587\u4EF6"), run(chooseImport), { className: "ntl-mode-toggle", title: importLabel });
     const savePage = (next, structure = false) => library.edit((state) => ({
       ...state,
       pages: state.pages.map((page) => {
@@ -71966,11 +72116,16 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       library.edit((state) => ({ ...state, notebooks: [...state.notebooks, notebook], sections: [...state.sections, section], pages: [...state.pages, page] }), root);
       select(page);
     };
-    function ensureSection(state, newSections, newNotebooks) {
-      if (sectionId && active(state.sections).some((section2) => section2.id === sectionId && section2.kind !== "group")) return sectionId;
-      const notebook = active(state.notebooks).find((entry) => entry.id === notebookId) ?? active(state.notebooks)[0] ?? notebookRoot(t("\u5B66\u4E60\u7B14\u8BB0"));
+    function ensureSection(state, newSections, newNotebooks, preferredSection = sectionId, preferredBook = notebookId) {
+      const sectionsById = recordsById(state.sections);
+      const current = sectionsById.get(preferredSection);
+      if (preferredSection && !isVisible(current, sectionsById, (s) => s.notebookId === preferredBook)) {
+        throw new Error(t("\u539F\u5206\u533A\u5DF2\u53D8\u66F4\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u5BFC\u5165\u4F4D\u7F6E\u3002"));
+      }
+      if (current && current.kind !== "group") return current.id;
+      const notebook = active(state.notebooks).find((entry) => entry.id === preferredBook) ?? active(state.notebooks)[0] ?? notebookRoot(t("\u5B66\u4E60\u7B14\u8BB0"));
       if (!state.notebooks.includes(notebook)) newNotebooks.push(notebook);
-      const section = sectionRoot(t("\u5E38\u89C4"), notebook.id);
+      const section = sectionRoot(t("\u5E38\u89C4"), notebook.id, "section", current?.id);
       newSections.push(section);
       return section.id;
     }
@@ -72195,59 +72350,103 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       return dropMaterials(paper.pointFromEvent(event));
     });
     paperRoot.addEventListener("click", onPlace, true);
-    const importContent = async (file, fromUrl) => {
-      if (!file || !alive || importing) return;
-      importing = true;
-      let target;
+    function canImport() {
+      return alive && !importing && !applying && !libraryLocked && Boolean(library.data);
+    }
+    async function chooseImport() {
+      if (pickingFile || !canImport()) return;
+      pickingFile = true;
       try {
-        const stem = file.name.replace(/\.[^.]+$/, "");
-        if (file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf") {
-          const parts = await readPdf(file, (current, total) => {
-            busy = t("\u6B63\u5728\u5BFC\u5165 PDF {0}/{1}", current, total);
-            renderStatus();
-          });
-          if (!alive) return;
-          library.edit((state) => {
-            const sections = [...state.sections], notebooks = [...state.notebooks];
-            const destination = ensureSection(state, sections, notebooks);
-            const collectionId = id();
-            const pages = parts.map((part) => ({
-              ...blank(destination, `${stem} \xB7 ${part.pageNumber}`),
-              width: part.width,
-              height: part.height,
-              background: { ...part, collectionId, source: { title: file.name, page: part.pageNumber, url: fromUrl } }
-            }));
-            target = pages[0];
-            return { ...state, sections, notebooks, pages: [...state.pages, ...pages] };
-          }, root);
-        } else {
-          if (file.size > 2 * 1024 * 1024) throw new Error(t("\u8BF7\u5BFC\u5165 2 MiB \u4EE5\u5185\u7684 Markdown \u6587\u4EF6\u3002"));
-          const text3 = await file.text();
-          if (!alive) return;
-          library.edit((state) => {
-            const sections = [...state.sections], notebooks = [...state.notebooks];
-            target = importPageMarkdown(text3, { id: id(), title: stem, sectionId: ensureSection(state, sections, notebooks) });
-            return { ...state, sections, notebooks, pages: [...state.pages, target] };
-          }, root);
-        }
-        if (target) {
-          select(target);
-          await library.save();
-        }
+        const files = await pickFile(noteFileTypes, true);
+        if (files.length) await importContent(files);
       } finally {
+        pickingFile = false;
+      }
+    }
+    async function importContent(files, url) {
+      if (!canImport()) return;
+      const targetSection = sectionId ?? null, targetBook = notebookId ?? null, previousPage = pageId;
+      const controller = new AbortController();
+      const { signal } = controller;
+      importing = true;
+      currentImport = controller;
+      busy = t("\u6B63\u5728\u5BFC\u5165\u2026");
+      renderStatus();
+      try {
+        if (url) files = [await downloadPdf(url, signal)];
+        const pages = await prepareImport(files, {
+          readPdf,
+          signal,
+          fromUrl: url?.href,
+          progress(index, count, page, total) {
+            const batch = count > 1 ? t("\u6B63\u5728\u5BFC\u5165 {0}/{1}", index, count) : "";
+            const detail = total ? t("PDF \u7B2C {0}/{1} \u9875", page, total) : "";
+            busy = [batch, detail].filter(Boolean).join(" \xB7 ") || t("\u6B63\u5728\u5BFC\u5165\u2026");
+            renderStatus();
+          }
+        });
+        if (!alive || signal.aborted || !pages.length) return;
+        currentImport = null;
+        busy = t("\u6B63\u5728\u4FDD\u5B58\u2026");
+        renderStatus();
+        const followImport = previousPage === pageId && targetSection === (sectionId ?? null) && targetBook === (notebookId ?? null);
+        let first;
+        library.edit((state) => {
+          const sections = [...state.sections], notebooks = [...state.notebooks];
+          const destination = ensureSection(state, sections, notebooks, targetSection, targetBook);
+          if (targetBook && !state.notebooks.some((book) => book.id === targetBook && !book.deletedAt)) {
+            throw new Error(t("\u539F\u5206\u533A\u5DF2\u53D8\u66F4\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u5BFC\u5165\u4F4D\u7F6E\u3002"));
+          }
+          const added = pages.map((page) => ({ ...page, sectionId: destination }));
+          first = added[0];
+          const next = { ...state, sections, notebooks, pages: [...state.pages, ...added] };
+          if (new Blob([JSON.stringify({ state: next, expectedRevision: Number.MAX_SAFE_INTEGER })]).size > 128 * 1024 * 1024)
+            throw new Error(t("\u5BFC\u5165\u540E\u7B14\u8BB0\u5E93\u5C06\u8D85\u8FC7 128 MiB\uFF0C\u8BF7\u5148\u7CBE\u7B80\u7B14\u8BB0\u5E93\u3002"));
+          return next;
+        }, root);
+        if (followImport) select(first);
+        await library.save();
+        if (alive && (files.length > 1 || !followImport)) toast(t("\u5DF2\u5BFC\u5165 {0} \u4E2A\u6587\u4EF6\uFF0C\u5171 {1} \u9875\u3002", files.length, pages.length));
+      } catch (error3) {
+        if (!signal.aborted) throw error3;
+      } finally {
+        currentImport = null;
         importing = false;
         busy = "";
-        renderStatus();
+        if (alive) renderStatus();
       }
-    };
+    }
+    function handleFileDrag(event) {
+      if (editing || !event.dataTransfer?.types.includes("Files")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.type === "drop") {
+        delete root.dataset.fileDrop;
+        const files = Array.from(event.dataTransfer.files);
+        if (files.length) return importContent(files);
+      } else {
+        event.dataTransfer.dropEffect = canImport() ? "copy" : "none";
+        if (canImport()) root.dataset.fileDrop = t("\u677E\u5F00\u4EE5\u5BFC\u5165\u5F53\u524D\u5206\u533A");
+      }
+    }
+    const captureFiles = { signal: lifetime.signal, capture: true };
+    root.addEventListener("dragover", handleFileDrag, captureFiles);
+    root.addEventListener("drop", run(handleFileDrag), captureFiles);
+    root.addEventListener("dragleave", (event) => {
+      if (!root.contains(event.relatedTarget)) delete root.dataset.fileDrop;
+    }, captureFiles);
     const importUrl = async () => {
+      if (!canImport()) return;
       const text3 = await inputDialog(t("\u6253\u5F00\u5728\u7EBF PDF"), t("HTTPS \u94FE\u63A5"));
       if (!text3) return;
       const url = new URL(text3);
       if (url.protocol !== "https:" || url.username || url.password) throw new Error(t("\u8BF7\u8F93\u5165\u53EF\u516C\u5F00\u8BFB\u53D6\u7684 HTTPS PDF \u94FE\u63A5\u3002"));
+      await importContent([], url);
+    };
+    async function downloadPdf(url, signal) {
       let response;
       try {
-        response = await fetch(url, { credentials: "omit", signal: AbortSignal.timeout(3e4) });
+        response = await fetch(url, { credentials: "omit", signal: AbortSignal.any([signal, AbortSignal.timeout(3e4)]) });
       } catch {
         throw new Error(t("\u7AD9\u70B9\u672A\u5141\u8BB8\u76F4\u63A5\u8BFB\u53D6\uFF0C\u6216\u8FDE\u63A5\u8D85\u65F6\u3002\u53EF\u5148\u5728\u6D4F\u89C8\u5668\u4E0B\u8F7D\uFF0C\u518D\u4ECE\u672C\u5730\u5BFC\u5165\u3002"));
       }
@@ -72267,9 +72466,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         await reader.cancel().catch(() => {
         });
       }
-      const file = url.pathname.split("/").at(-1) || t("\u5728\u7EBF\u8D44\u6599.pdf");
-      await importContent(new File(chunks, file.endsWith(".pdf") ? file : `${file}.pdf`, { type: "application/pdf" }), url.href);
-    };
+      let file = url.pathname.split("/").at(-1) || t("\u5728\u7EBF\u8D44\u6599.pdf");
+      try {
+        file = decodeURIComponent(file);
+      } catch {
+      }
+      return new File(chunks, /\.pdf$/i.test(file) ? file : file + ".pdf", { type: "application/pdf" });
+    }
     const exportBackup = async () => {
       const data = library.data;
       if (!data) return;
@@ -72477,8 +72680,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           { className: "ntl-empty" },
           element2("span", { className: "ntl-empty-sheet", "aria-hidden": "true" }),
           element2("h2", {}, t("\u8FD9\u91CC\u8FD8\u6CA1\u6709\u9875\u9762")),
-          element2("p", {}, getPending().length ? t("\u65B0\u5EFA\u9875\u9762\u540E\u5373\u53EF\u653E\u7F6E\u6458\u5F55\u3002") : t("\u521B\u5EFA\u9875\u9762\uFF0C\u6216\u4ECE\u7F51\u9875\u548C PDF \u6458\u5F55\u5185\u5BB9\u3002")),
-          button2(t("\u65B0\u5EFA\u9875\u9762"), run(() => addPage()), { className: "ntl-mode-toggle" })
+          element2("p", {}, getPending().length ? t("\u65B0\u5EFA\u9875\u9762\u540E\u5373\u53EF\u653E\u7F6E\u6458\u5F55\u3002") : t("\u62D6\u5165 PDF\u3001Markdown \u6216 TXT\uFF0C\u4E5F\u53EF\u4EE5\u4E00\u6B21\u9009\u62E9\u591A\u4E2A\u6587\u4EF6\u3002")),
+          element2(
+            "div",
+            { className: "ntl-empty-actions" },
+            emptyImport,
+            button2(t("\u65B0\u5EFA\u9875\u9762"), run(() => addPage()), { className: "ntl-mode-toggle" })
+          )
         ));
         placement.hidden = true;
         return;
@@ -72525,10 +72733,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     function renderStatus(update = {}) {
       const error3 = update.error ?? library.error;
-      languagePicker.disabled = importing || applying || Boolean(update.locked);
-      const text3 = busy || (update.locked ? t("\u6B63\u5728\u6062\u590D\u2026") : update.pending ? t("\u5F85\u4FDD\u5B58") : library.data ? t("\u672C\u5730\u4FDD\u5B58") : t("\u6B63\u5728\u8F7D\u5165\u2026"));
-      status.dataset.state = error3 ? "error" : busy || update.locked || !library.data ? "busy" : update.pending ? "pending" : "saved";
+      toolbarImport.disabled = emptyImport.disabled = importing || libraryLocked || !library.data;
+      languagePicker.disabled = importing || applying || libraryLocked;
+      const text3 = busy || (libraryLocked ? t("\u6B63\u5728\u6062\u590D\u2026") : update.pending ? t("\u5F85\u4FDD\u5B58") : library.data ? t("\u672C\u5730\u4FDD\u5B58") : t("\u6B63\u5728\u8F7D\u5165\u2026"));
+      status.dataset.state = error3 ? "error" : busy || libraryLocked || !library.data ? "busy" : update.pending ? "pending" : "saved";
       const items2 = [element2("span", { className: "ntl-status-label" }, text3)];
+      if (currentImport) items2.push(button2(t("\u53D6\u6D88"), () => currentImport?.abort(), { "aria-label": t("\u53D6\u6D88\u5BFC\u5165") }));
       if (error3) items2.push(element2("span", { className: "ntl-error" }, error3.message));
       if (error3?.status === 409) items2.push(button2(t("\u4E0B\u8F7D\u672C\u7A97\u53E3\u526F\u672C"), run(exportBackup)), button2(t("\u91CD\u8F7D"), run(async () => {
         if (await confirmDialog(t("\u91CD\u65B0\u8F7D\u5165"), t("\u91CD\u8F7D\u4F1A\u7528\u78C1\u76D8\u4E0A\u7684\u7248\u672C\u66FF\u6362\u672C\u7A97\u53E3\u5C1A\u672A\u4FDD\u5B58\u7684\u7F16\u8F91\u3002"), t("\u91CD\u8F7D"))) await library.load(true);
@@ -72542,6 +72752,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     const unsubscribe = library.subscribe((update) => {
       if (!alive) return;
+      libraryLocked = Boolean(update.locked);
       if (update.structure) {
         reconcileSelection();
         renderNavigation();
@@ -72566,20 +72777,20 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           if (url) openWeb(url);
         }],
         ...openPadNote ? [[t("\u8FDE\u63A5 PadNote"), openPadNote]] : [],
-        [t("\u5BFC\u5165 PDF \u6216 Markdown"), async () => {
-          const [file] = await pickFile(".pdf,.md,.markdown,application/pdf,text/markdown");
-          await importContent(file);
-        }],
+        [importLabel, chooseImport],
         [t("\u6253\u5F00\u5728\u7EBF PDF"), importUrl],
         [t("\u5BFC\u51FA\u53EF\u7F16\u8F91\u5907\u4EFD"), exportBackup],
         [t("\u6062\u590D\u5907\u4EFD"), restoreBackup],
         [t("\u56DE\u6536\u7AD9"), recycleBin],
-        ...updatePlugin ? [[t("\u68C0\u67E5\u63D2\u4EF6\u66F4\u65B0"), updatePlugin]] : []
+        ...updatePlugin ? [[t("\u68C0\u67E5\u63D2\u4EF6\u66F4\u65B0"), () => {
+          if (importing || libraryLocked) throw new Error(t("\u8BF7\u7B49\u5F85\u5BFC\u5165\u6216\u6062\u590D\u5B8C\u6210\u540E\u518D\u66F4\u65B0\u3002"));
+          return updatePlugin();
+        }]] : []
       ], "ntl-page-menu");
       more.querySelector(".ntl-menu-items").append(languagePicker);
       return more;
     }
-    toolbar.append(navigationToggle, element2("strong", { className: "ntl-library-title" }, t("\u7B14\u8BB0\u76EE\u5F55")), titlebar);
+    toolbar.append(navigationToggle, toolbarImport, element2("strong", { className: "ntl-library-title" }, t("\u7B14\u8BB0\u76EE\u5F55")), titlebar);
     if (focusControl) toolbar.append(focusControl);
     library.load().then(() => {
       if (!alive) return;
@@ -72592,6 +72803,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     });
     return () => {
       alive = false;
+      currentImport?.abort();
+      delete root.dataset.fileDrop;
       layoutObserver.disconnect();
       modeObserver.disconnect();
       lifetime.abort();
@@ -72957,7 +73170,663 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var paper_default = '.nl-paper {\n  --nl-paper-ink: #26394f;\n  --nl-paper-page: #fffef9;\n  --nl-paper-faint: #e0e7ef;\n  --nl-paper-blue: #245fa2;\n  --nl-paper-mat: var(--ntl-mat, #edf1f5);\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n  background: var(--nl-paper-mat);\n  color: var(--ntl-ink, var(--nl-paper-ink));\n  font: 13px/1.45 var(--ntl-font, system-ui, "Microsoft YaHei", sans-serif);\n}\n\n.nl-paper *, .nl-paper *::before, .nl-paper *::after { box-sizing: border-box; }\n.nl-paper [hidden] { display: none; }\n\n.nl-paper-toolbar, .nl-paper-format, .nl-paper-pen, .nl-paper-link-form {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 3px 7px;\n  padding: 5px 9px;\n  background: var(--ntl-surface, #fff);\n  border-bottom: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n\n.nl-paper-toolbar { position: relative; z-index: 5; justify-content: space-between; }\n.nl-paper[data-mode="read"] .nl-paper-toolbar { justify-content: flex-end; }\n.nl-paper-format, .nl-paper-pen, .nl-paper-link-form { background: var(--ntl-rail, #f8fafc); }\n\n.nl-paper-tools, .nl-paper-actions, .nl-paper-zoom {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 2px;\n  min-width: 0;\n}\n\n.nl-paper-toolbar .nl-paper-shapes > summary,\n.nl-paper-button {\n  min-width: 27px;\n  min-height: 28px;\n  padding: 3px 5px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n}\n\n.nl-paper-button:hover {\n  background: var(--ntl-hover, #edf3fb);\n}\n\n.nl-paper-shapes[open] > summary,\n.nl-paper-shapes > summary[data-active="true"],\n.nl-paper-button:is([aria-pressed="true"], [aria-expanded="true"]) {\n  background: var(--ntl-tint, #e7f1fe);\n  color: var(--ntl-ink, var(--nl-paper-blue));\n  font-weight: 600;\n}\n\n.nl-paper-shapes > summary::after { width: 5px; height: 5px; }\n.nl-paper-shapes .ntl-menu-items { min-width: 94px; }\n\n.nl-paper-history { font-size: 16px; line-height: 1; }\n\n.nl-paper-delete {\n  position: relative;\n  display: inline-grid;\n  place-items: center;\n}\n\n.nl-paper-delete::before {\n  width: 9px;\n  height: 10px;\n  margin-top: 3px;\n  border: 1px solid currentColor;\n  border-radius: 0 0 2px 2px;\n  content: "";\n}\n\n.nl-paper-delete::after {\n  position: absolute;\n  inset-block-start: 7px;\n  width: 12px;\n  height: 1px;\n  background: currentColor;\n  content: "";\n}\n\n.nl-paper-ask:not(:disabled) {\n  padding-inline: 7px;\n  background: var(--ntl-fill, #245fa2);\n  color: var(--ntl-on-accent, #fff);\n  font-weight: 600;\n}\n\n.nl-paper-ask:not(:disabled):hover { background: var(--ntl-fill-hover, #184d92); }\n\n.nl-paper-button:disabled { opacity: .46; cursor: default; }\n.nl-paper-button:disabled:hover { background: transparent; }\n\n.nl-paper-button:focus-visible, .nl-paper :is(input, summary, .nl-paper-move, .nl-paper-resize):focus-visible {\n  outline: 2px solid var(--ntl-accent, var(--nl-paper-blue));\n  outline-offset: 1px;\n}\n\n.nl-paper-color {\n  width: 24px;\n  height: 24px;\n  padding: 2px;\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  background: var(--ntl-surface, #fff);\n}\n\n.nl-paper-size { width: 50px; accent-color: var(--ntl-accent, var(--nl-paper-blue)); }\n\n.nl-paper-link-form input {\n  min-width: 0;\n  color: inherit;\n  background: var(--ntl-surface, #fff);\n  border: 1px solid var(--ntl-line, var(--nl-paper-faint));\n  border-radius: 5px;\n  padding: 5px 7px;\n  font: inherit;\n}\n\n.nl-paper-viewport {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 18px;\n}\n\n.nl-paper-sheet-frame {\n  position: relative;\n  margin-inline: auto;\n  overflow: hidden;\n  box-shadow: 0 0 0 1px #5a6a8126, 0 3px 10px #23344e14;\n}\n\n@container (max-width: 450px) {\n  .nl-paper-toolbar { padding-inline: 5px; gap: 2px 6px; }\n  .nl-paper-viewport { padding: 11px; }\n}\n.nl-paper-sheet {\n  position: relative;\n  isolation: isolate;\n  transform-origin: top left;\n  background: var(--nl-paper-page);\n  color: var(--nl-paper-ink);\n  overflow: hidden;\n}\n.nl-paper-sheet[data-reading] { --nl-paper-page: #fff; }\n.nl-paper-viewport[data-reflow] { padding: 0; background: var(--ntl-surface, white); }\n.nl-paper-viewport[data-reflow] .nl-paper-sheet-frame { box-shadow: none; }\n.nl-paper-sheet[data-reflow] { --nl-paper-page: var(--ntl-surface, white); }\n.nl-paper-sheet[data-reflow] .nl-paper-prose {\n  --nl-note-heading: var(--ntl-ink, #20272b);\n  --nl-note-muted: var(--ntl-muted, #526174);\n  --nl-note-line: var(--ntl-line, #dfe4e6);\n  --nl-note-wash: var(--ntl-rail, #f3f5f6);\n  color: var(--ntl-ink, #22282c);\n  font: 16px/1.72 var(--ntl-font, "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif);\n  padding: 0;\n}\n.nl-paper-sheet[data-reflow] .nl-paper-prose .nl-note-figure { min-width: 0; background: var(--nl-paper-page); }\n.nl-paper-sheet[data-reflow] .nl-paper-prose .nl-flow-steps { gap: .55em; }\n.nl-paper-sheet[data-reflow] .nl-flow-step { color: #243c35; container: nl-flow / inline-size; }\n@container nl-flow (min-width: 13em) and (max-width: 25em) {\n  .nl-flow-visual:has(> .nl-flow-branch:nth-child(4):last-child) {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}\n.nl-paper-sheet[data-reflow] .nl-paper-table-scroll { max-width: 100%; overflow-x: auto; }\n.nl-paper-sheet[data-reflow] .nl-math-frame { display: block; min-width: 0; }\n.nl-paper-sheet[data-reflow] .nl-math-frame[data-overflow]::after {\n  content: attr(data-overflow);\n  display: block;\n  margin: -.55em 0 .8em;\n  color: var(--nl-note-muted);\n  font: 12px/1.5 var(--ntl-font, system-ui, sans-serif);\n}\n.nl-paper-sheet[data-reflow] .nl-paper-prose :is(.nl-paper-display-math, .nl-paper-formula[data-display="block"]) math {\n  width: max-content;\n  min-width: 100%;\n}\n.nl-paper-sheet[data-tool="text"] { cursor: text; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) {\n  cursor: crosshair;\n  touch-action: none;\n  user-select: none;\n}\n.nl-paper-background, .nl-paper-ink, .nl-paper-objects, .nl-paper-selection {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n}\n.nl-paper-background {\n  object-fit: fill;\n  pointer-events: none;\n  user-select: none;\n}\n.nl-paper-ink, .nl-paper-selection { pointer-events: none; }\n.nl-paper-objects { z-index: 1; }\n.nl-paper-ink { z-index: 2; }\n.nl-paper-selection { z-index: 3; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-objects { pointer-events: none; }\n.nl-paper-block {\n  position: absolute;\n  border: 1px solid transparent;\n  min-width: 0;\n  min-height: var(--nl-paper-block-min-height, 0);\n  color: var(--nl-paper-ink);\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:not([data-placement="fixed"]) { min-height: 0; }\n.nl-paper[data-mode="edit"] .nl-paper-block:is(:hover, :focus-within, .is-selected),\n.nl-paper[data-mode="read"] .nl-paper-block.is-selected[data-kind="image"] { border-color: #94b3d9; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-block { border-color: transparent; }\n.nl-paper-edit {\n  outline: none;\n  min-height: 38px;\n  padding: 6px 8px;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  overflow-x: auto;\n  font: 18px/1.5 system-ui, "Microsoft YaHei", sans-serif;\n}\n.nl-paper-edit h2, .nl-paper-edit h3 { margin-block: 0.25em; font-weight: 700; line-height: 1.25; }\n.nl-paper-edit h2 { font-size: 1.35em; }\n.nl-paper-edit h3 { font-size: 1.15em; }\n.nl-paper-edit p { margin-block: 0.2em; }\n.nl-paper-edit ol, .nl-paper-edit ul { margin-block: 0.2em; padding-left: 1.45em; }\n.nl-paper-edit ol { list-style: decimal outside; }\n.nl-paper-edit ul { list-style: disc outside; }\n.nl-paper-edit a, .nl-paper-reference:is(a, button) { color: var(--nl-paper-blue); text-decoration: underline; }\n.nl-paper-edit table { border-collapse: collapse; max-width: 100%; }\n.nl-paper-edit th, .nl-paper-edit td {\n  min-width: 5em;\n  overflow-wrap: break-word;\n  padding: 3px 7px;\n  border: 1px solid #a2b4c7;\n}\n.nl-paper-edit th { font-weight: 700; }\n.nl-paper-edit input[type="checkbox"] { accent-color: var(--nl-paper-blue); cursor: pointer; }\n.nl-paper-edit input[type="checkbox"]:disabled { cursor: default; }\n.nl-note-original {\n  padding: 4px 8px;\n  color: #526174;\n  font-size: 14px;\n}\n.nl-note-original summary { cursor: pointer; }\n.nl-note-original p {\n  max-height: 11em;\n  margin: .35em 0 0;\n  overflow: auto;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n}\n.nl-two-card {\n  display: grid;\n  gap: 8px;\n  padding: 13px 15px;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n  font-size: 18px;\n}\n.nl-two-card h3 { margin: 0; font-size: 1.18em; }\n.nl-two-card p { margin: 0; }\n.nl-card-description, .nl-card-explanation { color: #526174; font-size: .9em; }\n.nl-card-rules { display: flex; gap: 5px; flex-wrap: wrap; }\n.nl-two-card .nl-paper-button { font-size: .9em; border-color: #c8d7e5; }\n.nl-two-card .nl-paper-button[aria-pressed="true"] { background: #dceaf9; color: #173e70; }\n.nl-card-graph { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }\n.nl-card-row { display: grid; grid-template-columns: 2em minmax(0, 1fr) 3em; gap: 8px; align-items: center; }\n.nl-card-percent { text-align: end; }\n.nl-card-track { display: block; height: .56em; border-radius: 4px; background: #e0e8f0; }\n.nl-card-fill { display: block; height: 100%; border-radius: inherit; background: #346bab; }\n.nl-card-field { display: grid; gap: 3px; font-size: .9em; font-weight: 600; }\n.nl-card-field p { white-space: pre-wrap; font-weight: 400; }\n.nl-card-field textarea {\n  width: 100%;\n  min-width: 0;\n  padding: 3px 6px;\n  border: 1px solid #c8d7e5;\n  border-radius: 4px;\n  background: #fff;\n  color: inherit;\n  font: inherit;\n  font-weight: 400;\n  resize: vertical;\n}\n.nl-card-ask { justify-self: start; }\n.nl-note-figure {\n  display: grid;\n  gap: .55em;\n  margin-block: .7em;\n  padding: .7em .85em;\n  border: 1px solid #c8d7e5;\n  border-radius: 8px;\n  background: #f7fafd;\n  color: var(--nl-paper-ink);\n}\n.nl-note-figure h3, .nl-note-figure p { margin: 0; }\n.nl-figure-controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: .35em .45em;\n}\n.nl-figure-option {\n  display: flex;\n  align-items: center;\n  gap: .45em;\n  min-width: 0;\n  max-width: 100%;\n}\n.nl-figure-arrow { color: #52719b; }\n.nl-figure-control.nl-paper-button {\n  border-color: #b6c9de;\n  color: #25496d;\n  background: #fff;\n  font-size: .88em;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n.nl-figure-control.nl-paper-button[aria-pressed="true"] {\n  border-color: #759bc9;\n  color: #173e70;\n  background: #dceaf9;\n}\n.nl-figure-detail {\n  padding: .45em .6em;\n  border-radius: 4px;\n  background: #eaf2fa;\n  font-size: .9em;\n}\n.nl-figure-scale { color: #526174; font-size: .8em; }\n.nl-flow-steps {\n  display: grid; gap: .6em; padding: 0 !important; margin: 0 !important; list-style: none !important;\n}\n.nl-flow-step {\n  display: grid; gap: .23em; min-width: 0; padding: .36em .52em .48em;\n  border: 1px solid #d7ddd8; border-radius: 7px; background: #fbfcf9;\n}\n.nl-flow-step.is-current { border-color: #739b90; background: #f0f6f1; }\n.nl-flow-step .nl-flow-step-title { justify-self: start; max-width: 100%; min-height: 0; padding: .2em .56em; }\n.nl-flow-visual {\n  display: grid; gap: .36em;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6em, calc((100% - (var(--nl-flow-groups) - 1) * .36em) / var(--nl-flow-groups)))), 1fr));\n}\n.nl-flow-branch { display: grid; justify-items: center; align-content: start; min-width: 0; position: relative; row-gap: 1.18em; padding: .18em .13em .04em; }\n.nl-flow-inputs { align-self: end; display: flex; justify-content: center; align-items: end; flex-wrap: wrap; gap: .08em .25em; min-width: 0; max-width: 100%; }\n.nl-flow-input, .nl-flow-result { min-width: 0; max-width: 100%; box-sizing: border-box; padding: .06em .4em; border-radius: 4px; overflow-wrap: anywhere; text-align: center; font: 600 .94em/1.32 system-ui, sans-serif; }\n.nl-flow-input { border: 1px solid #acbeb6; background: #fff; color: #29443c; }\n.nl-flow-operator { align-self: center; color: #975136; font-weight: 700; }\n.nl-flow-result { border: 1px solid #28695d; background: #2c6558; color: white; }\n.nl-flow-inputs, .nl-flow-result { position: relative; z-index: 1; }\n.nl-flow-notes summary { cursor: pointer; font-size: .82em; color: #52635d; }\n.nl-flow-notes[hidden] { display: none; }\n.nl-figure-row {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(1em, 3fr) minmax(0, 1fr);\n  gap: .45em;\n  align-items: center;\n  font-size: .9em;\n}\n.nl-figure-value { text-align: end; }\n.nl-figure-error { color: #a92d39; }\n.nl-figure-canvas {\n  position: absolute;\n  inset: 0;\n  display: block;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n.nl-diagram-surface, .nl-plot-surface { position: relative; min-width: 0; }\n.nl-diagram-surface {\n  display: grid;\n  gap: 1.9em;\n  padding: .22em .55em;\n}\n.nl-diagram-surface[data-side-routes] { padding-inline-end: 1.85em; }\n.nl-diagram-level {\n  position: relative;\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  align-items: stretch;\n  gap: .58em .8em;\n}\n.nl-note-figure .nl-diagram-node {\n  flex: 1 1 8.2em;\n  min-height: 2.55em;\n  max-width: 14.5em;\n  border-radius: 7px;\n}\n.nl-diagram-connections, .nl-figure-caption {\n  color: var(--nl-note-muted, #526174);\n  font-size: .85em;\n}\n.nl-plot-surface { height: clamp(172px, 11em, 285px); }\n.nl-plot-axis, .nl-plot-probe {\n  color: var(--nl-note-muted, #526174);\n  font-size: .88em;\n}\n.nl-plot-axis-x { text-align: center; }\n.nl-plot-legend .nl-plot-series { display: inline-flex; align-items: center; gap: .45em; }\n.nl-plot-key { flex: none; width: .62em; height: .62em; border-radius: 50%; }\n.nl-plot-probe { display: flex; align-items: center; gap: .7em; }\n.nl-plot-probe input { flex: 1; min-width: 0; accent-color: #2b777a; }\n.nl-plot-readout { display: block; font-variant-numeric: tabular-nums; }\n.nl-paper-formula {\n  display: inline-block;\n  max-width: 100%;\n  vertical-align: baseline;\n  border-radius: 3px;\n  cursor: text;\n}\n.nl-paper-formula[data-display="block"] {\n  display: block;\n  margin-block: .35em;\n  overflow: auto;\n}\n.nl-paper[data-mode="edit"] .nl-paper-formula:has(math):hover { background: #edf4fd; }\n.nl-paper-formula:focus-visible {\n  outline: 2px solid var(--nl-paper-blue);\n  outline-offset: 2px;\n}\n.nl-paper-formula-source {\n  display: inline-block;\n  width: min(20em, 100%);\n  min-width: 5em;\n  max-width: 100%;\n  padding: 2px 4px;\n  border: 1px solid #94b3d9;\n  border-radius: 4px;\n  background: #f4f8fd;\n  color: var(--nl-paper-ink);\n  resize: none;\n  vertical-align: middle;\n  font: 15px/1.4 Consolas, monospace;\n}\n.nl-paper-formula[data-display="block"] .nl-paper-formula-source {\n  display: block;\n  width: 100%;\n  resize: vertical;\n}\n.nl-paper-markdown-toggle {\n  display: block;\n  margin: 2px 4px 0 auto;\n  padding: 2px 6px;\n  border: 1px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--nl-paper-blue);\n  font: inherit;\n  cursor: pointer;\n}\n.nl-paper-markdown-toggle:focus-visible, .nl-paper-markdown-toggle:hover { background: #e7f1fe; }\n.nl-paper-sheet:not([data-tool="select"]):not([data-tool="text"]) .nl-paper-markdown-toggle {\n  visibility: hidden;\n}\n.nl-paper-markdown-source {\n  width: 100%;\n  min-height: 122px;\n  display: block;\n  resize: vertical;\n  padding: 6px 8px;\n  color: var(--nl-paper-ink);\n  background: #f4f8fd;\n  border: 0;\n  outline: 0;\n  font: 16px/1.5 Consolas, monospace;\n}\n.nl-paper-reading-block > .nl-paper-edit {\n  color: #1f242a;\n  font: 23px/1.64 "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;\n}\n.nl-paper-sheet[data-reading] .nl-paper-markdown-toggle {\n  position: absolute;\n  inset: -1.65em 0 auto auto;\n  opacity: 0;\n}\n.nl-paper-sheet[data-reading] .nl-paper-block:is(:hover, :focus-within, .is-selected) .nl-paper-markdown-toggle {\n  opacity: 1;\n}\n.nl-paper-edit.nl-paper-prose {\n  --nl-note-line: #e0e3e7;\n  --nl-note-wash: #f3f5f6;\n  --nl-note-heading: #192026;\n  --nl-note-muted: #555d65;\n  padding-block: 8px;\n}\n.nl-paper-markdown-preview { white-space: normal; }\n.nl-paper-edit.nl-paper-prose > :first-child { margin-block-start: 0; }\n.nl-paper-edit.nl-paper-prose > :last-child { margin-block-end: 0; }\n.nl-paper-edit.nl-paper-prose p { margin-block: 0 .8em; }\n.nl-paper-edit.nl-paper-prose :is(h1, h2, h3, h4, h5, h6) {\n  margin-block: 1.35em .42em;\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  line-height: 1.36;\n}\n.nl-paper-edit.nl-paper-prose h1 { font-size: 1.43em; }\n.nl-paper-edit.nl-paper-prose h2 { font-size: 1.19em; }\n.nl-paper-edit.nl-paper-prose h3 { font-size: 1.04em; }\n.nl-paper-edit.nl-paper-prose h2 + h3 { margin-block-start: .62em; }\n.nl-paper-edit.nl-paper-prose :is(h4, h5, h6) { font-size: .98em; }\n.nl-paper-edit.nl-paper-prose :is(ol, ul) { margin-block: .4em .88em; }\n.nl-paper-edit.nl-paper-prose li + li { margin-block-start: .17em; }\n.nl-paper-edit.nl-paper-prose li::marker { color: var(--nl-note-muted); }\n.nl-paper-edit.nl-paper-prose blockquote {\n  margin: .8em 0 1em;\n  padding: .04em 0 .04em .85em;\n  border-inline-start: 3px solid #c8ced4;\n  color: var(--nl-note-muted);\n}\n.nl-paper-edit.nl-paper-prose blockquote > :last-child { margin-bottom: 0; }\n.nl-paper-edit.nl-paper-prose table {\n  width: 100%;\n  margin-block: .65em 1.15em;\n  font-size: .9em;\n  font-variant-numeric: tabular-nums;\n  line-height: 1.5;\n}\n.nl-paper-edit.nl-paper-prose :is(td, th) {\n  min-width: 0;\n  padding: .48em .52em;\n  border: 0;\n  border-bottom: 1px solid var(--nl-note-line);\n  overflow-wrap: anywhere;\n  vertical-align: top;\n}\n.nl-paper-edit.nl-paper-prose th {\n  color: var(--nl-note-heading);\n  font-weight: 650;\n  overflow-wrap: break-word;\n  text-align: start;\n}\n.nl-paper-edit.nl-paper-prose tr > :first-child { min-width: 5.4em; padding-inline-start: 0; }\n.nl-paper-edit.nl-paper-prose tr > :last-child { padding-inline-end: 0; }\n.nl-paper-edit.nl-paper-prose tbody tr:last-child > td { border-bottom: 0; }\n.nl-paper-edit.nl-paper-prose hr {\n  margin-block: 1.15em;\n  border: 0;\n  border-top: 1px solid var(--nl-note-line);\n}\n.nl-paper-markdown-preview .nl-paper-display-math,\n.nl-paper-reading-block .nl-paper-formula[data-display="block"] {\n  display: block;\n  max-width: 100%;\n  margin-block: .69em .87em;\n  padding-block: .18em;\n  overflow-x: auto;\n  overflow-y: hidden;\n  font-size: min(1em, 20px);\n}\n.nl-paper-markdown-preview :is(.katex-error, .nl-paper-math-delimiter-error) {\n  color: #982e30;\n  text-decoration: underline dotted;\n  text-underline-offset: .15em;\n}\n.nl-paper-prose .nl-note-figure {\n  gap: .65em;\n  margin-block: .85em 1.15em;\n  padding: .78em .84em;\n  border-color: var(--nl-note-line);\n  border-radius: 10px;\n  background: #fff;\n  color: inherit;\n}\n.nl-paper-prose .nl-note-figure :is(h3, p) { margin: 0; }\n.nl-paper-prose .nl-note-figure .nl-figure-control {\n  padding: .3em .58em;\n  border-color: #d9dfe3;\n  color: #414c55;\n  font-weight: 600;\n}\n.nl-paper-prose .nl-note-figure .nl-figure-control[aria-pressed="true"] {\n  border-color: #80aaa9;\n  background: #eaf4f3;\n  color: #205b5d;\n}\n.nl-paper-prose .nl-figure-arrow, .nl-paper-prose .nl-figure-scale { color: var(--nl-note-muted); }\n.nl-paper-prose .nl-figure-detail { background: var(--nl-note-wash); }\n.nl-paper-prose .nl-figure-graph .nl-card-track { background: #e9eeef; }\n.nl-paper-prose .nl-figure-graph .nl-card-fill { background: #327c7e; }\n.nl-paper-prose :not(pre) > code {\n  padding: .03em .28em;\n  border-radius: 4px;\n  background: var(--nl-note-wash);\n  font-size: .89em;\n}\n.nl-paper-edit pre {\n  padding: 5px 7px;\n  background: #eef3f8;\n  white-space: pre-wrap;\n}\n.nl-paper-edit.nl-paper-prose pre {\n  padding: .56em .72em;\n  border-radius: 7px;\n  background: var(--nl-note-wash);\n  font-size: .88em;\n}\n.nl-paper-move, .nl-paper-resize {\n  position: absolute;\n  display: none;\n  color: var(--nl-paper-blue);\n  background: #eff6ff;\n  border: 1px solid #94b3d9;\n  z-index: 4;\n  padding: 0;\n  touch-action: none;\n}\n.nl-paper-move {\n  left: -1px;\n  top: -22px;\n  height: 22px;\n  min-width: 26px;\n  border-radius: 4px 4px 0 0;\n  cursor: grab;\n}\n.nl-paper-resize {\n  right: -3px;\n  bottom: -3px;\n  width: 13px;\n  height: 13px;\n  border-radius: 3px;\n  cursor: nwse-resize;\n}\n.nl-paper-sheet[data-tool="select"] .nl-paper-block:is(.is-selected, :hover, :focus-within) :is(.nl-paper-move, .nl-paper-resize) {\n  display: block;\n}\n.nl-paper-object-image { display: block; width: 100%; object-fit: fill; user-select: none; }\n.nl-paper-file {\n  appearance: none;\n  display: block;\n  max-width: 100%;\n  margin: 4px;\n  padding: 5px 9px;\n  border: 1px solid var(--nl-paper-faint);\n  border-radius: 6px;\n  color: var(--nl-paper-blue);\n  background: #f4f7ff;\n  font: 15px/1.4 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}\n.nl-paper-reference {\n  display: block;\n  width: fit-content;\n  max-width: 100%;\n  margin: 1px 8px 4px;\n  color: #526b84;\n  font: 13px/1.35 system-ui, "Microsoft YaHei", sans-serif;\n  overflow-wrap: anywhere;\n}\n.nl-paper-reference:is(button) {\n  padding: 0;\n  border: 0;\n  background: transparent;\n  text-align: start;\n  cursor: pointer;\n}\n.nl-paper-live:not(:empty) {\n  margin: 0;\n  padding: 5px 9px;\n  color: var(--ntl-muted, #45617f);\n  background: var(--ntl-rail, #f8fafc);\n  border-top: 1px solid var(--ntl-line, var(--nl-paper-faint));\n}\n.nl-paper-live:empty { display: none; }\n';
 
   // lib/client.css
-  var client_default = ':is(.ntl-notebook, .ntl-dialog, .ntl-toast, .nl-paper-export) {\n  --ntl-surface: var(--dsw-alias-bg-layer-1, #fff);\n  --ntl-ink: var(--dsw-alias-label-primary, #1b2433);\n  --ntl-muted: var(--dsw-alias-label-secondary, #526174);\n  --ntl-line: var(--dsw-alias-border-l2, #dfe4ec);\n  --ntl-accent: var(--dsw-alias-state-business-primary, #315fb4);\n  --ntl-on-accent: var(--dsw-alias-label-primary-foreground, #fff);\n  --ntl-fill: var(--dsw-alias-button-primary-fill, #315fb4);\n  --ntl-fill-hover: var(--dsw-alias-button-primary-hover, #254b93);\n  --ntl-hover: var(--dsw-alias-interactive-bg-hover, #edf0f5);\n  --ntl-tint: color-mix(in srgb, var(--ntl-accent) 11%, var(--ntl-surface));\n  --ntl-rail: color-mix(in srgb, var(--ntl-ink) 3%, var(--ntl-surface));\n  --ntl-mat: color-mix(in srgb, var(--ntl-ink) 5%, var(--ntl-surface));\n  --ntl-error: var(--dsw-alias-state-error, #bb3043);\n  --ntl-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;\n}\n\n.ntl-host, .ntl-notebook {\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  box-sizing: border-box;\n}\n\n.ntl-notebook {\n  display: flex;\n  flex-direction: column;\n  container-type: inline-size;\n  color: var(--ntl-ink);\n  background: var(--ntl-surface);\n  font: 13px/1.45 var(--ntl-font);\n}\n\n.ntl-notebook *, .ntl-notebook *::before, .ntl-notebook *::after {\n  box-sizing: border-box;\n}\n\n.ntl-notebook [hidden] { display: none; }\n\n.ntl-workspace-bar, .ntl-workspace-identity, .ntl-workspace-actions,\n.ntl-pagebar, .ntl-bookpick, .ntl-placement, .ntl-workspace-footer {\n  display: flex;\n  align-items: center;\n}\n\n.ntl-workspace-bar {\n  position: relative;\n  z-index: 14;\n  flex: none;\n  gap: 7px;\n  min-height: 40px;\n  padding: 4px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n}\n\n.ntl-workspace-identity { gap: 8px; }\n.ntl-workspace-identity strong { font-size: 14px; font-weight: 650; white-space: nowrap; }\n.ntl-workspace-actions { gap: 6px; flex-wrap: wrap; }\n\n.ntl-workspace-bar button, .ntl-mode-toggle, .ntl-menu summary, .ntl-menu-items button,\n.ntl-placement button, .ntl-status button, .ntl-dialog button, .ntl-launch {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 30px;\n  padding: 4px 8px;\n  border: 1px solid transparent;\n  border-radius: 6px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  white-space: nowrap;\n}\n\n.ntl-workspace-bar button:hover, .ntl-mode-toggle:hover, .ntl-menu summary:hover, .ntl-menu[open] > summary,\n.ntl-menu-items button:hover, .ntl-placement button:hover, .ntl-status button:hover,\n.ntl-dialog button:hover, .ntl-tree:hover, .ntl-launch:hover {\n  background: var(--ntl-hover, var(--dsw-alias-interactive-bg-hover, #edf0f5));\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary {\n  border-color: var(--ntl-fill);\n  background: var(--ntl-fill);\n  color: var(--ntl-on-accent);\n  font-weight: 600;\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary:hover {\n  background: var(--ntl-fill-hover);\n  border-color: var(--ntl-fill-hover);\n}\n\n.ntl-dialog button:not(.ntl-primary), .ntl-placement button:not(.ntl-primary) {\n  border-color: var(--ntl-line);\n}\n\n.ntl-dialog button:disabled { opacity: .48; cursor: default; }\n\n.ntl-new-label { display: inline-flex; align-items: center; gap: 5px; }\n.ntl-new-label [aria-hidden] { font-size: 16px; line-height: 1; }\n.ntl-launch { margin-inline: 6px; }\n\n.ntl-workspace-bar .ntl-icon-button, .ntl-menu-icon > summary {\n  width: 30px;\n  min-width: 30px;\n  padding: 0;\n}\n\n.ntl-icon-button[aria-expanded="true"] {\n  background: var(--ntl-tint);\n  color: var(--ntl-accent);\n}\n\n.ntl-icon-library {\n  position: relative;\n  display: block;\n  width: 16px;\n  height: 13px;\n  border: 1.5px solid currentColor;\n  border-radius: 3px;\n}\n\n.ntl-icon-library::after {\n  position: absolute;\n  inset: 0 auto 0 4px;\n  width: 1.5px;\n  background: currentColor;\n  content: "";\n}\n\n:is(.ntl-notebook, .ntl-dialog) :is(button, summary, select, input, textarea):focus-visible,\n.ntl-pagebar h2:focus-visible {\n  outline: 2px solid var(--ntl-accent);\n  outline-offset: 2px;\n}\n\n.ntl-language, .ntl-bookpick select, .ntl-search input,\n.ntl-dialog :is(input, select, textarea) {\n  min-width: 0;\n  max-width: 100%;\n  min-height: 30px;\n  padding: 4px 7px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  font: inherit;\n}\n\n.ntl-language { cursor: pointer; color: var(--ntl-muted); background: var(--ntl-rail); }\n.ntl-language:disabled { opacity: .5; cursor: default; }\n\n.ntl-workspace-grid {\n  flex: 1;\n  display: grid;\n  grid-template-columns: clamp(160px, 25%, 220px) minmax(0, 1fr);\n  min-height: 0;\n}\n\n.ntl-notebook:is([data-library="closed"], [data-layout="compact"]) .ntl-workspace-grid {\n  grid-template-columns: minmax(0, 1fr);\n}\n\n.ntl-library {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  border-inline-end: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-nav-head {\n  position: relative;\n  z-index: 10;\n  display: grid;\n  gap: 8px;\n  padding: 12px 10px 8px;\n}\n\n.ntl-bookpick { gap: 4px; }\n.ntl-bookpick select {\n  flex: 1;\n  width: 100%;\n  font-weight: 600;\n}\n\n.ntl-search { position: relative; color: var(--ntl-muted); }\n\n.ntl-search::before, .ntl-search::after {\n  position: absolute;\n  inset-inline-start: 10px;\n  pointer-events: none;\n  content: "";\n}\n\n.ntl-search::before {\n  top: 10px;\n  width: 8px;\n  height: 8px;\n  border: 1.4px solid currentColor;\n  border-radius: 50%;\n}\n\n.ntl-search::after {\n  top: 17px;\n  inset-inline-start: 17px;\n  width: 4px;\n  height: 1.4px;\n  transform: rotate(45deg);\n  transform-origin: left;\n  background: currentColor;\n}\n\n.ntl-search input { width: 100%; padding-inline-start: 27px; }\n.ntl-search input::placeholder { color: var(--ntl-muted); }\n\n.ntl-nav-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 0 10px 12px;\n}\n\n.ntl-nav-label {\n  padding: 9px 8px 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  font-weight: 650;\n}\n\n.ntl-sections-wrap { margin-bottom: 8px; }\n\n.ntl-sections, .ntl-pages { display: grid; gap: 2px; }\n\n.ntl-tree {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  min-height: 32px;\n  padding: 5px 7px;\n  padding-inline-start: calc(7px + var(--ntl-indent, 0px));\n  border: 0;\n  border-inline-start: 2px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--ntl-ink);\n  cursor: pointer;\n  text-align: start;\n  font: inherit;\n}\n\n.ntl-tree[aria-current] {\n  border-inline-start-color: var(--ntl-accent);\n  background: var(--ntl-tint);\n  color: var(--ntl-ink);\n  font-weight: 650;\n}\n\n.ntl-tree:is(.ntl-section-row, .ntl-page-row)::before {\n  width: 10px;\n  height: 12px;\n  flex: 0 0 10px;\n  border: 1px solid currentColor;\n  border-radius: 2px;\n  opacity: .65;\n  content: "";\n}\n\n.ntl-tree.ntl-section-row::before { height: 10px; border-inline-start-width: 3px; }\n.ntl-tree[data-kind="group"]::before { border-top-width: 3px; }\n\n.ntl-row-title, .ntl-result-path, .ntl-page-section {\n  display: block;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-result { display: grid; min-width: 0; }\n.ntl-result-path { color: var(--ntl-muted); font-size: 11px; font-weight: 400; }\n.ntl-muted { margin: 6px 8px; color: var(--ntl-muted); }\n\n.ntl-document {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n\n.ntl-pagebar {\n  position: relative;\n  z-index: 7;\n  align-items: center;\n  flex: 1;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n}\n\n.ntl-pagebar:empty { display: none; }\n.ntl-page-heading { display: grid; gap: 2px; min-width: 0; }\n.ntl-page-section { color: var(--ntl-muted); font-size: 11px; }\n.ntl-page-actions { display: flex; align-items: center; gap: 4px; flex: none; }\n.ntl-mode-toggle { border-color: var(--ntl-line); font-weight: 600; }\n.ntl-mode-toggle[data-editing] { color: var(--ntl-accent); background: var(--ntl-tint); }\n\n.ntl-pagebar h2 {\n  display: block;\n  min-width: 0;\n  overflow: hidden;\n  margin: 0;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 1.45;\n}\n\n.ntl-library-title { display: none; }\n.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-library-title { display: block; white-space: nowrap; }\n.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-pagebar { justify-content: flex-end; }\n.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-pagebar :is(h2, .ntl-reading-tools, .ntl-mode-toggle) { display: none; }\n.ntl-reading-tools .nl-paper-toolbar {\n  gap: 2px;\n  padding: 0;\n  flex-wrap: nowrap;\n  border: 0;\n  background: transparent;\n}\n.ntl-reading-tools:empty { display: none; }\n.ntl-page-meta { display: grid; gap: 4px; padding: 4px 8px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--ntl-line); }\n.ntl-menu-items .ntl-language { width: 100%; margin-top: 4px; }\n\n.ntl-page-tags {\n  display: flex;\n  gap: 4px;\n  flex-wrap: wrap;\n  min-width: 0;\n  margin-top: 3px;\n}\n\n.ntl-tag {\n  max-width: 100%;\n  overflow: hidden;\n  padding: 1px 6px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-paper-root { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }\n\n.ntl-placement {\n  gap: 6px;\n  flex-wrap: wrap;\n  padding: 6px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n  background: var(--ntl-tint);\n}\n\n.ntl-placement-hint { margin-inline-end: auto; }\n\n.ntl-empty {\n  display: grid;\n  justify-items: center;\n  gap: 8px;\n  padding: 40px 18px;\n  color: var(--ntl-muted);\n  text-align: center;\n}\n\n.ntl-empty h2 { margin: 0; color: var(--ntl-ink); font-size: 17px; }\n.ntl-empty p { margin: 0; }\n\n.ntl-empty-sheet {\n  width: 25px;\n  height: 31px;\n  border: 1px solid currentColor;\n  border-radius: 4px;\n}\n\n.ntl-page-turns {\n  display: flex;\n  gap: 2px;\n}\n\n.ntl-page-turn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 26px;\n  min-height: 26px;\n  padding: 2px 6px;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: var(--ntl-muted);\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.ntl-page-turn:enabled:hover { background: var(--ntl-hover); color: var(--ntl-ink); }\n.ntl-page-turn:disabled { opacity: .45; cursor: default; }\n.ntl-page-turn-label {\n  display: flex;\n  align-items: center;\n  gap: 3px;\n}\n.ntl-page-turn[data-direction="next"] .ntl-page-turn-label { flex-direction: row-reverse; }\n.ntl-page-turn-arrow { font-size: 16px; line-height: 1; }\n\n.ntl-workspace-footer {\n  justify-content: space-between;\n  gap: 2px 8px;\n  flex-wrap: wrap;\n  min-height: 34px;\n  padding: 1px 8px 1px 13px;\n  border-top: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-status {\n  display: flex;\n  align-items: center;\n  gap: 4px 6px;\n  flex-wrap: wrap;\n  min-width: 0;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  overflow-wrap: anywhere;\n}\n\n.ntl-status::before {\n  display: block;\n  width: 6px;\n  height: 6px;\n  flex: 0 0 6px;\n  border-radius: 50%;\n  background: currentColor;\n  content: "";\n}\n\n.ntl-status[data-state="saved"]::before { background: #479276; }\n.ntl-status[data-state="pending"]::before { background: #ba842c; }\n.ntl-status[data-state="error"]::before, .ntl-error { color: var(--ntl-error); }\n.ntl-status button { border-color: var(--ntl-line); }\n.ntl-footer-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n.ntl-paper-controls:empty { display: none; }\n\n@container (max-width: 400px) {\n  .ntl-page-turn-text { display: none; }\n}\n\n.ntl-menu { position: relative; min-width: 0; }\n\n.ntl-menu > summary {\n  gap: 6px;\n  color: var(--ntl-muted);\n  list-style: none;\n}\n\n.ntl-menu > summary::-webkit-details-marker { display: none; }\n\n.ntl-menu > summary::after {\n  width: 6px;\n  height: 6px;\n  margin-block: -3px 0;\n  border: solid currentColor;\n  border-width: 0 1px 1px 0;\n  transform: rotate(45deg);\n  content: "";\n}\n\n.ntl-menu-items {\n  position: absolute;\n  inset-block-start: calc(100% + 4px);\n  inset-inline-end: 0;\n  z-index: 19;\n  display: grid;\n  min-width: max(100%, 128px);\n  max-height: min(55vh, 420px);\n  overflow: auto;\n  padding: 4px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  box-shadow: 0 6px 20px #121e342b;\n}\n\n.ntl-menu-items button { justify-content: flex-start; text-align: start; }\n\n.ntl-menu-icon .ntl-menu-label { display: none; }\n\n.ntl-menu-icon > summary::after {\n  width: auto;\n  height: auto;\n  margin: 0;\n  border: 0;\n  transform: none;\n  font-weight: 700;\n  letter-spacing: .08em;\n  content: "\xB7\xB7\xB7";\n}\n\n.ntl-dialog {\n  width: min(560px, calc(100vw - 28px));\n  max-height: min(80vh, 820px);\n  overflow: auto;\n  margin: auto;\n  padding: 18px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 10px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 14px 42px #2030473d;\n  font: 14px/1.47 var(--ntl-font);\n}\n\n.ntl-dialog::backdrop { background: #101d3560; }\n.ntl-dialog h2 { margin: 0 0 12px; font-size: 18px; }\n.ntl-dialog-content, .ntl-dialog-content label { display: grid; gap: 8px; }\n.ntl-dialog-content p { margin: 3px 0; }\n.ntl-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }\n.ntl-dialog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow-wrap: anywhere; }\n.ntl-padnote-qr { display: grid; place-items: center; padding: 12px; background: #fff; border-radius: 12px; }\n.ntl-padnote-qr svg { width: min(72vw, 320px); height: auto; shape-rendering: crispEdges; }\n.ntl-padnote-payload { overflow-wrap: anywhere; user-select: all; }\n\n.ntl-materials, .ntl-material { display: grid; gap: 8px; min-width: 0; }\n\n.ntl-material {\n  padding: 8px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-rail);\n}\n\n.ntl-material img {\n  width: auto;\n  max-width: 100%;\n  max-height: 35vh;\n  object-fit: contain;\n  object-position: left center;\n}\n\n.ntl-material textarea { resize: vertical; }\n\n.ntl-toast {\n  position: fixed;\n  z-index: 2147483647;\n  inset: auto 18px 18px auto;\n  max-width: min(470px, calc(100vw - 40px));\n  box-sizing: border-box;\n  padding: 10px 14px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 5px 18px #20304738;\n  font: 14px/1.4 var(--ntl-font);\n}\n\n.ntl-toast-error { color: var(--ntl-error); }\n\n[data-composer-input].ntl-composer-ghost:not([data-composer-composing]) p:last-child::after {\n  content: var(--dsh-composer-hint, var(--ntl-composer-ghost));\n  color: var(--dsw-alias-label-caption, GrayText);\n  pointer-events: none;\n  user-select: none;\n}\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child { position: relative; }\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child::after {\n  position: absolute;\n  inset: 0 auto auto 0;\n  width: 100%;\n}\n\n.ntl-composer-ghost + [data-composer-placeholder] { visibility: hidden; }\n\n@container (max-width: 450px) {\n  .ntl-workspace-bar { padding-inline: 8px; }\n  .ntl-workspace-identity { gap: 5px; }\n  .ntl-resource-menu .ntl-menu-label, .ntl-page-menu .ntl-menu-label { display: none; }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary {\n    width: 30px;\n    padding: 0;\n  }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary::after {\n    width: auto;\n    height: auto;\n    margin: 0;\n    border: 0;\n    transform: none;\n    font-weight: 700;\n    letter-spacing: .08em;\n    content: "\xB7\xB7\xB7";\n  }\n}\n';
+  var client_default = `:is(.ntl-notebook, .ntl-dialog, .ntl-toast, .nl-paper-export) {
+  --ntl-surface: var(--dsw-alias-bg-layer-1, #fff);
+  --ntl-ink: var(--dsw-alias-label-primary, #1b2433);
+  --ntl-muted: var(--dsw-alias-label-secondary, #526174);
+  --ntl-line: var(--dsw-alias-border-l2, #dfe4ec);
+  --ntl-accent: var(--dsw-alias-state-business-primary, #315fb4);
+  --ntl-on-accent: var(--dsw-alias-label-primary-foreground, #fff);
+  --ntl-fill: var(--dsw-alias-button-primary-fill, #315fb4);
+  --ntl-fill-hover: var(--dsw-alias-button-primary-hover, #254b93);
+  --ntl-hover: var(--dsw-alias-interactive-bg-hover, #edf0f5);
+  --ntl-tint: color-mix(in srgb, var(--ntl-accent) 11%, var(--ntl-surface));
+  --ntl-rail: color-mix(in srgb, var(--ntl-ink) 3%, var(--ntl-surface));
+  --ntl-mat: color-mix(in srgb, var(--ntl-ink) 5%, var(--ntl-surface));
+  --ntl-error: var(--dsw-alias-state-error, #bb3043);
+  --ntl-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+}
+
+.ntl-host, .ntl-notebook {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.ntl-notebook {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  color: var(--ntl-ink);
+  background: var(--ntl-surface);
+  font: 13px/1.45 var(--ntl-font);
+}
+
+.ntl-notebook *, .ntl-notebook *::before, .ntl-notebook *::after {
+  box-sizing: border-box;
+}
+
+.ntl-notebook [hidden] { display: none; }
+
+.ntl-notebook[data-file-drop]::after {
+  content: attr(data-file-drop);
+  position: absolute;
+  inset: 46px 10px 10px;
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--ntl-accent);
+  border-radius: 10px;
+  color: var(--ntl-accent);
+  background: color-mix(in srgb, var(--ntl-surface) 93%, transparent);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.ntl-workspace-bar, .ntl-workspace-identity, .ntl-workspace-actions,
+.ntl-pagebar, .ntl-bookpick, .ntl-placement, .ntl-workspace-footer {
+  display: flex;
+  align-items: center;
+}
+
+.ntl-workspace-bar {
+  position: relative;
+  z-index: 14;
+  flex: none;
+  gap: 7px;
+  min-height: 40px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--ntl-line);
+}
+
+.ntl-workspace-identity { gap: 8px; }
+.ntl-workspace-identity strong { font-size: 14px; font-weight: 650; white-space: nowrap; }
+.ntl-workspace-actions { gap: 6px; flex-wrap: wrap; }
+
+.ntl-workspace-bar button, .ntl-mode-toggle, .ntl-menu summary, .ntl-menu-items button,
+.ntl-placement button, .ntl-status button, .ntl-dialog button, .ntl-launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.ntl-workspace-bar button:hover, .ntl-mode-toggle:hover, .ntl-menu summary:hover, .ntl-menu[open] > summary,
+.ntl-menu-items button:hover, .ntl-placement button:hover, .ntl-status button:hover,
+.ntl-dialog button:hover, .ntl-tree:hover, .ntl-launch:hover {
+  background: var(--ntl-hover, var(--dsw-alias-interactive-bg-hover, #edf0f5));
+}
+
+:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary {
+  border-color: var(--ntl-fill);
+  background: var(--ntl-fill);
+  color: var(--ntl-on-accent);
+  font-weight: 600;
+}
+
+:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary:hover {
+  background: var(--ntl-fill-hover);
+  border-color: var(--ntl-fill-hover);
+}
+
+.ntl-dialog button:not(.ntl-primary), .ntl-placement button:not(.ntl-primary) {
+  border-color: var(--ntl-line);
+}
+
+.ntl-dialog button:disabled { opacity: .48; cursor: default; }
+.ntl-workspace-bar .ntl-import { color: var(--ntl-accent); font-weight: 600; padding-inline: 6px; }
+.ntl-notebook .ntl-import:disabled, .ntl-empty button:disabled { opacity: .5; cursor: wait; }
+
+.ntl-new-label { display: inline-flex; align-items: center; gap: 5px; }
+.ntl-new-label [aria-hidden] { font-size: 16px; line-height: 1; }
+.ntl-launch { margin-inline: 6px; }
+
+.ntl-workspace-bar .ntl-icon-button, .ntl-menu-icon > summary {
+  width: 30px;
+  min-width: 30px;
+  padding: 0;
+}
+
+.ntl-icon-button[aria-expanded="true"] {
+  background: var(--ntl-tint);
+  color: var(--ntl-accent);
+}
+
+.ntl-icon-library {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 13px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+
+.ntl-icon-library::after {
+  position: absolute;
+  inset: 0 auto 0 4px;
+  width: 1.5px;
+  background: currentColor;
+  content: "";
+}
+
+:is(.ntl-notebook, .ntl-dialog) :is(button, summary, select, input, textarea):focus-visible,
+.ntl-pagebar h2:focus-visible {
+  outline: 2px solid var(--ntl-accent);
+  outline-offset: 2px;
+}
+
+.ntl-language, .ntl-bookpick select, .ntl-search input,
+.ntl-dialog :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 4px 7px;
+  border: 1px solid var(--ntl-line);
+  border-radius: 6px;
+  background: var(--ntl-surface);
+  color: var(--ntl-ink);
+  font: inherit;
+}
+
+.ntl-language { cursor: pointer; color: var(--ntl-muted); background: var(--ntl-rail); }
+.ntl-language:disabled { opacity: .5; cursor: default; }
+
+.ntl-workspace-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(160px, 25%, 220px) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.ntl-notebook:is([data-library="closed"], [data-layout="compact"]) .ntl-workspace-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ntl-library {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-inline-end: 1px solid var(--ntl-line);
+  background: var(--ntl-rail);
+}
+
+.ntl-nav-head {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  gap: 8px;
+  padding: 12px 10px 8px;
+}
+
+.ntl-bookpick { gap: 4px; }
+.ntl-bookpick select {
+  flex: 1;
+  width: 100%;
+  font-weight: 600;
+}
+
+.ntl-search { position: relative; color: var(--ntl-muted); }
+
+.ntl-search::before, .ntl-search::after {
+  position: absolute;
+  inset-inline-start: 10px;
+  pointer-events: none;
+  content: "";
+}
+
+.ntl-search::before {
+  top: 10px;
+  width: 8px;
+  height: 8px;
+  border: 1.4px solid currentColor;
+  border-radius: 50%;
+}
+
+.ntl-search::after {
+  top: 17px;
+  inset-inline-start: 17px;
+  width: 4px;
+  height: 1.4px;
+  transform: rotate(45deg);
+  transform-origin: left;
+  background: currentColor;
+}
+
+.ntl-search input { width: 100%; padding-inline-start: 27px; }
+.ntl-search input::placeholder { color: var(--ntl-muted); }
+
+.ntl-nav-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 10px 12px;
+}
+
+.ntl-nav-label {
+  padding: 9px 8px 4px;
+  color: var(--ntl-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.ntl-sections-wrap { margin-bottom: 8px; }
+
+.ntl-sections, .ntl-pages { display: grid; gap: 2px; }
+
+.ntl-tree {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 7px;
+  padding-inline-start: calc(7px + var(--ntl-indent, 0px));
+  border: 0;
+  border-inline-start: 2px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ntl-ink);
+  cursor: pointer;
+  text-align: start;
+  font: inherit;
+}
+
+.ntl-tree[aria-current] {
+  border-inline-start-color: var(--ntl-accent);
+  background: var(--ntl-tint);
+  color: var(--ntl-ink);
+  font-weight: 650;
+}
+
+.ntl-tree:is(.ntl-section-row, .ntl-page-row)::before {
+  width: 10px;
+  height: 12px;
+  flex: 0 0 10px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  opacity: .65;
+  content: "";
+}
+
+.ntl-tree.ntl-section-row::before { height: 10px; border-inline-start-width: 3px; }
+.ntl-tree[data-kind="group"]::before { border-top-width: 3px; }
+
+.ntl-row-title, .ntl-result-path, .ntl-page-section {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ntl-result { display: grid; min-width: 0; }
+.ntl-result-path { color: var(--ntl-muted); font-size: 11px; font-weight: 400; }
+.ntl-muted { margin: 6px 8px; color: var(--ntl-muted); }
+
+.ntl-document {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ntl-pagebar {
+  position: relative;
+  z-index: 7;
+  align-items: center;
+  flex: 1;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+}
+
+.ntl-pagebar:empty { display: none; }
+.ntl-page-heading { display: grid; gap: 2px; min-width: 0; }
+.ntl-page-section { color: var(--ntl-muted); font-size: 11px; }
+.ntl-page-actions { display: flex; align-items: center; gap: 4px; flex: none; }
+.ntl-mode-toggle { border-color: var(--ntl-line); font-weight: 600; }
+.ntl-mode-toggle[data-editing] { color: var(--ntl-accent); background: var(--ntl-tint); }
+
+.ntl-pagebar h2 {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ntl-library-title { display: none; }
+.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-library-title { display: block; white-space: nowrap; }
+.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-pagebar { justify-content: flex-end; }
+.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-pagebar :is(h2, .ntl-reading-tools, .ntl-mode-toggle) { display: none; }
+.ntl-reading-tools .nl-paper-toolbar {
+  gap: 2px;
+  padding: 0;
+  flex-wrap: nowrap;
+  border: 0;
+  background: transparent;
+}
+.ntl-reading-tools:empty { display: none; }
+.ntl-page-meta { display: grid; gap: 4px; padding: 4px 8px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--ntl-line); }
+.ntl-menu-items .ntl-language { width: 100%; margin-top: 4px; }
+
+.ntl-page-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-top: 3px;
+}
+
+.ntl-tag {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 1px 6px;
+  border: 1px solid var(--ntl-line);
+  border-radius: 4px;
+  color: var(--ntl-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ntl-paper-root { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+
+.ntl-placement {
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--ntl-line);
+  background: var(--ntl-tint);
+}
+
+.ntl-placement-hint { margin-inline-end: auto; }
+
+.ntl-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 40px 18px;
+  color: var(--ntl-muted);
+  text-align: center;
+}
+
+.ntl-empty h2 { margin: 0; color: var(--ntl-ink); font-size: 17px; }
+.ntl-empty p { margin: 0; max-width: 30em; text-wrap: balance; }
+.ntl-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ntl-empty-actions button:first-child { color: var(--ntl-accent); background: var(--ntl-tint); }
+
+.ntl-empty-sheet {
+  width: 25px;
+  height: 31px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+
+.ntl-page-turns {
+  display: flex;
+  gap: 2px;
+}
+
+.ntl-page-turn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ntl-muted);
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ntl-page-turn:enabled:hover { background: var(--ntl-hover); color: var(--ntl-ink); }
+.ntl-page-turn:disabled { opacity: .45; cursor: default; }
+.ntl-page-turn-label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.ntl-page-turn[data-direction="next"] .ntl-page-turn-label { flex-direction: row-reverse; }
+.ntl-page-turn-arrow { font-size: 16px; line-height: 1; }
+
+.ntl-workspace-footer {
+  justify-content: space-between;
+  gap: 2px 8px;
+  flex-wrap: wrap;
+  min-height: 34px;
+  padding: 1px 8px 1px 13px;
+  border-top: 1px solid var(--ntl-line);
+  background: var(--ntl-rail);
+}
+
+.ntl-status {
+  display: flex;
+  align-items: center;
+  gap: 4px 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  color: var(--ntl-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.ntl-status::before {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.ntl-status[data-state="saved"]::before { background: #479276; }
+.ntl-status[data-state="pending"]::before { background: #ba842c; }
+.ntl-status[data-state="error"]::before, .ntl-error { color: var(--ntl-error); }
+.ntl-status button { border-color: var(--ntl-line); }
+.ntl-footer-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.ntl-paper-controls:empty { display: none; }
+
+@container (max-width: 400px) {
+  .ntl-page-turn-text { display: none; }
+}
+
+.ntl-menu { position: relative; min-width: 0; }
+
+.ntl-menu > summary {
+  gap: 6px;
+  color: var(--ntl-muted);
+  list-style: none;
+}
+
+.ntl-menu > summary::-webkit-details-marker { display: none; }
+
+.ntl-menu > summary::after {
+  width: 6px;
+  height: 6px;
+  margin-block: -3px 0;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.ntl-menu-items {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 19;
+  display: grid;
+  min-width: max(100%, 128px);
+  max-height: min(55vh, 420px);
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--ntl-line);
+  border-radius: 8px;
+  background: var(--ntl-surface);
+  box-shadow: 0 6px 20px #121e342b;
+}
+
+.ntl-menu-items button { justify-content: flex-start; text-align: start; }
+
+.ntl-menu-icon .ntl-menu-label { display: none; }
+
+.ntl-menu-icon > summary::after {
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  transform: none;
+  font-weight: 700;
+  letter-spacing: .08em;
+  content: "\xB7\xB7\xB7";
+}
+
+.ntl-dialog {
+  width: min(560px, calc(100vw - 28px));
+  max-height: min(80vh, 820px);
+  overflow: auto;
+  margin: auto;
+  padding: 18px;
+  border: 1px solid var(--ntl-line);
+  border-radius: 10px;
+  background: var(--ntl-surface);
+  color: var(--ntl-ink);
+  box-shadow: 0 14px 42px #2030473d;
+  font: 14px/1.47 var(--ntl-font);
+}
+
+.ntl-dialog::backdrop { background: #101d3560; }
+.ntl-dialog h2 { margin: 0 0 12px; font-size: 18px; }
+.ntl-dialog-content, .ntl-dialog-content label { display: grid; gap: 8px; }
+.ntl-dialog-content p { margin: 3px 0; }
+.ntl-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }
+.ntl-dialog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow-wrap: anywhere; }
+.ntl-install-spec { flex-wrap: wrap; border-radius: 8px; background: var(--ntl-rail); padding: 8px 10px; }
+.ntl-install-spec code { user-select: all; }
+.ntl-padnote-qr { display: grid; place-items: center; padding: 12px; background: #fff; border-radius: 12px; }
+.ntl-padnote-qr svg { width: min(72vw, 320px); height: auto; shape-rendering: crispEdges; }
+.ntl-padnote-payload { overflow-wrap: anywhere; user-select: all; }
+
+.ntl-materials, .ntl-material { display: grid; gap: 8px; min-width: 0; }
+
+.ntl-material {
+  padding: 8px;
+  border: 1px solid var(--ntl-line);
+  border-radius: 6px;
+  background: var(--ntl-rail);
+}
+
+.ntl-material img {
+  width: auto;
+  max-width: 100%;
+  max-height: 35vh;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.ntl-material textarea { resize: vertical; }
+
+.ntl-toast {
+  position: fixed;
+  z-index: 2147483647;
+  inset: auto 18px 50px auto;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  max-width: min(470px, calc(100vw - 40px));
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border: 1px solid var(--ntl-line);
+  border-radius: 8px;
+  background: var(--ntl-surface);
+  color: var(--ntl-ink);
+  box-shadow: 0 5px 18px #20304738;
+  font: 14px/1.4 var(--ntl-font);
+}
+
+.ntl-toast-error { color: var(--ntl-error); }
+
+[data-composer-input].ntl-composer-ghost:not([data-composer-composing]) p:last-child::after {
+  content: var(--dsh-composer-hint, var(--ntl-composer-ghost));
+  color: var(--dsw-alias-label-caption, GrayText);
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child { position: relative; }
+
+[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child::after {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+}
+
+.ntl-composer-ghost + [data-composer-placeholder] { visibility: hidden; }
+
+@container (max-width: 450px) {
+  .ntl-workspace-bar { padding-inline: 6px; gap: 3px; }
+  .ntl-pagebar { gap: 3px; }
+  .ntl-page-actions { gap: 1px; }
+  .ntl-page-actions :is(.nl-paper-button, .ntl-mode-toggle) { padding-inline: 4px; }
+  .ntl-reading-tools .nl-paper-lasso { font-size: 0; width: 28px; align-items: center; }
+  .ntl-reading-tools .nl-paper-lasso::before {
+    content: "";
+    width: 17px;
+    height: 17px;
+    display: block;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-width='2'%3E%3Cpath d='M5.5 15.5C3.3 14.4 2 12.6 2 10.3 2 6.3 6.5 3 12 3s10 3.3 10 7.3c0 3.8-4.3 7-9.5 7.2'/%3E%3Ccircle cx='8.8' cy='16.5' r='2.6'/%3E%3Cpath d='M10 19q2 4 7 2'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .ntl-workspace-identity { gap: 5px; }
+  .ntl-resource-menu .ntl-menu-label, .ntl-page-menu .ntl-menu-label { display: none; }
+
+  :is(.ntl-resource-menu, .ntl-page-menu) > summary {
+    width: 30px;
+    padding: 0;
+  }
+
+  :is(.ntl-resource-menu, .ntl-page-menu) > summary::after {
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: 0;
+    transform: none;
+    font-weight: 700;
+    letter-spacing: .08em;
+    content: "\xB7\xB7\xB7";
+  }
+}
+`;
 
   // lib/client.js
   var name2 = "dsh-note-to-learn";

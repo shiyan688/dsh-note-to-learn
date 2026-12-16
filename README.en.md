@@ -10,20 +10,20 @@
 
 ### Install from npm and update in one click
 
-Version 0.2.0 has been tested on DSH 0.3.0-rc.2 and 0.3.0-rc.3. Open Desktop once to initialize its profile. Choose the official npm registry in the plug-in manager and install [dsh-note-to-learn](https://www.npmjs.com/package/dsh-note-to-learn). If Desktop has registered the `dsh` command, you can also close Desktop and run this in PowerShell.
+Version 0.2.1 has been tested on DSH 0.3.0-rc.2 and 0.3.0-rc.3. Open Desktop once to initialize its profile. Choose the official npm registry in the plug-in manager and install [dsh-note-to-learn@0.2.1](https://www.npmjs.com/package/dsh-note-to-learn/v/0.2.1). Right after release, pnpm’s minimum release age can cause `@latest` to select an older version. If Desktop has registered the `dsh` command, you can also close Desktop and run this in PowerShell.
 
 ```powershell
-dsh plugin --profile desktop add dsh-note-to-learn@latest
+dsh plugin --profile desktop add dsh-note-to-learn@0.2.1
 ```
 
 Open **Learn Notes → Page actions (···) → Check for updates**. When a compatible stable release is available, select **Update now**. The plug-in saves open notes before DSH installs the update. If saving fails or PadNote tasks are pending, resolve those first. Restart DSH if prompted.
 
-### Install v0.2.0 from GitHub
+### Install v0.2.1 from GitHub
 
-[Download v0.2.0](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.2.0/dsh-note-to-learn-0.2.0.tgz) and add it in the plug-in manager, or close Desktop and run the following command from the download directory. Manage local archives and Git installations in DSH. To switch to one-click updates, save your notes, remove the old plug-in while keeping its data, and install it from npm once.
+[Download v0.2.1](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.2.1/dsh-note-to-learn-0.2.1.tgz) and add it in the plug-in manager, or close Desktop and run the following command from the download directory. Manage local archives and Git installations in DSH. To switch to one-click updates, save your notes, remove the old plug-in while keeping its data, and install it from npm once.
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.2.0.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.2.1.tgz'
 ```
 
 Reopen Desktop, open a workspace session, and select **学习笔记** (Learn Notes) near the top of the left sidebar. This opens notes alongside the current conversation. Choose **English** under **Page actions (···) → 语言 / Language**. Menus, dialogs, and new suggested questions follow that setting.
@@ -42,7 +42,11 @@ Use **Previous page** and **Next page** in the footer to follow the notebook's p
 2. On a note page, select text or an image, or lasso handwriting. Choose **Ask AI** to add the material and its note location to the DSH composer. A locally generated question appears in gray. Press **Tab** to accept it, or **Esc** to dismiss it. Edit the draft and send it when ready. Image analysis requires a model that accepts images.
 3. Select part of a DSH reply and right-click to save it. Choose **Edit** on the destination page, then click the canvas to place the excerpt or append it to the page. Comparisons, step-by-step derivations, and task lists become editable note content. The original excerpt stays available to expand.
 
-The **Page actions (···)** menu imports local PDF and Markdown files. An online PDF must allow direct access. If the site blocks it, download the file and import it locally. Imported PDFs keep their page numbers and support annotations.
+Open **Learn Notes** and choose **Import** next to the navigation button. Select one or more PDF, Markdown (`.md`, `.markdown`) or plain text (`.txt`) files. An empty section also offers **Import file**. In reading mode, drop files into the notebook. Dropping files while editing still inserts images or attachments.
+
+Files are added in order to the section where the import began. The footer shows progress and lets you cancel. Canceling or encountering a file that fails to parse leaves the entire batch out of the notebook. Text files can be up to 2 MiB each and may use UTF-8, UTF-16 with a byte order mark, or GB18030. Each PDF can be up to 36 MiB. The converted batch can be up to 70 MiB.
+
+Each PDF page becomes an annotatable note with its original page number. Markdown becomes an editable note with rendered headings, tables, and LaTeX. TXT keeps the original line breaks and uses the filename as the page title. For a PDF on the web, use **Page actions → Open online PDF**. If the site blocks direct access, download the file and import it locally.
 
 ## Local notebook and agent tools
 
