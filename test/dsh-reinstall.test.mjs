@@ -7,12 +7,13 @@ import { pathToFileURL } from 'node:url'
 import test from 'node:test'
 import { transform } from 'esbuild'
 import * as notesPlugin from '../lib/index.js'
+import { createPadNoteProvider } from '../lib/padnote-provider.js'
 
 const runtime = process.env.DSH_NOTE_TEST_RUNTIME
 
-test('official DSH alpha.2 Agent.followup queues and claims native nextTurn without a model call', { skip: !runtime }, async t => {
+async function createOfflineAgent(t, suppressDriver = false) {
   const require = createRequire(resolve(runtime, 'package.json'))
-  assert.equal(require('@deepseek-ai/dsh-agent-loop/package.json').version, '0.2.3-alpha.2')
+  assert.equal(require('@deepseek-ai/dsh-agent-loop/package.json').version, require('@deepseek-ai/dsh-agent/package.json').version)
   const { Context } = await import(pathToFileURL(require.resolve('@deepseek-ai/cordis')).href)
   const agentLoopSource = resolve(runtime, 'node_modules/@deepseek-ai/dsh-agent-loop/src')
   const copiedSource = await mkdtemp(resolve(runtime, 'padnote-host-api-test-'))
@@ -27,11 +28,12 @@ test('official DSH alpha.2 Agent.followup queues and claims native nextTurn with
   const { createUserMessage } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-llm')).href)
   const ctx = new Context()
   t.after(() => ctx.fiber.dispose())
+  ctx.provide('agents', { withInitiator: (_agent, run) => run() })
   let inboxState = inboxProjectionDefinition.init()
   const events = []
   const session = {
     id: 'padnote-native-queue-test',
-    header: { cwd: '/tmp' },
+    header: { cwd: copiedSource },
     surface: { contentGeneration: 0, nodes: [] },
     snapshotEvents: () => events,
     append(type, data) {
@@ -43,7 +45,7 @@ test('official DSH alpha.2 Agent.followup queues and claims native nextTurn with
     },
   }
   const lifetime = new AbortController()
-  lifetime.abort(new Error('Test only: suppress the turn driver and all model calls'))
+  if (suppressDriver) lifetime.abort(new Error('Test only: suppress the turn driver and all model calls'))
   const agent = new ReactLoopAgent(
     ctx,
     session.id,
@@ -53,6 +55,11 @@ test('official DSH alpha.2 Agent.followup queues and claims native nextTurn with
     0,
     lifetime.signal,
   )
+  return { ctx, session, agent, events, createUserMessage }
+}
+
+test('DSH Agent.followup queues and claims native nextTurn without a model call', { skip: !runtime }, async t => {
+  const { agent, events, createUserMessage } = await createOfflineAgent(t, true)
   const message = createUserMessage({
     content: [{ type: 'text', text: '[PadNote task 00000000-0000-4000-8000-000000000000]\nOffline host API check' }],
     source: { kind: 'user' },
@@ -65,12 +72,66 @@ test('official DSH alpha.2 Agent.followup queues and claims native nextTurn with
   assert.ok(events.some(event => event.type === 'agent/inbox/spliced' && event.data.inserted[0]?.id === message.id))
 })
 
-test('DSH alpha.2 admits all note tool schemas after the bundle reloads', { skip: !runtime }, async t => {
+test('native queue releases failed experiments and withdraws only the revoked tablet input', { skip: !runtime }, async t => {
+  const { ctx, session, agent, events, createUserMessage } = await createOfflineAgent(t)
+  const root = session.header.cwd
+  const provider = createPadNoteProvider(root, {
+    sessionFor: () => session,
+    agentFor: () => agent,
+    onEvent: fn => ctx.on('session/event', fn),
+    onDispose: fn => ctx.on('session/disposed', fn),
+    onAgentStatus: fn => ctx.on('agent/status', fn),
+    onClaimed: fn => ctx.on('agent/inbox/claimed', fn),
+    onDiscarded: fn => ctx.on('agent/inbox/discarded', fn),
+  })
+  const control = (action, other = {}) => provider.control(root, { action, session: session.id, owner: 'fixture', ...other })
+  try {
+    const { instance_id } = await control('enable')
+    const { endpoint, token } = JSON.parse(await readFile(resolve(root, 'padnote', 'active', instance_id + '.json')))
+    async function request(method, path, body) {
+      const response = await fetch(endpoint + '/v1/connections/tablet' + path, {
+        method, headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json',
+          'idempotency-key': body.client_task_id ?? '' },
+        body: JSON.stringify(body),
+      })
+      assert.ok(response.ok)
+      return response.json()
+    }
+    await request('PUT', '', { device_name: 'Tablet', auto_dispatch: true })
+    const submit = key => request('POST', '/runs', {
+      title: key, input: 'Measure the error', source: { note_id: key, note_revision: 1 }, client_task_id: key,
+    })
+    // Maintenance leaves status idle while deferring native queue consumption.
+    await agent.runMaintenance(async () => {
+      await submit('integral')
+      await submit('sampling')
+      assert.equal(agent.inbox.nextTurn.length, 1)
+    })
+    await agent.whenIdle()
+    assert.deepEqual(events.filter(e => e.type === 'turn/end').map(e => e.data.reason.kind), ['error', 'error'])
+    assert.deepEqual((await control('status')).tasks.map(item => item.status), ['failed', 'failed'])
+    assert.equal(agent.inbox.nextTurn.length, 0, 'the failed claim must not run again')
+    await agent.runMaintenance(async () => {
+      const task = await submit('withdraw')
+      const human = createUserMessage({ content: [{ type: 'text', text: 'Desktop input' }], source: { kind: 'user' } })
+      agent.inbox.append('next-turn', human)
+      assert.equal(agent.inbox.nextTurn[0].id, task.task_id)
+      await control('revoke', { id: 'tablet' })
+      assert.deepEqual(agent.inbox.nextTurn, [human])
+      agent.inbox.remove(human.id)
+    })
+    await agent.whenIdle()
+    assert.equal(events.filter(event => event.type === 'turn/start').length, 2)
+  } finally {
+    provider.dispose()
+  }
+})
+
+test('DSH admits all note tool schemas after the bundle reloads', { skip: !runtime }, async t => {
   const require = createRequire(resolve(runtime, 'package.json'))
-  assert.equal(require('@deepseek-ai/dsh-tools/package.json').version, '0.2.3-alpha.2')
-  assert.equal(require('@deepseek-ai/dsh-agent/package.json').version, '0.2.3-alpha.2')
-  assert.equal(require('@deepseek-ai/dsh-session/package.json').version, '0.2.3-alpha.2')
-  assert.equal(require('@deepseek-ai/dsh-llm/package.json').version, '0.2.3-alpha.2')
+  const version = require('@deepseek-ai/dsh-tools/package.json').version
+  for (const pkg of ['dsh-agent', 'dsh-session', 'dsh-llm'])
+    assert.equal(require('@deepseek-ai/' + pkg + '/package.json').version, version)
   const { createUserMessage } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-llm')).href)
   const hostMessage = createUserMessage({
     content: [{ type: 'text', text: '[PadNote task 00000000-0000-4000-8000-000000000000]\nResearch idea' }],
@@ -86,9 +147,15 @@ test('DSH alpha.2 admits all note tool schemas after the bundle reloads', { skip
   t.after(() => ctx.fiber.dispose())
   ctx.provide('systemPrompt', { tools() {} })
   await ctx.plugin(ToolsService)
+  if (ctx.tools.setRoot) {
+    const registry = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-tool-registry-native')).href)
+    await ctx.plugin(registry)
+  }
+  const getTool = (name, agent) => ctx.tools.getAll ? ctx.tools.get(name, agent) : ctx.tools.executable(name, agent)
   const oldAgent = { id: 'open-session' }
   const names = ['note_create', 'note_edit', 'note_figure', 'note_list', 'note_manage', 'note_read', 'note_search']
   async function schemas(agent) {
+    if (ctx.tools.getAll) return ctx.tools.getAll(agent).map(({ name, description, parameters }) => ({ name, description, parameters }))
     const toolSet = await ctx.tools.resolve({ agent, modelSelection: {}, signal: new AbortController().signal })
     try { return ctx.tools.schemas(agent, toolSet) } finally { toolSet.dispose() }
   }
@@ -107,12 +174,12 @@ test('DSH alpha.2 admits all note tool schemas after the bundle reloads', { skip
       assert.equal(current.filter(tool => tool.name === name).length, 1)
       assert.ok(description)
       assertSupportedJsonSchema(parameters)
-      assertSupportedJsonSchema(ctx.tools.executable(name, agent).output.schema)
+      assertSupportedJsonSchema(getTool(name, agent).output.schema)
     }
-    await assert.rejects(ctx.tools.executable('note_search', agent).execute({ query: 'note' }, { agent }), /真实工作区/)
+    await assert.rejects(getTool('note_search', agent).execute({ query: 'note' }, { agent }), /真实工作区/)
   }
 
-  const { output } = ctx.tools.executable('note_read', oldAgent)
+  const { output } = getTool('note_read', oldAgent)
   const result = {
     pageId: 'page', title: 'Short page', sectionId: 'section', notebookId: 'book', blocks: [],
     preview: {

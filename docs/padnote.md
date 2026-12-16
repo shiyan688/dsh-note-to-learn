@@ -1,6 +1,8 @@
 # PadNote 与 DSH 学习笔记
 
-Windows x64 用户可以从 [PadNote 测试版](https://github.com/shiyan688/padnote/releases/tag/v0.18.0-beta.47) 安装带平板连接功能的插件包。打开目标会话的「学习笔记 → 页面操作 → 连接 PadNote」，开启会话并生成配对码。平板扫码后，在 DSH 为这台设备选择草稿或直接发起实验。需要同时连接其他 Agent 的用户也可使用 Windows 连接助手。 [平板操作与示例](https://github.com/shiyan688/padnote/blob/codex/paper-experiment-dispatch/docs/DSH_TABLET.md)
+从 v0.2.0 开始，[npm](https://www.npmjs.com/package/dsh-note-to-learn) 和 [GitHub 发布包](https://github.com/shiyan688/dsh-note-to-learn/releases/latest) 均包含 Windows x64 扫码组件。联动默认关闭，普通笔记无需配对。电脑和平板接入同一 Wi-Fi 后，打开目标会话的「学习笔记 → 页面操作 → 连接 PadNote」，开启接收并生成配对码。平板扫码后，在 DSH 为这台设备选择草稿或直接发起实验。源码安装未打包组件时，可使用 Windows 连接助手。[平板操作与示例](https://github.com/shiyan688/padnote/blob/codex/paper-experiment-dispatch/docs/DSH_TABLET.md)
+
+撤销授权会撤回该设备尚未执行的排队消息。已经开始的 DSH 回合需要在 DSH 内停止。若模型启动失败，插件会清理 DSH 重新入队的对应消息，保留其他手动消息。
 
 ## 电脑连接助手如何调用
 
@@ -42,3 +44,16 @@ Windows x64 用户可以从 [PadNote 测试版](https://github.com/shiyan688/pad
 仓库的 `test/padnote.test.mjs` 覆盖手动草稿流程；`test/padnote-auto-dispatch.test.mjs` 覆盖单连接 opt-in、FIFO、空闲队列门槛、幂等重试、手动设备回退和撤销。
 
 Windows 实测使用 E 盘 DSH Desktop 和本机助手协议测试端。两张图均从各自任务的下载接口取回，已对照顶点、开口方向和原文件 SHA-256。这组测试覆盖电脑端，平板真机的扫码和插回纸面仍需在 PadNote 接入后联调。[极小值题的回图](../test/fixtures/padnote/minimum.png) · [极大值题的回图](../test/fixtures/padnote/maximum.png)
+
+## 打包扫码组件
+
+在干净的源码目录执行以下 PowerShell 命令。扫码组件来自 [PadNote v0.18.0-beta.47](https://github.com/shiyan688/padnote/releases/tag/v0.18.0-beta.47)，保留原包运行环境、许可证和第三方声明。该目录不进入 Git，普通开发构建可以跳过此步骤。
+
+```powershell
+$asset = 'dsh-note-to-learn-PadNote-beta.47-Windows-x64.tgz'
+gh release download v0.18.0-beta.47 --repo shiyan688/padnote --pattern $asset
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath $asset).Hash -ne '0e5206912f3226dfa6bb74757d151e9d6914922d647f73c1f2e51679bb5bfd89') { throw 'Unexpected PadNote archive' }
+tar -xzf $asset --strip-components=1 package/integrations/padnote/bridge-win32-x64
+if ($LASTEXITCODE -ne 0) { throw 'PadNote extraction failed' }
+npm pack
+```

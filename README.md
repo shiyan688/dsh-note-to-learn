@@ -8,26 +8,22 @@
 
 ## 在 Windows 安装
 
-### 连接 PadNote 平板
+### 通过 npm 安装与一键更新
 
-Windows x64 的 [PadNote 实验版插件](https://github.com/shiyan688/padnote/releases/tag/v0.18.0-beta.47)支持在 DSH 内扫码配对。可以批准这台平板直接向当前会话发实验，完成后在原笔记查看结论和图。[使用说明](docs/padnote.md)
-
-### 从 GitHub 安装 v0.1.11
-
-插件面向官方 DSH Desktop 0.2.2 候选版本。先启动一次 Desktop 初始化配置，再在插件管理中添加下载的安装包。[下载 v0.1.11 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.1.11/dsh-note-to-learn-0.1.11.tgz)
-
-如果已通过 Desktop 注册 `dsh` 命令，也可以完全退出 Desktop，在安装包所在目录用 PowerShell 安装。
-
-```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.11.tgz'
-```
-
-### 通过 npm 安装
-
-在插件管理中选择官方 npm 注册表，搜索 `dsh-note-to-learn`。以下命令安装 npm 当前标为 `latest` 的版本。[查看 npm 版本](https://www.npmjs.com/package/dsh-note-to-learn)
+v0.2.0 已在 DSH 0.3.0-rc.2 和 0.3.0-rc.3 验证。先启动一次 Desktop 完成初始化，在插件管理中选择官方 npm 注册表，搜索并安装 [dsh-note-to-learn](https://www.npmjs.com/package/dsh-note-to-learn)。如果已经注册 `dsh` 命令，也可以退出 Desktop 后用 PowerShell 安装。
 
 ```powershell
 dsh plugin --profile desktop add dsh-note-to-learn@latest
+```
+
+以后打开 **学习笔记 → 页面操作（···）→ 检查插件更新**，有兼容的正式版时点击 **一键更新**。插件先保存已打开的笔记，再交给 DSH 安装。保存失败或 PadNote 还有未完成的任务时会暂停更新。若提示重启，请重新打开 DSH。
+
+### 从 GitHub 安装 v0.2.0
+
+[下载 v0.2.0 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.2.0/dsh-note-to-learn-0.2.0.tgz) 后在插件管理中添加，或退出 Desktop，在下载目录执行以下命令。`.tgz` 和 Git 安装由插件管理维护。要改用一键更新，请先保存笔记，在插件管理中移除旧插件并保留数据，再从 npm 安装一次。
+
+```powershell
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.2.0.tgz'
 ```
 
 重新打开 Desktop，进入一个有工作区的会话，点击左侧上方的 **学习笔记**。当前对话继续显示，笔记在右侧打开。
@@ -52,7 +48,7 @@ dsh plugin --profile desktop add dsh-note-to-learn@latest
 
 ## 本地笔记
 
-**平板联动（可选）**。在 **页面操作 → 连接 PadNote** 为当前会话开启接收。Windows x64 的实验版插件可直接为平板配对。你可以让任务进入草稿，或批准这台设备直接发起实验。DSH 按工作区的原有设置处理工具权限。文字和 PNG 按原任务返回。[对接说明](docs/padnote.md)
+**平板联动（可选）**。在 **页面操作 → 连接 PadNote** 为当前会话开启接收。npm 和 GitHub 发布包均支持 Windows x64 扫码配对。你可以让任务进入草稿，或批准这台设备直接发起实验。DSH 按工作区的原有设置处理工具权限。文字和 PNG 按原任务返回。[对接说明](docs/padnote.md)
 
 普通单栏笔记随侧栏宽度重新换行。目录、套索、选区提问和编辑共用一行工具栏，翻页和适宽在页脚。长公式可以在公式内横向滚动，PDF 和手写页按原纸面坐标缩放。
 
@@ -84,7 +80,7 @@ npm test
 npm pack
 ```
 
-设置 `DSH_NOTE_TEST_BROWSER` 为本机 Chrome 或 Edge 的可执行文件路径后运行 `npm test`，可验证两种缩放下的真实高度和截图回传。将 `DSH_NOTE_TEST_RUNTIME` 指向安装了官方 DSH `0.2.3-alpha.2` 的独立 npm 目录，可同时运行实际工具注册表的卸载重装测试。
+设置 `DSH_NOTE_TEST_BROWSER` 为本机 Chrome 或 Edge 的可执行文件路径后运行 `npm test`，可验证两种缩放下的真实高度和截图回传。将 `DSH_NOTE_TEST_RUNTIME` 指向安装了官方 DSH `0.3.0-rc.3` 的独立 npm 目录，可同时运行实际工具注册表和队列测试。要构建含扫码组件的发布包，先按 [PadNote 打包说明](docs/padnote.md#打包扫码组件) 准备组件。
 
 浏览器入口由 esbuild 构建。前端通过 DSH 认证连接读写笔记，PDF.js 资源和 OCR 语言数据随依赖分发。项目遵循 MIT。PDF.js、Tesseract 及其他依赖由各自的分发包提供许可。
 

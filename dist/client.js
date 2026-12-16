@@ -13,8 +13,8 @@
     }
   };
   var __export = (target, all) => {
-    for (var name2 in all)
-      __defProp(target, name2, { get: all[name2], enumerable: true });
+    for (var name3 in all)
+      __defProp(target, name3, { get: all[name3], enumerable: true });
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
@@ -4258,6 +4258,24 @@
 
   // lib/messages.en.js
   var messages_en_default = {
+    "\u68C0\u67E5\u63D2\u4EF6\u66F4\u65B0": "Check for updates",
+    "\u5B66\u4E60\u7B14\u8BB0\u66F4\u65B0": "Learn Notes update",
+    "\u6B63\u5728\u68C0\u67E5 v{0} \u7684\u53EF\u7528\u66F4\u65B0\u2026": "Checking for updates to v{0}\u2026",
+    "\u6253\u5F00\u63D2\u4EF6\u7BA1\u7406": "Open plugin manager",
+    "\u68C0\u67E5\u66F4\u65B0\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002": "Could not check for updates. Try again.",
+    "\u5F53\u524D v{0}\uFF0C\u53EF\u66F4\u65B0\u5230 v{1}\u3002\u66F4\u65B0\u524D\u4F1A\u4FDD\u5B58\u5DF2\u6253\u5F00\u7684\u7B14\u8BB0\u3002": "Update from v{0} to v{1}. Open notes will be saved first.",
+    "\u4E00\u952E\u66F4\u65B0": "Update now",
+    "\u6B63\u5728\u5B89\u88C5 v{0}\u2026": "Installing v{0}\u2026",
+    "\u5DF2\u662F\u6700\u65B0\u517C\u5BB9\u7248\u672C v{0}\u3002": "You have the latest compatible version, v{0}.",
+    "\u5F53\u524D v{0}\u3002\u672C\u5730\u5B89\u88C5\u5305\u6216 Git \u7248\u672C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u5347\u7EA7\u3002\u901A\u8FC7 npm \u5B89\u88C5\u540E\u5373\u53EF\u4E00\u952E\u66F4\u65B0\u3002": "Installed v{0}. Use the plugin manager for local archives or Git installations. Install from npm for one-click updates.",
+    "\u65B0\u7248\u672C\u4E0E\u5F53\u524D DSH \u4E0D\u517C\u5BB9\uFF0C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u67E5\u770B\u8981\u6C42\u3002": "Newer releases are incompatible with this DSH installation. Check requirements in the plugin manager.",
+    "DSH \u53EA\u8FD4\u56DE\u4E86\u90E8\u5206\u7248\u672C\uFF0C\u672A\u627E\u5230\u517C\u5BB9\u7684\u6B63\u5F0F\u7248\u3002": "DSH returned a partial version list with no compatible stable release.",
+    "\u5F53\u524D DSH \u672A\u63D0\u4F9B\u63D2\u4EF6\u66F4\u65B0\u670D\u52A1\u3002": "Plugin updates are unavailable in this DSH session.",
+    "\u5DF2\u5B89\u88C5 v{0}\uFF0C\u91CD\u542F DSH \u540E\u751F\u6548\u3002": "Installed v{0}. Restart DSH to apply the update.",
+    "\u5DF2\u66F4\u65B0\u5230 v{0}\u3002": "Updated to v{0}.",
+    "\u66F4\u65B0\u5931\u8D25\uFF0CDSH \u5DF2\u6062\u590D\u539F\u7248\u672C\u3002": "Update failed. DSH restored the previous version.",
+    "\u66F4\u65B0\u672A\u5B8C\u6210\uFF0C\u8BF7\u5728 DSH \u63D2\u4EF6\u7BA1\u7406\u4E2D\u67E5\u770B\u8BE6\u60C5\u3002": "Update incomplete. See the DSH plugin manager for details.",
+    "\u8BF7\u7B49\u5F85 PadNote \u4EFB\u52A1\u7ED3\u675F\u6216\u53D6\u6D88\u4EFB\u52A1\u540E\u518D\u66F4\u65B0\u3002": "Wait for PadNote tasks to finish or cancel them before updating.",
     "\u8FDE\u63A5 PadNote": "Connect PadNote",
     "\u8FDE\u63A5\u5E73\u677F": "Connect tablet",
     "\u8FDE\u63A5\u5E73\u677F\u4E0E\u6B64 DSH \u4F1A\u8BDD\u4F7F\u7528\u7684\u540C\u4E00 Wi\u2011Fi \u7F51\u7EDC\u3002\u626B\u7801\u540E\u9009\u62E9\u624B\u52A8\u786E\u8BA4\u6216\u81EA\u52A8\u5F00\u59CB\u3002": "Connect the tablet and this DSH session to the same Wi\u2011Fi network. Scan the code, then choose manual approval or automatic start.",
@@ -4281,7 +4299,12 @@
     "\u64A4\u9500\u6B64\u5E73\u677F\u8FDE\u63A5": "Revoke this tablet",
     "PadNote \u8FDE\u63A5\u5931\u8D25\u3002": "Could not connect PadNote.",
     "\u5DE5\u4F5C\u533A\uFF1A{0}": "Workspace: {0}",
-    "\u5F00\u542F\u540E\uFF0C\u652F\u6301 DSH \u7684 PadNote \u7535\u8111\u8FDE\u63A5\u52A9\u624B\u53EF\u5C06\u5DF2\u914D\u5BF9\u5E73\u677F\u7684\u4EFB\u52A1\u653E\u5165\u6B64\u4F1A\u8BDD\u7684\u7A7A\u8349\u7A3F\u3002\u7531\u4F60\u70B9\u51FB\u53D1\u9001\u3002": "Allow a DSH-compatible PadNote Connection Assistant to place tasks from a paired tablet in this conversation\u2019s empty draft. You choose when to send.",
+    "\u5F00\u542F\u540E\u53EF\u4E3A\u6B64\u4F1A\u8BDD\u914D\u5BF9\u5E73\u677F\u3002\u6BCF\u53F0\u8BBE\u5907\u53EF\u5355\u72EC\u9009\u62E9\u653E\u5165\u8349\u7A3F\u6216\u76F4\u63A5\u5F00\u59CB\u5B9E\u9A8C\u3002": "Pair a tablet with this conversation. Choose drafts or direct experiments for each device.",
+    "\u5E73\u677F\u548C\u7535\u8111\u8FDE\u4E0A\u540C\u4E00 Wi\u2011Fi\uFF0C\u70B9\u300C\u8FDE\u63A5\u5E73\u677F\u300D\u751F\u6210\u914D\u5BF9\u4E8C\u7EF4\u7801\u3002": "Connect both devices to the same Wi-Fi network, then choose Connect tablet to show the QR code.",
+    "\u5F53\u524D\u5B89\u88C5\u5305\u9700\u8981\u4F7F\u7528 PadNote \u7535\u8111\u8FDE\u63A5\u52A9\u624B\u3002": "This installation requires PadNote Connection Assistant.",
+    "\u6B63\u5728\u63D0\u4EA4\u5230 DSH": "Sending to DSH",
+    "\u5DF2\u8FDB\u5165 DSH \u961F\u5217": "Queued in DSH",
+    "\u7B49\u5F85 DSH \u7A7A\u95F2": "Waiting for DSH to become idle",
     "\u5728\u540C\u4E00 Wi\u2011Fi \u7684 PadNote \u7535\u8111\u8FDE\u63A5\u52A9\u624B\u91CC\u9009\u62E9\u6B64\u5DE5\u4F5C\u533A\uFF0C\u626B\u7801\u5E76\u6279\u51C6\u8BBE\u5907\u3002": "In PadNote Connection Assistant, choose this workspace, scan the code on the same Wi-Fi, and approve the device.",
     "\u6253\u5F00\u672C\u673A\u8FDE\u63A5\u52A9\u624B": "Open local Connection Assistant",
     "\u4E3A\u6B64\u4F1A\u8BDD\u5F00\u542F": "Enable for this conversation",
@@ -5177,8 +5200,8 @@
     }
     return path2;
   };
-  var innerPath = function innerPath2(name2, height) {
-    switch (name2) {
+  var innerPath = function innerPath2(name3, height) {
+    switch (name3) {
       case "\u239C":
         return doubleBrushStroke("M291 0 H417 V" + height + " H291z");
       case "\u2223":
@@ -8063,14 +8086,14 @@
     "math": {},
     "text": {}
   };
-  function defineSymbol(mode, font, group, replace2, name2, acceptUnicodeChar) {
-    symbols[mode][name2] = {
+  function defineSymbol(mode, font, group, replace2, name3, acceptUnicodeChar) {
+    symbols[mode][name3] = {
       font,
       group,
       replace: replace2
     };
     if (acceptUnicodeChar && replace2) {
-      symbols[mode][replace2] = symbols[mode][name2];
+      symbols[mode][replace2] = symbols[mode][name3];
     }
   }
   var math = "math";
@@ -9766,14 +9789,14 @@
      * Sets an attribute on a MathML node. MathML depends on attributes to convey a
      * semantic content, so this is used heavily.
      */
-    setAttribute(name2, value) {
-      this.attributes[name2] = value;
+    setAttribute(name3, value) {
+      this.attributes[name3] = value;
     }
     /**
      * Gets an attribute on a MathML node.
      */
-    getAttribute(name2) {
-      return this.attributes[name2];
+    getAttribute(name3) {
+      return this.attributes[name3];
     }
     /**
      * Converts the math node into a MathML-namespaced DOM element.
@@ -11533,11 +11556,11 @@
     "\\futurelet": "\\\\globalfuture"
   };
   var checkControlSequence = (tok) => {
-    var name2 = tok.text;
-    if (/^(?:[\\{}$&#^_]|EOF)$/.test(name2)) {
+    var name3 = tok.text;
+    if (/^(?:[\\{}$&#^_]|EOF)$/.test(name3)) {
       throw new ParseError("Expected a control sequence", tok);
     }
-    return name2;
+    return name3;
   };
   var getRHS = (parser) => {
     var tok = parser.gullet.popToken();
@@ -11549,7 +11572,7 @@
     }
     return tok;
   };
-  var letCommand = (parser, name2, tok, global) => {
+  var letCommand = (parser, name3, tok, global) => {
     var macro = parser.gullet.macros.get(tok.text);
     if (macro == null) {
       tok.noexpand = true;
@@ -11560,7 +11583,7 @@
         unexpandable: !parser.gullet.isExpandable(tok.text)
       };
     }
-    parser.gullet.macros.set(name2, macro, global);
+    parser.gullet.macros.set(name3, macro, global);
   };
   defineFunction({
     type: "internal",
@@ -11594,8 +11617,8 @@
     handler(_ref2) {
       var parser = _ref2.parser, funcName = _ref2.funcName;
       var tok = parser.gullet.popToken();
-      var name2 = tok.text;
-      if (/^(?:[\\{}$&#^_]|EOF)$/.test(name2)) {
+      var name3 = tok.text;
+      if (/^(?:[\\{}$&#^_]|EOF)$/.test(name3)) {
         throw new ParseError("Expected a control sequence", tok);
       }
       var numArgs = 0;
@@ -11632,7 +11655,7 @@
         tokens = parser.gullet.expandTokens(tokens);
         tokens.reverse();
       }
-      parser.gullet.macros.set(name2, {
+      parser.gullet.macros.set(name3, {
         tokens,
         numArgs,
         delimiters: delimiters3
@@ -11655,10 +11678,10 @@
     primitive: true,
     handler(_ref3) {
       var parser = _ref3.parser, funcName = _ref3.funcName;
-      var name2 = checkControlSequence(parser.gullet.popToken());
+      var name3 = checkControlSequence(parser.gullet.popToken());
       parser.gullet.consumeSpaces();
       var tok = getRHS(parser);
-      letCommand(parser, name2, tok, funcName === "\\\\globallet");
+      letCommand(parser, name3, tok, funcName === "\\\\globallet");
       return {
         type: "internal",
         mode: parser.mode
@@ -11677,10 +11700,10 @@
     primitive: true,
     handler(_ref4) {
       var parser = _ref4.parser, funcName = _ref4.funcName;
-      var name2 = checkControlSequence(parser.gullet.popToken());
+      var name3 = checkControlSequence(parser.gullet.popToken());
       var middle = parser.gullet.popToken();
       var tok = parser.gullet.popToken();
-      letCommand(parser, name2, tok, funcName === "\\\\globalfuture");
+      letCommand(parser, name3, tok, funcName === "\\\\globalfuture");
       parser.gullet.pushToken(tok);
       parser.gullet.pushToken(middle);
       return {
@@ -12746,8 +12769,8 @@
     }
   }
   var _macros = {};
-  function defineMacro(name2, body) {
-    _macros[name2] = body;
+  function defineMacro(name3, body) {
+    _macros[name3] = body;
   }
   var SourceLocation = class _SourceLocation {
     // End offset, zero-based exclusive.
@@ -12819,9 +12842,9 @@
     }
   };
   var gatherEnvironments = /* @__PURE__ */ new Set(["gather", "gather*"]);
-  function getAutoTag(name2) {
-    if (!name2.includes("ed")) {
-      return !name2.includes("*");
+  function getAutoTag(name3) {
+    if (!name3.includes("ed")) {
+      return !name3.includes("*");
     }
   }
   function parseArray(parser, _ref, style) {
@@ -16310,8 +16333,8 @@
      * Detect whether `name` has a definition.  Equivalent to
      * `get(name) != null`.
      */
-    has(name2) {
-      return Object.prototype.hasOwnProperty.call(this.current, name2) || Object.prototype.hasOwnProperty.call(this.builtins, name2);
+    has(name3) {
+      return Object.prototype.hasOwnProperty.call(this.current, name3) || Object.prototype.hasOwnProperty.call(this.builtins, name3);
     }
     /**
      * Get the current value of a name, or `undefined` if there is no value.
@@ -16321,11 +16344,11 @@
      * to `false` in JavaScript.  Use `if (namespace.get(...) != null)` or
      * `if (namespace.has(...))`.
      */
-    get(name2) {
-      if (Object.prototype.hasOwnProperty.call(this.current, name2)) {
-        return this.current[name2];
-      } else if (Object.prototype.hasOwnProperty.call(this.builtins, name2)) {
-        return this.builtins[name2];
+    get(name3) {
+      if (Object.prototype.hasOwnProperty.call(this.current, name3)) {
+        return this.current[name3];
+      } else if (Object.prototype.hasOwnProperty.call(this.builtins, name3)) {
+        return this.builtins[name3];
       } else {
         return void 0;
       }
@@ -16337,27 +16360,27 @@
      * operation at every level, so takes time linear in their number.
      * A value of undefined means to delete existing definitions.
      */
-    set(name2, value, global) {
+    set(name3, value, global) {
       if (global === void 0) {
         global = false;
       }
       if (global) {
         for (var i5 = 0; i5 < this.undefStack.length; i5++) {
-          delete this.undefStack[i5][name2];
+          delete this.undefStack[i5][name3];
         }
         if (this.undefStack.length > 0) {
-          this.undefStack[this.undefStack.length - 1][name2] = value;
+          this.undefStack[this.undefStack.length - 1][name3] = value;
         }
       } else {
         var top = this.undefStack[this.undefStack.length - 1];
-        if (top && !Object.prototype.hasOwnProperty.call(top, name2)) {
-          top[name2] = Object.prototype.hasOwnProperty.call(this.current, name2) ? this.current[name2] : void 0;
+        if (top && !Object.prototype.hasOwnProperty.call(top, name3)) {
+          top[name3] = Object.prototype.hasOwnProperty.call(this.current, name3) ? this.current[name3] : void 0;
         }
       }
       if (value == null) {
-        delete this.current[name2];
+        delete this.current[name3];
       } else {
-        this.current[name2] = value;
+        this.current[name3] = value;
       }
     }
   };
@@ -16491,13 +16514,13 @@
     if (arg.length !== 1) {
       throw new ParseError("\\newcommand's first argument must be a macro name");
     }
-    var name2 = arg[0].text;
-    var exists = context.isDefined(name2);
+    var name3 = arg[0].text;
+    var exists = context.isDefined(name3);
     if (exists && !existsOK) {
-      throw new ParseError("\\newcommand{" + name2 + "} attempting to redefine " + (name2 + "; use \\renewcommand"));
+      throw new ParseError("\\newcommand{" + name3 + "} attempting to redefine " + (name3 + "; use \\renewcommand"));
     }
     if (!exists && !nonexistsOK) {
-      throw new ParseError("\\renewcommand{" + name2 + "} when command " + name2 + " does not yet exist; use \\newcommand");
+      throw new ParseError("\\renewcommand{" + name3 + "} when command " + name3 + " does not yet exist; use \\newcommand");
     }
     var numArgs = 0;
     arg = context.consumeArg().tokens;
@@ -16515,7 +16538,7 @@
       arg = context.consumeArg().tokens;
     }
     if (!(exists && skipIfExists)) {
-      context.macros.set(name2, {
+      context.macros.set(name3, {
         tokens: arg,
         numArgs
       });
@@ -16537,8 +16560,8 @@
   });
   defineMacro("\\show", (context) => {
     var tok = context.popToken();
-    var name2 = tok.text;
-    console.log(tok, context.macros.get(name2), functions[name2], symbols.math[name2], symbols.text[name2]);
+    var name3 = tok.text;
+    console.log(tok, context.macros.get(name3), functions[name3], symbols.math[name3], symbols.text[name3]);
     return "";
   });
   defineMacro("\\bgroup", "{");
@@ -17258,11 +17281,11 @@
      */
     expandOnce(expandableOnly) {
       var topToken = this.popToken();
-      var name2 = topToken.text;
-      var expansion = !topToken.noexpand ? this._getExpansion(name2) : null;
+      var name3 = topToken.text;
+      var expansion = !topToken.noexpand ? this._getExpansion(name3) : null;
       if (expansion == null || expandableOnly && expansion.unexpandable) {
-        if (expandableOnly && expansion == null && name2[0] === "\\" && !this.isDefined(name2)) {
-          throw new ParseError("Undefined control sequence: " + name2);
+        if (expandableOnly && expansion == null && name3[0] === "\\" && !this.isDefined(name3)) {
+          throw new ParseError("Undefined control sequence: " + name3);
         }
         this.pushToken(topToken);
         return false;
@@ -17320,8 +17343,8 @@
      * Fully expand the given macro name and return the resulting list of
      * tokens, or return `undefined` if no such macro is defined.
      */
-    expandMacro(name2) {
-      return this.macros.has(name2) ? this.expandTokens([new Token(name2)]) : void 0;
+    expandMacro(name3) {
+      return this.macros.has(name3) ? this.expandTokens([new Token(name3)]) : void 0;
     }
     /**
      * Fully expand the given token stream and return the resulting list of
@@ -17349,8 +17372,8 @@
      * Fully expand the given macro name and return the result as a string,
      * or return `undefined` if no such macro is defined.
      */
-    expandMacroAsText(name2) {
-      var tokens = this.expandMacro(name2);
+    expandMacroAsText(name3) {
+      var tokens = this.expandMacro(name3);
       if (tokens) {
         return tokens.map((token) => token.text).join("");
       } else {
@@ -17361,13 +17384,13 @@
      * Returns the expanded macro as a reversed array of tokens and a macro
      * argument count.  Or returns `null` if no such macro.
      */
-    _getExpansion(name2) {
-      var definition = this.macros.get(name2);
+    _getExpansion(name3) {
+      var definition = this.macros.get(name3);
       if (definition == null) {
         return definition;
       }
-      if (name2.length === 1) {
-        var catcode = this.lexer.catcodes[name2];
+      if (name3.length === 1) {
+        var catcode = this.lexer.catcodes[name3];
         if (catcode != null && catcode !== 13) {
           return;
         }
@@ -17403,18 +17426,18 @@
      * a function, a symbol, or one of the special commands listed in
      * `implicitCommands`.
      */
-    isDefined(name2) {
-      return this.macros.has(name2) || Object.prototype.hasOwnProperty.call(functions, name2) || Object.prototype.hasOwnProperty.call(symbols.math, name2) || Object.prototype.hasOwnProperty.call(symbols.text, name2) || Object.prototype.hasOwnProperty.call(implicitCommands, name2);
+    isDefined(name3) {
+      return this.macros.has(name3) || Object.prototype.hasOwnProperty.call(functions, name3) || Object.prototype.hasOwnProperty.call(symbols.math, name3) || Object.prototype.hasOwnProperty.call(symbols.text, name3) || Object.prototype.hasOwnProperty.call(implicitCommands, name3);
     }
     /**
      * Determine whether a command is expandable.
      */
-    isExpandable(name2) {
-      var macro = this.macros.get(name2);
+    isExpandable(name3) {
+      var macro = this.macros.get(name3);
       if (macro != null) {
         return typeof macro === "string" || typeof macro === "function" || !macro.unexpandable;
       }
-      return Object.prototype.hasOwnProperty.call(functions, name2) && !functions[name2].primitive;
+      return Object.prototype.hasOwnProperty.call(functions, name3) && !functions[name3].primitive;
     }
   };
   var unicodeSubRegEx = /^[₊₋₌₍₎₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵦᵧᵨᵩᵪ]/;
@@ -18100,7 +18123,7 @@
     /**
      * Handle a subscript or superscript with nice errors.
      */
-    handleSupSubscript(name2) {
+    handleSupSubscript(name3) {
       var symbolToken = this.fetch();
       var symbol = symbolToken.text;
       this.consume();
@@ -18108,7 +18131,7 @@
       var group;
       do {
         var _group;
-        group = this.parseGroup(name2);
+        group = this.parseGroup(name3);
       } while (((_group = group) == null ? void 0 : _group.type) === "internal");
       if (!group) {
         throw new ParseError("Expected group after '" + symbol + "'", symbolToken);
@@ -18265,7 +18288,7 @@
     /**
      * Parses an entire function, including its base and all of its arguments.
      */
-    parseFunction(breakOnTokenText, name2) {
+    parseFunction(breakOnTokenText, name3) {
       var token = this.fetch();
       var func = token.text;
       var funcData = functions[func];
@@ -18273,8 +18296,8 @@
         return null;
       }
       this.consume();
-      if (name2 && name2 !== "atom" && !funcData.allowedInArgument) {
-        throw new ParseError("Got function '" + func + "' with no arguments" + (name2 ? " as " + name2 : ""), token);
+      if (name3 && name3 !== "atom" && !funcData.allowedInArgument) {
+        throw new ParseError("Got function '" + func + "' with no arguments" + (name3 ? " as " + name3 : ""), token);
       } else if (this.mode === "text" && !funcData.allowedInText) {
         throw new ParseError("Can't use function '" + func + "' in text mode", token);
       } else if (this.mode === "math" && funcData.allowedInMath === false) {
@@ -18286,18 +18309,18 @@
     /**
      * Call a function handler with a suitable context and arguments.
      */
-    callFunction(name2, args, optArgs, token, breakOnTokenText) {
+    callFunction(name3, args, optArgs, token, breakOnTokenText) {
       var context = {
-        funcName: name2,
+        funcName: name3,
         parser: this,
         token,
         breakOnTokenText
       };
-      var func = functions[name2];
+      var func = functions[name3];
       if (func && func.handler) {
         return func.handler(context, args, optArgs);
       } else {
-        throw new ParseError("No function handler for " + name2);
+        throw new ParseError("No function handler for " + name3);
       }
     }
     /**
@@ -18340,7 +18363,7 @@
     /**
      * Parses a group when the mode is changing.
      */
-    parseGroupOfType(name2, type, optional) {
+    parseGroupOfType(name3, type, optional) {
       switch (type) {
         case "color":
           return this.parseColorGroup(optional);
@@ -18378,9 +18401,9 @@
           if (optional) {
             throw new ParseError("A primitive argument cannot be optional");
           }
-          var _group2 = this.parseGroup(name2);
+          var _group2 = this.parseGroup(name3);
           if (_group2 == null) {
-            throw new ParseError("Expected group as " + name2, this.fetch());
+            throw new ParseError("Expected group as " + name3, this.fetch());
           }
           return _group2;
         }
@@ -18388,7 +18411,7 @@
         case void 0:
           return this.parseArgumentGroup(optional);
         default:
-          throw new ParseError("Unknown group type as " + name2, this.fetch());
+          throw new ParseError("Unknown group type as " + name3, this.fetch());
       }
     }
     /**
@@ -18553,7 +18576,7 @@
      * that starts at the current position, and ends right before a higher explicit
      * group ends, or at EOF.
      */
-    parseGroup(name2, breakOnTokenText) {
+    parseGroup(name3, breakOnTokenText) {
       var firstToken = this.fetch();
       var text3 = firstToken.text;
       var result;
@@ -18577,7 +18600,7 @@
           semisimple: text3 === "\\begingroup" || void 0
         };
       } else {
-        result = this.parseFunction(breakOnTokenText, name2) || this.parseSymbol();
+        result = this.parseFunction(breakOnTokenText, name3) || this.parseSymbol();
         if (result == null && text3[0] === "\\" && !Object.prototype.hasOwnProperty.call(implicitCommands, text3)) {
           if (this.settings.throwOnError) {
             throw new ParseError("Undefined control sequence: " + text3, firstToken);
@@ -20189,8 +20212,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (!binding.canUpload) throw new Error(t("\u5F53\u524D\u4F1A\u8BDD\u4E0D\u5141\u8BB8\u63A5\u6536\u56FE\u7247\u9644\u4EF6\u3002"));
       const target = composerEditor(binding);
       if (!target) throw new Error(t("\u5F53\u524D\u8F93\u5165\u6846\u6682\u4E0D\u53EF\u7F16\u8F91\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002"));
-      const name2 = clip2.blob.type === PNG2 ? t("\u5B66\u4E60\u622A\u56FE.png") : clip2.blob.name || t("\u5B66\u4E60\u56FE\u7247");
-      const file = new document2.defaultView.File([clip2.blob], name2, { type: clip2.blob.type || PNG2 });
+      const name3 = clip2.blob.type === PNG2 ? t("\u5B66\u4E60\u622A\u56FE.png") : clip2.blob.name || t("\u5B66\u4E60\u56FE\u7247");
+      const file = new document2.defaultView.File([clip2.blob], name3, { type: clip2.blob.type || PNG2 });
       await waitForAttachment(binding, target, file, sessionId);
       if (location2 || clip2.source?.origin === "pdf" && clip2.source.page) {
         await prepareTextInsertion(getBinding(sessionId), sessionId);
@@ -20495,6 +20518,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var phases = {
     queued: "\u7B49\u5F85\u8349\u7A3F",
     draft: "\u7B49\u5F85\u4F60\u53D1\u9001",
+    dispatching: "\u6B63\u5728\u63D0\u4EA4\u5230 DSH",
+    sent: "\u5DF2\u8FDB\u5165 DSH \u961F\u5217",
     running: "DSH \u6B63\u5728\u5904\u7406",
     completed: "\u7ED3\u679C\u5DF2\u53EF\u9886\u53D6",
     failed: "\u672A\u80FD\u4EA4\u4ED8",
@@ -20573,8 +20598,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (active2 === target) target.state = await request(target, "status");
       return openDialog(t("\u8FDE\u63A5 PadNote"), ({ body, actions, leave }) => {
         let pending = false;
-        function act(name2, work) {
-          return button2(t(name2), async () => {
+        function act(name3, work) {
+          return button2(t(name3), async () => {
             if (pending) return;
             pending = true;
             try {
@@ -20594,7 +20619,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
               element2(
                 "p",
                 {},
-                t("\u5F00\u542F\u540E\uFF0C\u652F\u6301 DSH \u7684 PadNote \u7535\u8111\u8FDE\u63A5\u52A9\u624B\u53EF\u5C06\u5DF2\u914D\u5BF9\u5E73\u677F\u7684\u4EFB\u52A1\u653E\u5165\u6B64\u4F1A\u8BDD\u7684\u7A7A\u8349\u7A3F\u3002\u7531\u4F60\u70B9\u51FB\u53D1\u9001\u3002")
+                t("\u5F00\u542F\u540E\u53EF\u4E3A\u6B64\u4F1A\u8BDD\u914D\u5BF9\u5E73\u677F\u3002\u6BCF\u53F0\u8BBE\u5907\u53EF\u5355\u72EC\u9009\u62E9\u653E\u5165\u8349\u7A3F\u6216\u76F4\u63A5\u5F00\u59CB\u5B9E\u9A8C\u3002")
               )
             );
             actions.append(
@@ -20605,7 +20630,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
               })
             );
           } else {
-            body.append(
+            if (target.state.lanAvailable) {
+              body.append(element2("p", {}, t("\u5E73\u677F\u548C\u7535\u8111\u8FDE\u4E0A\u540C\u4E00 Wi\u2011Fi\uFF0C\u70B9\u300C\u8FDE\u63A5\u5E73\u677F\u300D\u751F\u6210\u914D\u5BF9\u4E8C\u7EF4\u7801\u3002")));
+              actions.append(act("\u8FDE\u63A5\u5E73\u677F", async () => {
+                await showPadNoteLan(target, request);
+                target.state = await request(target, "status");
+                if (target.state.enabled) draw();
+                else leave();
+              }));
+            } else body.append(
               element2("p", {}, t("\u5728\u540C\u4E00 Wi\u2011Fi \u7684 PadNote \u7535\u8111\u8FDE\u63A5\u52A9\u624B\u91CC\u9009\u62E9\u6B64\u5DE5\u4F5C\u533A\uFF0C\u626B\u7801\u5E76\u6279\u51C6\u8BBE\u5907\u3002")),
               element2(
                 "a",
@@ -20626,7 +20659,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
                 )
               );
             for (const task of target.state.tasks) {
-              const phase = task.status === "completed" && task.error ? "\u56DE\u7B54\u5DF2\u8FD4\u56DE\uFF0C\u56FE\u7247\u672A\u4EA4\u4ED8" : phases[task.status];
+              let phase = phases[task.status];
+              if (task.status === "queued" && task.auto_dispatch) phase = "\u7B49\u5F85 DSH \u7A7A\u95F2";
+              if (task.status === "completed" && task.error) phase = "\u56DE\u7B54\u5DF2\u8FD4\u56DE\uFF0C\u56FE\u7247\u672A\u4EA4\u4ED8";
               const row = element2(
                 "div",
                 { className: "ntl-dialog-row" },
@@ -20650,7 +20685,6 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
               body.append(row);
             }
             actions.append(
-              act("\u8FDE\u63A5\u5E73\u677F", () => showPadNoteLan(target, request)),
               act("\u5237\u65B0", async () => {
                 target.state = await request(target, "status");
                 draw();
@@ -20668,11 +20702,191 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     return {
       show,
+      async hasPendingTasks() {
+        if (!active2) return false;
+        const state = await request(active2, "status");
+        return state.tasks?.some((task) => !["completed", "canceled", "failed"].includes(task.status)) ?? false;
+      },
       dispose() {
         disposed = true;
         close2();
       }
     };
+  }
+
+  // package.json
+  var package_default = {
+    name: "dsh-note-to-learn",
+    version: "0.2.0",
+    description: "Capture web and PDF excerpts, ask AI about selections, and save replies in editable DeepSeek Harness notes.",
+    repository: {
+      type: "git",
+      url: "git+https://github.com/shiyan688/dsh-note-to-learn.git"
+    },
+    bugs: {
+      url: "https://github.com/shiyan688/dsh-note-to-learn/issues"
+    },
+    homepage: "https://github.com/shiyan688/dsh-note-to-learn#readme",
+    license: "MIT",
+    type: "module",
+    main: "lib/index.js",
+    exports: {
+      ".": "./lib/index.js",
+      "./client": "./dist/client.js",
+      "./cordis.patch.yml": "./cordis.patch.yml",
+      "./package.json": "./package.json"
+    },
+    files: [
+      "dist/client.js",
+      "lib/index.js",
+      "lib/note-tools.js",
+      "lib/note-previews.js",
+      "lib/padnote-provider.js",
+      "lib/padnote-tasks.js",
+      "lib/padnote-lan.js",
+      "integrations/padnote/bridge-win32-x64",
+      "integrations/padnote/dsh_provider.py",
+      "docs/padnote.md",
+      "lib/note-components.js",
+      "lib/note-figures.js",
+      "lib/note-tree.js",
+      "lib/i18n.js",
+      "lib/messages.en.js",
+      "lib/store.js",
+      "lib/ocr.js",
+      "lib/ocr-worker.js",
+      "cordis.patch.yml",
+      "README.md",
+      "README.en.md",
+      "LICENSE"
+    ],
+    engines: {
+      node: ">=22.19.0",
+      dsh: ">=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.2 <0.4.0-0"
+    },
+    dsh: {
+      bundle: {
+        patch: "./cordis.patch.yml"
+      },
+      client: {
+        platform: "web",
+        inject: [
+          "@deepseek-ai/dsh-client-ui-sidebar-right",
+          "@deepseek-ai/dsh-client-ui-conversation"
+        ]
+      }
+    },
+    scripts: {
+      build: "node scripts/build.mjs",
+      test: "node --test test/*.test.mjs",
+      prepack: "npm run build"
+    },
+    dependencies: {
+      "@tesseract.js-data/chi_sim": "1.0.0",
+      "@tesseract.js-data/eng": "1.0.0",
+      "pdfjs-dist": "5.4.624",
+      "tesseract.js-core": "7.0.0"
+    },
+    devDependencies: {
+      esbuild: "0.28.2",
+      fflate: "0.8.3",
+      katex: "0.19.1",
+      "markdown-it": "15.0.3",
+      "pdf-lib": "1.17.1",
+      "playwright-core": "1.65.1"
+    },
+    keywords: [
+      "dsh-plugin",
+      "deepseek-harness",
+      "notes",
+      "pdf",
+      "windows"
+    ]
+  };
+
+  // lib/plugin-update.js
+  var { name, version: version2 } = package_default;
+  async function checkUpdate(manager) {
+    if (!manager?.listVersions || !manager.updateBundle) return { kind: "unsupported" };
+    const reply = await manager.listVersions(name, {});
+    if (!reply.ok) throw new Error(reply.error.message);
+    const list2 = reply.value;
+    if (list2.status === "refused") {
+      if (list2.problem === "not-updatable") return { kind: "local" };
+      throw new Error(list2.reason);
+    }
+    const stable = list2.versions.filter((item) => !item.prerelease && item.deprecated === void 0 && item.bundle);
+    const target = stable.find((item) => !item.incompatible);
+    if (!target && list2.omitted > 0) return { kind: "limited" };
+    if (!target) return { kind: stable.length ? "incompatible" : "current", installed: list2.installed };
+    return { kind: "available", installed: list2.installed, version: target.version, registry: list2.registry };
+  }
+  async function installUpdate(manager, update, save) {
+    await save();
+    const reply = await manager.updateBundle(name, update.version, {
+      registry: update.registry,
+      requestId: crypto.randomUUID()
+    });
+    if (!reply.ok) throw new Error(reply.error.message);
+    const { result, restore, step } = reply.value;
+    if (step === "install" && !result.error && ["applied", "restart-required"].includes(result.application)) {
+      return result.application === "restart-required" ? t("\u5DF2\u5B89\u88C5 v{0}\uFF0C\u91CD\u542F DSH \u540E\u751F\u6548\u3002", result.version ?? update.version) : t("\u5DF2\u66F4\u65B0\u5230 v{0}\u3002", result.version ?? update.version);
+    }
+    if (restore && !restore.error && ["applied", "restart-required"].includes(restore.application))
+      throw new Error(t("\u66F4\u65B0\u5931\u8D25\uFF0CDSH \u5DF2\u6062\u590D\u539F\u7248\u672C\u3002"));
+    throw new Error(result.error?.message || result.error?.diagnostic || t("\u66F4\u65B0\u672A\u5B8C\u6210\uFF0C\u8BF7\u5728 DSH \u63D2\u4EF6\u7BA1\u7406\u4E2D\u67E5\u770B\u8BE6\u60C5\u3002"));
+  }
+  function showPluginUpdate(ctx, save) {
+    const manager = ctx.get("remote.pluginManager");
+    const navigation = ctx.get("pluginNavigation");
+    return openDialog(t("\u5B66\u4E60\u7B14\u8BB0\u66F4\u65B0"), ({ body, actions, leave }) => {
+      const status = element2("p", { role: "status" }, t("\u6B63\u5728\u68C0\u67E5 v{0} \u7684\u53EF\u7528\u66F4\u65B0\u2026", version2));
+      const close2 = button2(t("\u5173\u95ED"), () => leave());
+      body.append(status);
+      actions.append(close2);
+      const showManagement = () => {
+        if (navigation?.openBundle) actions.prepend(button2(t("\u6253\u5F00\u63D2\u4EF6\u7BA1\u7406"), () => {
+          leave();
+          navigation.openBundle(name);
+        }));
+      };
+      const failed = (error3) => {
+        status.textContent = error3.message || t("\u68C0\u67E5\u66F4\u65B0\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002");
+        actions.replaceChildren(close2);
+        showManagement();
+      };
+      checkUpdate(manager).then((update) => {
+        if (!status.isConnected) return;
+        if (update.kind === "available") {
+          status.textContent = t("\u5F53\u524D v{0}\uFF0C\u53EF\u66F4\u65B0\u5230 v{1}\u3002\u66F4\u65B0\u524D\u4F1A\u4FDD\u5B58\u5DF2\u6253\u5F00\u7684\u7B14\u8BB0\u3002", update.installed, update.version);
+          const install = button2(t("\u4E00\u952E\u66F4\u65B0"), async () => {
+            install.disabled = true;
+            status.textContent = t("\u6B63\u5728\u5B89\u88C5 v{0}\u2026", update.version);
+            try {
+              status.textContent = await installUpdate(manager, update, save);
+              actions.replaceChildren(close2);
+            } catch (error3) {
+              failed(error3);
+            }
+          }, { className: "ntl-primary" });
+          actions.prepend(install);
+          return;
+        }
+        if (update.kind === "current") {
+          status.textContent = t("\u5DF2\u662F\u6700\u65B0\u517C\u5BB9\u7248\u672C v{0}\u3002", update.installed);
+          return;
+        }
+        if (update.kind === "local") {
+          status.textContent = t("\u5F53\u524D v{0}\u3002\u672C\u5730\u5B89\u88C5\u5305\u6216 Git \u7248\u672C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u5347\u7EA7\u3002\u901A\u8FC7 npm \u5B89\u88C5\u540E\u5373\u53EF\u4E00\u952E\u66F4\u65B0\u3002", version2);
+          body.append(element2("code", {}, name + "@latest"));
+        } else if (update.kind === "incompatible") {
+          status.textContent = t("\u65B0\u7248\u672C\u4E0E\u5F53\u524D DSH \u4E0D\u517C\u5BB9\uFF0C\u8BF7\u5728\u63D2\u4EF6\u7BA1\u7406\u4E2D\u67E5\u770B\u8981\u6C42\u3002");
+        } else if (update.kind === "limited") {
+          status.textContent = t("DSH \u53EA\u8FD4\u56DE\u4E86\u90E8\u5206\u7248\u672C\uFF0C\u672A\u627E\u5230\u517C\u5BB9\u7684\u6B63\u5F0F\u7248\u3002");
+        } else status.textContent = t("\u5F53\u524D DSH \u672A\u63D0\u4F9B\u63D2\u4EF6\u66F4\u65B0\u670D\u52A1\u3002");
+        showManagement();
+      }).catch(failed);
+    });
   }
 
   // lib/library-client.js
@@ -21989,9 +22203,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     return value;
   }
   var BaseException = (function BaseExceptionClosure() {
-    function BaseException2(message, name2) {
+    function BaseException2(message, name3) {
       this.message = message;
-      this.name = name2;
+      this.name = name3;
     }
     BaseException2.prototype = new Error();
     BaseException2.constructor = BaseException2;
@@ -22416,10 +22630,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           return;
         }
         let str = null;
-        const name2 = node2.name;
-        if (name2 === "#text") {
+        const name3 = node2.name;
+        if (name3 === "#text") {
           str = node2.value;
-        } else if (!_XfaText.shouldBuildText(name2)) {
+        } else if (!_XfaText.shouldBuildText(name3)) {
           return;
         } else if (node2?.attributes?.textContent) {
           str = node2.attributes.textContent;
@@ -22441,8 +22655,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       walk(xfa);
       return output;
     }
-    static shouldBuildText(name2) {
-      return !(name2 === "textarea" || name2 === "input" || name2 === "option" || name2 === "select");
+    static shouldBuildText(name3) {
+      return !(name3 === "textarea" || name3 === "input" || name3 === "option" || name3 === "select");
     }
   };
   var XfaLayer = class {
@@ -22611,15 +22825,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           continue;
         }
         const {
-          name: name2
+          name: name3
         } = child;
-        if (name2 === "#text") {
+        if (name3 === "#text") {
           const node2 = document.createTextNode(child.value);
           textDivs.push(node2);
           html.append(node2);
           continue;
         }
-        const childHtml = child?.attributes?.xmlns ? document.createElementNS(child.attributes.xmlns, name2) : document.createElement(name2);
+        const childHtml = child?.attributes?.xmlns ? document.createElementNS(child.attributes.xmlns, name3) : document.createElement(name3);
         html.append(childHtml);
         if (child.attributes) {
           this.setAttributes({
@@ -22634,7 +22848,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           stack.push([child, -1, childHtml]);
         } else if (child.value) {
           const node2 = document.createTextNode(child.value);
-          if (isNotForRichText && XfaText.shouldBuildText(name2)) {
+          if (isNotForRichText && XfaText.shouldBuildText(name3)) {
             textDivs.push(node2);
           }
           childHtml.append(node2);
@@ -22868,19 +23082,19 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     if (!newURL) {
       return defaultFilename;
     }
-    const decode3 = (name2) => {
+    const decode3 = (name3) => {
       try {
-        let decoded = decodeURIComponent(name2);
+        let decoded = decodeURIComponent(name3);
         if (decoded.includes("/")) {
           decoded = decoded.split("/").at(-1);
           if (decoded.test(/^\.pdf$/i)) {
             return decoded;
           }
-          return name2;
+          return name3;
         }
         return decoded;
       } catch {
-        return name2;
+        return name3;
       }
     };
     const pdfRegex = /\.pdf$/i;
@@ -22914,37 +23128,37 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var StatTimer = class {
     started = /* @__PURE__ */ Object.create(null);
     times = [];
-    time(name2) {
-      if (name2 in this.started) {
-        warn(`Timer is already running for ${name2}`);
+    time(name3) {
+      if (name3 in this.started) {
+        warn(`Timer is already running for ${name3}`);
       }
-      this.started[name2] = Date.now();
+      this.started[name3] = Date.now();
     }
-    timeEnd(name2) {
-      if (!(name2 in this.started)) {
-        warn(`Timer has not been started for ${name2}`);
+    timeEnd(name3) {
+      if (!(name3 in this.started)) {
+        warn(`Timer has not been started for ${name3}`);
       }
       this.times.push({
-        name: name2,
-        start: this.started[name2],
+        name: name3,
+        start: this.started[name3],
         end: Date.now()
       });
-      delete this.started[name2];
+      delete this.started[name3];
     }
     toString() {
       const outBuf = [];
       let longest = 0;
       for (const {
-        name: name2
+        name: name3
       } of this.times) {
-        longest = Math.max(name2.length, longest);
+        longest = Math.max(name3.length, longest);
       }
       for (const {
-        name: name2,
+        name: name3,
         start,
         end
       } of this.times) {
-        outBuf.push(`${name2.padEnd(longest)} ${end - start}ms
+        outBuf.push(`${name3.padEnd(longest)} ${end - start}ms
 `);
       }
       return outBuf.join("");
@@ -23039,10 +23253,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     span.style.visibility = "hidden";
     span.style.colorScheme = "only light";
     document.body.append(span);
-    for (const name2 of colors.keys()) {
-      span.style.color = name2;
+    for (const name3 of colors.keys()) {
+      span.style.color = name3;
       const computedColor = window.getComputedStyle(span).color;
-      colors.set(name2, getRGB(computedColor));
+      colors.set(name3, getRGB(computedColor));
     }
     span.remove();
   }
@@ -23603,8 +23817,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       this.#addListenersToElement(button3);
       this.#buttons.append(button3, this.#divider);
     }
-    removeButton(name2) {
-      switch (name2) {
+    removeButton(name3) {
+      switch (name3) {
         case "comment":
           this.#comment?.removeToolbarCommentButton();
           this.#comment = null;
@@ -23613,8 +23827,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           break;
       }
     }
-    async addButton(name2, tool) {
-      switch (name2) {
+    async addButton(name3, tool) {
+      switch (name3) {
         case "colorPicker":
           if (tool) {
             this.addColorPicker(tool);
@@ -23640,15 +23854,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           break;
       }
     }
-    async addButtonBefore(name2, tool, beforeSelector) {
-      if (!tool && name2 === "comment") {
+    async addButtonBefore(name3, tool, beforeSelector) {
+      if (!tool && name3 === "comment") {
         return;
       }
       const beforeElement = this.#buttons.querySelector(beforeSelector);
       if (!beforeElement) {
         return;
       }
-      if (name2 === "comment") {
+      if (name3 === "comment") {
         this.addComment(tool, beforeElement);
       }
     }
@@ -23751,8 +23965,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
   };
   function bindEvents(obj, element4, names) {
-    for (const name2 of names) {
-      element4.addEventListener(name2, obj[name2].bind(obj));
+    for (const name3 of names) {
+      element4.addEventListener(name3, obj[name3].bind(obj));
     }
   }
   var CurrentPointers = class _CurrentPointers {
@@ -23888,11 +24102,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     async getFromFile(file) {
       const {
         lastModified,
-        name: name2,
+        name: name3,
         size,
         type
       } = file;
-      return this.#get(`${lastModified}_${name2}_${size}_${type}`, file);
+      return this.#get(`${lastModified}_${name3}_${size}_${type}`, file);
     }
     async getFromUrl(url) {
       return this.#get(url, url);
@@ -24164,17 +24378,17 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (!window.matchMedia("(forced-colors: active)").matches) {
         return rgb2;
       }
-      for (const [name2, RGB2] of this._colors) {
+      for (const [name3, RGB2] of this._colors) {
         if (RGB2.every((x2, i5) => x2 === rgb2[i5])) {
-          return _ColorManager._colorsMapping.get(name2);
+          return _ColorManager._colorsMapping.get(name3);
         }
       }
       return rgb2;
     }
-    getHexCode(name2) {
-      const rgb2 = this._colors.get(name2);
+    getHexCode(name3) {
+      const rgb2 = this._colors.get(name3);
       if (!rgb2) {
-        return name2;
+        return name3;
       }
       return Util.makeHexColor(...rgb2);
     }
@@ -24429,14 +24643,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
       const map2 = /* @__PURE__ */ new Map();
       const hasHCM = !!this.#pageColors;
-      for (const [name2, color] of _highlightColors) {
-        const isNameForHCM = name2.endsWith("_HCM");
+      for (const [name3, color] of _highlightColors) {
+        const isNameForHCM = name3.endsWith("_HCM");
         if (hasHCM && isNameForHCM) {
-          map2.set(name2.replace("_HCM", ""), color);
+          map2.set(name3.replace("_HCM", ""), color);
           continue;
         }
         if (!hasHCM && !isNameForHCM) {
-          map2.set(name2, color);
+          map2.set(name3, color);
         }
       }
       return shadow(this, "highlightColors", map2);
@@ -24549,18 +24763,18 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         mode
       });
     }
-    setPreference(name2, value) {
+    setPreference(name3, value) {
       this._eventBus.dispatch("setpreference", {
         source: this,
-        name: name2,
+        name: name3,
         value
       });
     }
     onSetPreference({
-      name: name2,
+      name: name3,
       value
     }) {
-      switch (name2) {
+      switch (name3) {
         case "enableNewAltTextWhenAddingImage":
           this.#enableNewAltTextWhenAddingImage = value;
           break;
@@ -25050,14 +25264,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
     }
     onEditingAction({
-      name: name2
+      name: name3
     }) {
-      switch (name2) {
+      switch (name3) {
         case "undo":
         case "redo":
         case "delete":
         case "selectAll":
-          this[name2]();
+          this[name3]();
           break;
         case "highlightSelection":
           this.highlightSelection("context_menu");
@@ -27010,12 +27224,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       this.#resizersDiv.classList.add("resizers");
       const classes = this._willKeepAspectRatio ? ["topLeft", "topRight", "bottomRight", "bottomLeft"] : ["topLeft", "topMiddle", "topRight", "middleRight", "bottomRight", "bottomMiddle", "bottomLeft", "middleLeft"];
       const signal = this._uiManager._signal;
-      for (const name2 of classes) {
+      for (const name3 of classes) {
         const div = document.createElement("div");
         this.#resizersDiv.append(div);
-        div.classList.add("resizer", name2);
-        div.setAttribute("data-resizer-name", name2);
-        div.addEventListener("pointerdown", this.#resizerPointerdown.bind(this, name2), {
+        div.classList.add("resizer", name3);
+        div.setAttribute("data-resizer-name", name3);
+        div.addEventListener("pointerdown", this.#resizerPointerdown.bind(this, name3), {
           signal
         });
         div.addEventListener("contextmenu", noContextMenu, {
@@ -27025,7 +27239,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
       this.div.prepend(this.#resizersDiv);
     }
-    #resizerPointerdown(name2, event) {
+    #resizerPointerdown(name3, event) {
       event.preventDefault();
       const {
         isMac
@@ -27040,7 +27254,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const ac = new AbortController();
       const signal = this._uiManager.combinedSignal(ac);
       this.parent.togglePointerEvents(false);
-      window.addEventListener("pointermove", this.#resizerPointermove.bind(this, name2), {
+      window.addEventListener("pointermove", this.#resizerPointermove.bind(this, name3), {
         passive: true,
         capture: true,
         signal
@@ -27115,7 +27329,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     static _round(x2) {
       return Math.round(x2 * 1e4) / 1e4;
     }
-    #resizerPointermove(name2, event) {
+    #resizerPointermove(name3, event) {
       const [parentWidth, parentHeight] = this.parentDimensions;
       const savedX = this.x;
       const savedY = this.y;
@@ -27131,7 +27345,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       let getOpposite;
       let isDiagonal = false;
       let isHorizontal = false;
-      switch (name2) {
+      switch (name3) {
         case "topLeft":
           isDiagonal = true;
           getPoint = (w, h) => [0, 0];
@@ -27235,8 +27449,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         toolbarButtons
       } = this;
       if (toolbarButtons) {
-        for (const [name2, tool] of toolbarButtons) {
-          await this._editToolbar.addButton(name2, tool);
+        for (const [name3, tool] of toolbarButtons) {
+          await this._editToolbar.addButton(name3, tool);
         }
       }
       if (!this.hasComment) {
@@ -27914,7 +28128,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         const boundResizerBlur = this.#resizerBlur.bind(this);
         const signal = this._uiManager._signal;
         for (const div of this.#allResizerDivs) {
-          const name2 = div.getAttribute("data-resizer-name");
+          const name3 = div.getAttribute("data-resizer-name");
           div.setAttribute("role", "spinbutton");
           div.addEventListener("keydown", boundResizerKeydown, {
             signal
@@ -27922,10 +28136,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           div.addEventListener("blur", boundResizerBlur, {
             signal
           });
-          div.addEventListener("focus", this.#resizerFocus.bind(this, name2), {
+          div.addEventListener("focus", this.#resizerFocus.bind(this, name3), {
             signal
           });
-          div.setAttribute("data-l10n-id", _AnnotationEditor._l10nResizer[name2]);
+          div.setAttribute("data-l10n-id", _AnnotationEditor._l10nResizer[name3]);
         }
       }
       const first = this.#allResizerDivs[0];
@@ -27950,8 +28164,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         let i5 = 0;
         for (const child of children) {
           const div = this.#allResizerDivs[i5++];
-          const name2 = div.getAttribute("data-resizer-name");
-          child.setAttribute("data-l10n-id", _AnnotationEditor._l10nResizer[name2]);
+          const name3 = div.getAttribute("data-resizer-name");
+          child.setAttribute("data-l10n-id", _AnnotationEditor._l10nResizer[name3]);
         }
       }
       this.#setResizerTabIndex(0);
@@ -27970,8 +28184,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         this.#stopResizing();
       }
     }
-    #resizerFocus(name2) {
-      this.#focusedResizerName = this.#isResizerEnabledForKeyboard ? name2 : "";
+    #resizerFocus(name3) {
+      this.#focusedResizerName = this.#isResizerEnabledForKeyboard ? name3 : "";
     }
     #setResizerTabIndex(value) {
       if (!this.#allResizerDivs) {
@@ -28697,20 +28911,20 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       canvas.height = 1;
       const ctx = canvas.getContext("2d");
       let called = 0;
-      function isFontReady(name2, callback) {
+      function isFontReady(name3, callback) {
         if (++called > 30) {
           warn("Load test font never loaded.");
           callback();
           return;
         }
-        ctx.font = "30px " + name2;
+        ctx.font = "30px " + name3;
         ctx.fillText(".", 0, 20);
         const imageData = ctx.getImageData(0, 0, 1, 1);
         if (imageData.data[3] > 0) {
           callback();
           return;
         }
-        setTimeout(isFontReady.bind(null, name2, callback));
+        setTimeout(isFontReady.bind(null, name3, callback));
       }
       const loadTestFontId = `lt${Date.now()}${this.loadTestFontId++}`;
       let data = this._loadTestFont;
@@ -28734,10 +28948,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       div.style.width = div.style.height = "10px";
       div.style.position = "absolute";
       div.style.top = div.style.left = "0px";
-      for (const name2 of [font.loadedName, loadTestFontId]) {
+      for (const name3 of [font.loadedName, loadTestFontId]) {
         const span = this._document.createElement("span");
         span.textContent = "Hi";
-        span.style.fontFamily = name2;
+        span.style.fontFamily = name3;
         div.append(span);
       }
       this._document.body.append(div);
@@ -29613,7 +29827,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         }
       });
     }
-    addEventListener(name2, listener, options = null) {
+    addEventListener(name3, listener, options = null) {
       let rmAbort = null;
       if (options?.signal instanceof AbortSignal) {
         const {
@@ -29623,13 +29837,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           warn("LoopbackPort - cannot use an `aborted` signal.");
           return;
         }
-        const onAbort = () => this.removeEventListener(name2, listener);
+        const onAbort = () => this.removeEventListener(name3, listener);
         rmAbort = () => signal.removeEventListener("abort", onAbort);
         signal.addEventListener("abort", onAbort);
       }
       this.#listeners.set(listener, rmAbort);
     }
-    removeEventListener(name2, listener) {
+    removeEventListener(name3, listener) {
       const rmAbort = this.#listeners.get(listener);
       rmAbort?.();
       this.#listeners.delete(listener);
@@ -30097,15 +30311,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       this.isCompressed = isCompressed;
     }
     async fetch({
-      name: name2
+      name: name3
     }) {
       if (!this.baseUrl) {
         throw new Error("Ensure that the `cMapUrl` and `cMapPacked` API parameters are provided.");
       }
-      if (!name2) {
+      if (!name3) {
         throw new Error("CMap name must be specified.");
       }
-      const url = this.baseUrl + name2 + (this.isCompressed ? ".bcmap" : "");
+      const url = this.baseUrl + name3 + (this.isCompressed ? ".bcmap" : "");
       return this._fetch(url).then((cMapData) => ({
         cMapData,
         isCompressed: this.isCompressed
@@ -30730,33 +30944,33 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
       return this;
     }
-    recordSimpleData(name2, idx4) {
-      this.#simple[name2] = idx4;
+    recordSimpleData(name3, idx4) {
+      this.#simple[name3] = idx4;
       return this;
     }
-    recordIncrementalData(name2, idx4) {
-      this.#incremental[name2].push(idx4);
+    recordIncrementalData(name3, idx4) {
+      this.#incremental[name3].push(idx4);
       return this;
     }
-    resetIncrementalData(name2, idx4) {
-      this.#incremental[name2].length = 0;
+    resetIncrementalData(name3, idx4) {
+      this.#incremental[name3].length = 0;
       return this;
     }
-    recordNamedData(name2, idx4) {
-      this.#namedDependencies.set(name2, idx4);
+    recordNamedData(name3, idx4) {
+      this.#namedDependencies.set(name3, idx4);
       return this;
     }
-    recordSimpleDataFromNamed(name2, depName, fallbackIdx) {
-      this.#simple[name2] = this.#namedDependencies.get(depName) ?? fallbackIdx;
+    recordSimpleDataFromNamed(name3, depName, fallbackIdx) {
+      this.#simple[name3] = this.#namedDependencies.get(depName) ?? fallbackIdx;
     }
-    recordFutureForcedDependency(name2, idx4) {
+    recordFutureForcedDependency(name3, idx4) {
       this.recordIncrementalData(FORCED_DEPENDENCY_LABEL, idx4);
       return this;
     }
     inheritSimpleDataAsFutureForcedDependencies(names) {
-      for (const name2 of names) {
-        if (name2 in this.#simple) {
-          this.recordFutureForcedDependency(name2, this.#simple[name2]);
+      for (const name3 of names) {
+        if (name3 in this.#simple) {
+          this.recordFutureForcedDependency(name3, this.#simple[name3]);
         }
       }
       return this;
@@ -30855,18 +31069,18 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const pendingDependencies = this.#pendingDependencies;
       const simple = this.#simple;
       const incremental = this.#incremental;
-      for (const name2 of dependencyNames) {
-        if (name2 in this.#simple) {
-          pendingDependencies.add(simple[name2]);
-        } else if (name2 in incremental) {
-          incremental[name2].forEach(pendingDependencies.add, pendingDependencies);
+      for (const name3 of dependencyNames) {
+        if (name3 in this.#simple) {
+          pendingDependencies.add(simple[name3]);
+        } else if (name3 in incremental) {
+          incremental[name3].forEach(pendingDependencies.add, pendingDependencies);
         }
       }
       return this;
     }
-    recordNamedDependency(idx4, name2) {
-      if (this.#namedDependencies.has(name2)) {
-        this.#pendingDependencies.add(this.#namedDependencies.get(name2));
+    recordNamedDependency(idx4, name3) {
+      if (this.#namedDependencies.has(name3)) {
+        this.#pendingDependencies.add(this.#namedDependencies.get(name3));
       }
       return this;
     }
@@ -31010,27 +31224,27 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       this.#dependencyTracker.popBaseTransform();
       return this;
     }
-    recordSimpleData(name2, idx4) {
-      this.#dependencyTracker.recordSimpleData(name2, this.#opIdx);
+    recordSimpleData(name3, idx4) {
+      this.#dependencyTracker.recordSimpleData(name3, this.#opIdx);
       return this;
     }
-    recordIncrementalData(name2, idx4) {
-      this.#dependencyTracker.recordIncrementalData(name2, this.#opIdx);
+    recordIncrementalData(name3, idx4) {
+      this.#dependencyTracker.recordIncrementalData(name3, this.#opIdx);
       return this;
     }
-    resetIncrementalData(name2, idx4) {
-      this.#dependencyTracker.resetIncrementalData(name2, this.#opIdx);
+    resetIncrementalData(name3, idx4) {
+      this.#dependencyTracker.resetIncrementalData(name3, this.#opIdx);
       return this;
     }
-    recordNamedData(name2, idx4) {
+    recordNamedData(name3, idx4) {
       return this;
     }
-    recordSimpleDataFromNamed(name2, depName, fallbackIdx) {
-      this.#dependencyTracker.recordSimpleDataFromNamed(name2, depName, this.#opIdx);
+    recordSimpleDataFromNamed(name3, depName, fallbackIdx) {
+      this.#dependencyTracker.recordSimpleDataFromNamed(name3, depName, this.#opIdx);
       return this;
     }
-    recordFutureForcedDependency(name2, idx4) {
-      this.#dependencyTracker.recordFutureForcedDependency(name2, this.#opIdx);
+    recordFutureForcedDependency(name3, idx4) {
+      this.#dependencyTracker.recordFutureForcedDependency(name3, this.#opIdx);
       return this;
     }
     inheritSimpleDataAsFutureForcedDependencies(names) {
@@ -31078,8 +31292,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       this.#dependencyTracker.recordDependencies(this.#opIdx, dependencyNames);
       return this;
     }
-    recordNamedDependency(idx4, name2) {
-      this.#dependencyTracker.recordNamedDependency(this.#opIdx, name2);
+    recordNamedDependency(idx4, name3) {
+      this.#dependencyTracker.recordNamedDependency(this.#opIdx, name3);
       return this;
     }
     recordOperation(idx4) {
@@ -32769,8 +32983,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (fontObj.isType3Font) {
         return;
       }
-      const name2 = fontObj.loadedName || "sans-serif";
-      const typeface = fontObj.systemFontInfo?.css || `"${name2}", ${fontObj.fallbackName}`;
+      const name3 = fontObj.loadedName || "sans-serif";
+      const typeface = fontObj.systemFontInfo?.css || `"${name3}", ${fontObj.fallbackName}`;
       let bold = "normal";
       if (fontObj.black) {
         bold = "900";
@@ -33816,8 +34030,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     getRaw() {
       return this.#data;
     }
-    get(name2) {
-      return this.#map.get(name2) ?? null;
+    get(name3) {
+      return this.#map.get(name3) ?? null;
     }
     [Symbol.iterator]() {
       return this.#map.entries();
@@ -33830,14 +34044,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     #userSet = false;
     #visible = true;
     constructor(renderingIntent, {
-      name: name2,
+      name: name3,
       intent,
       usage,
       rbGroups
     }) {
       this.#isDisplay = !!(renderingIntent & RenderingIntentFlag.DISPLAY);
       this.#isPrint = !!(renderingIntent & RenderingIntentFlag.PRINT);
-      this.name = name2;
+      this.name = name3;
       this.intent = intent;
       this.usage = usage;
       this.rbGroups = rbGroups;
@@ -36445,11 +36659,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       };
     }
     constructor({
-      name: name2 = null,
+      name: name3 = null,
       port = null,
       verbosity: verbosity2 = getVerbosityLevel()
     } = {}) {
-      this.name = name2;
+      this.name = name3;
       this.destroyed = false;
       this.verbosity = verbosity2;
       if (port) {
@@ -36669,13 +36883,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       this.#pageCache = newPageCache;
       this.#pagePromises = newPromiseCache;
     }
-    #cacheSimpleMethod(name2, data = null) {
-      const cachedPromise = this.#methodPromises.get(name2);
+    #cacheSimpleMethod(name3, data = null) {
+      const cachedPromise = this.#methodPromises.get(name3);
       if (cachedPromise) {
         return cachedPromise;
       }
-      const promise = this.messageHandler.sendWithPromise(name2, data);
-      this.#methodPromises.set(name2, promise);
+      const promise = this.messageHandler.sendWithPromise(name3, data);
+      this.#methodPromises.set(name3, promise);
       return promise;
     }
     #onProgress({
@@ -37134,18 +37348,18 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       return this.messageHandler.sendWithPromise("GetPermissions", null);
     }
     getMetadata() {
-      const name2 = "GetMetadata", cachedPromise = this.#methodPromises.get(name2);
+      const name3 = "GetMetadata", cachedPromise = this.#methodPromises.get(name3);
       if (cachedPromise) {
         return cachedPromise;
       }
-      const promise = this.messageHandler.sendWithPromise(name2, null).then((results) => ({
+      const promise = this.messageHandler.sendWithPromise(name3, null).then((results) => ({
         info: results[0],
         metadata: results[1] ? new Metadata(results[1]) : null,
         contentDispositionFilename: this.#fullReader?.filename ?? null,
         contentLength: this.#fullReader?.contentLength ?? null,
         hasStructTree: results[2]
       }));
-      this.#methodPromises.set(name2, promise);
+      this.#methodPromises.set(name3, promise);
       return promise;
     }
     getMarkInfo() {
@@ -37359,7 +37573,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }
     }
   };
-  var version2 = "5.4.624";
+  var version3 = "5.4.624";
   var build = "384c6208b";
   var ColorPicker = class _ColorPicker {
     #button = null;
@@ -37440,13 +37654,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (this.#editor) {
         div.id = `${this.#editor.id}_colorpicker_dropdown`;
       }
-      for (const [name2, color] of this.#uiManager.highlightColors) {
+      for (const [name3, color] of this.#uiManager.highlightColors) {
         const button3 = document.createElement("button");
         button3.tabIndex = "0";
         button3.role = "option";
         button3.setAttribute("data-color", color);
-        button3.title = name2;
-        button3.setAttribute("data-l10n-id", _ColorPicker.#l10nColor[name2]);
+        button3.title = name3;
+        button3.setAttribute("data-l10n-id", _ColorPicker.#l10nColor[name3]);
         const swatch = document.createElement("span");
         button3.append(swatch);
         swatch.className = "swatch";
@@ -38205,8 +38419,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     _dispatchEventFromSandbox(actions, jsEvent) {
       const commonActions = this._commonActions;
-      for (const name2 of Object.keys(jsEvent.detail)) {
-        const action = actions[name2] || commonActions[name2];
+      for (const name3 of Object.keys(jsEvent.detail)) {
+        const action = actions[name3] || commonActions[name3];
         action?.(jsEvent);
       }
     }
@@ -38345,10 +38559,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     render() {
       unreachable("Abstract method `AnnotationElement.render` called");
     }
-    _getElementsByName(name2, skipId = null) {
+    _getElementsByName(name3, skipId = null) {
       const fields = [];
       if (this._fieldObjects) {
-        const fieldObj = this._fieldObjects[name2];
+        const fieldObj = this._fieldObjects[name3];
         if (fieldObj) {
           for (const {
             page,
@@ -38376,7 +38590,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         }
         return fields;
       }
-      for (const domElement of document.getElementsByName(name2)) {
+      for (const domElement of document.getElementsByName(name3)) {
         const {
           exportValue
         } = domElement;
@@ -38600,8 +38814,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     _bindJSAction(link2, data) {
       link2.href = this.linkService.getAnchorUrl("");
       const map2 = /* @__PURE__ */ new Map([["Action", "onclick"], ["Mouse Up", "onmouseup"], ["Mouse Down", "onmousedown"]]);
-      for (const name2 of Object.keys(data.actions)) {
-        const jsName = map2.get(name2);
+      for (const name3 of Object.keys(data.actions)) {
+        const jsName = map2.get(name3);
         if (!jsName) {
           continue;
         }
@@ -38610,7 +38824,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
             source: this,
             detail: {
               id: data.id,
-              name: name2
+              name: name3
             }
           });
           return false;
@@ -39262,10 +39476,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       element4.tabIndex = 0;
       element4.addEventListener("change", (event) => {
         const {
-          name: name2,
+          name: name3,
           checked
         } = event.target;
-        for (const checkbox of this._getElementsByName(name2, id2)) {
+        for (const checkbox of this._getElementsByName(name3, id2)) {
           const curChecked = checked && checkbox.exportValue === data.exportValue;
           if (checkbox.domElement) {
             checkbox.domElement.checked = curChecked;
@@ -39342,10 +39556,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       element4.tabIndex = 0;
       element4.addEventListener("change", (event) => {
         const {
-          name: name2,
+          name: name3,
           checked
         } = event.target;
-        for (const radio of this._getElementsByName(name2, id2)) {
+        for (const radio of this._getElementsByName(name3, id2)) {
           storage.setValue(radio.id, {
             value: false
           });
@@ -39462,15 +39676,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         selectElement.addEventListener("input", removeEmptyEntry);
       }
       const getValue = (isExport) => {
-        const name2 = isExport ? "value" : "textContent";
+        const name3 = isExport ? "value" : "textContent";
         const {
           options,
           multiple
         } = selectElement;
         if (!multiple) {
-          return options.selectedIndex === -1 ? null : options[options.selectedIndex][name2];
+          return options.selectedIndex === -1 ? null : options[options.selectedIndex][name3];
         }
-        return Array.prototype.filter.call(options, (option) => option.selected).map((option) => option[name2]);
+        return Array.prototype.filter.call(options, (option) => option.selected).map((option) => option[name3]);
       };
       let selectedValues = getValue(false);
       const getItems = (event) => {
@@ -43290,22 +43504,22 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   };
   var DrawingOptions = class {
     #svgProperties = /* @__PURE__ */ Object.create(null);
-    updateProperty(name2, value) {
-      this[name2] = value;
-      this.updateSVGProperty(name2, value);
+    updateProperty(name3, value) {
+      this[name3] = value;
+      this.updateSVGProperty(name3, value);
     }
     updateProperties(properties) {
       if (!properties) {
         return;
       }
-      for (const [name2, value] of Object.entries(properties)) {
-        if (!name2.startsWith("_")) {
-          this.updateProperty(name2, value);
+      for (const [name3, value] of Object.entries(properties)) {
+        if (!name3.startsWith("_")) {
+          this.updateProperty(name3, value);
         }
       }
     }
-    updateSVGProperty(name2, value) {
-      this.#svgProperties[name2] = value;
+    updateSVGProperty(name3, value) {
+      this.#svgProperties[name3] = value;
     }
     toSVGProperties() {
       const root = this.#svgProperties;
@@ -43416,8 +43630,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     static get defaultPropertiesToUpdate() {
       const properties = [];
       const options = this._defaultDrawingOptions;
-      for (const [type, name2] of this.typesMap) {
-        properties.push([type, options[name2]]);
+      for (const [type, name3] of this.typesMap) {
+        properties.push([type, options[name3]]);
       }
       return properties;
     }
@@ -43426,17 +43640,17 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const {
         _drawingOptions
       } = this;
-      for (const [type, name2] of this.constructor.typesMap) {
-        properties.push([type, _drawingOptions[name2]]);
+      for (const [type, name3] of this.constructor.typesMap) {
+        properties.push([type, _drawingOptions[name3]]);
       }
       return properties;
     }
-    _updateProperty(type, name2, value) {
+    _updateProperty(type, name3, value) {
       const options = this._drawingOptions;
-      const savedValue = options[name2];
+      const savedValue = options[name3];
       const setter = (val) => {
-        options.updateProperty(name2, val);
-        const bbox = this.#drawOutlines.updateProperty(name2, val);
+        options.updateProperty(name3, val);
+        const bbox = this.#drawOutlines.updateProperty(name3, val);
         if (bbox) {
           this.#updateBbox(bbox);
         }
@@ -43944,8 +44158,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       }];
       this.#last.set(line, 0);
     }
-    updateProperty(name2, value) {
-      if (name2 === "stroke-width") {
+    updateProperty(name3, value) {
+      if (name3 === "stroke-width") {
         this.#thickness = value;
       }
     }
@@ -44354,8 +44568,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     get box() {
       return this.#bbox;
     }
-    updateProperty(name2, value) {
-      if (name2 === "stroke-width") {
+    updateProperty(name3, value) {
+      if (name3 === "stroke-width") {
         return this.#updateThickness(value);
       }
       return null;
@@ -44583,12 +44797,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         "stroke-miterlimit": 10
       });
     }
-    updateSVGProperty(name2, value) {
-      if (name2 === "stroke-width") {
+    updateSVGProperty(name3, value) {
+      if (name3 === "stroke-width") {
         value ??= this["stroke-width"];
         value *= this._viewParameters.realScale;
       }
-      super.updateSVGProperty(name2, value);
+      super.updateSVGProperty(name3, value);
     }
     clone() {
       const clone = new _InkDrawingOptions(this._viewParameters);
@@ -45368,9 +45582,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           offset += chunk.length;
         }
         const header = new Uint32Array(data.buffer, 0, data.length >> 2);
-        const version3 = header[1];
-        if (version3 !== 0) {
-          throw new Error(`Invalid version: ${version3}`);
+        const version4 = header[1];
+        if (version4 !== 0) {
+          throw new Error(`Invalid version: ${version4}`);
         }
         const width = header[2];
         const height = header[3];
@@ -47468,7 +47682,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     updateUrlHash,
     Util,
     VerbosityLevel,
-    version: version2,
+    version: version3,
     XfaLayer
   };
 
@@ -48248,10 +48462,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           return acc;
         }, {});
         font.KernPairXAmounts = font.KernPairs.reduce(function(acc, _a2) {
-          var name1 = _a2[0], name2 = _a2[1], width = _a2[2];
+          var name1 = _a2[0], name22 = _a2[1], width = _a2[2];
           if (!acc[name1])
             acc[name1] = {};
-          acc[name1][name2] = width;
+          acc[name1][name22] = width;
           return acc;
         }, {});
         fontCache[fontName] = font;
@@ -48270,7 +48484,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var Encoding = (
     /** @class */
     /* @__PURE__ */ (function() {
-      function Encoding2(name2, unicodeMappings) {
+      function Encoding2(name3, unicodeMappings) {
         var _this = this;
         this.canEncodeUnicodeCodePoint = function(codePoint) {
           return codePoint in _this.unicodeMappings;
@@ -48285,7 +48499,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           }
           return { code: mapped[0], name: mapped[1] };
         };
-        this.name = name2;
+        this.name = name3;
         this.supportedCodePoints = Object.keys(unicodeMappings).map(Number).sort(function(a, b) {
           return a - b;
         });
@@ -48609,12 +48823,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       __extends(UnexpectedObjectTypeError2, _super);
       function UnexpectedObjectTypeError2(expected, actual) {
         var _this = this;
-        var name2 = function(t2) {
+        var name3 = function(t2) {
           var _a2, _b2;
           return (_a2 = t2 === null || t2 === void 0 ? void 0 : t2.name) !== null && _a2 !== void 0 ? _a2 : (_b2 = t2 === null || t2 === void 0 ? void 0 : t2.constructor) === null || _b2 === void 0 ? void 0 : _b2.name;
         };
-        var expectedTypes = Array.isArray(expected) ? expected.map(name2) : [name2(expected)];
-        var msg = "Expected instance of " + expectedTypes.join(" or ") + ", " + ("but got instance of " + (actual ? name2(actual) : actual));
+        var expectedTypes = Array.isArray(expected) ? expected.map(name3) : [name3(expected)];
+        var msg = "Expected instance of " + expectedTypes.join(" or ") + ", " + ("but got instance of " + (actual ? name3(actual) : actual));
         _this = _super.call(this, msg) || this;
         return _this;
       }
@@ -49315,8 +49529,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   IsIrregular[CharCodes_default.Hash] = 1;
 
   // node_modules/pdf-lib/es/core/objects/PDFName.js
-  var decodeName = function(name2) {
-    return name2.replace(/#([\dABCDEF]{2})/g, function(_, hex) {
+  var decodeName = function(name3) {
+    return name3.replace(/#([\dABCDEF]{2})/g, function(_, hex) {
       return charFromHexCode(hex);
     });
   };
@@ -49329,14 +49543,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     /** @class */
     (function(_super) {
       __extends(PDFName2, _super);
-      function PDFName2(enforcer, name2) {
+      function PDFName2(enforcer, name3) {
         var _this = this;
         if (enforcer !== ENFORCER2)
           throw new PrivateConstructorError("PDFName");
         _this = _super.call(this) || this;
         var encodedName = "/";
-        for (var idx4 = 0, len3 = name2.length; idx4 < len3; idx4++) {
-          var character = name2[idx4];
+        for (var idx4 = 0, len3 = name3.length; idx4 < len3; idx4++) {
+          var character = name3[idx4];
           var code3 = toCharCode(character);
           encodedName += isRegularChar(code3) ? character : "#" + toHexString(code3);
         }
@@ -49398,8 +49612,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         offset += copyStringIntoBuffer(this.encodedName, buffer, offset);
         return this.encodedName.length;
       };
-      PDFName2.of = function(name2) {
-        var decodedValue = decodeName(name2);
+      PDFName2.of = function(name3) {
+        var decodedValue = decodeName(name3);
         var instance = pool.get(decodedValue);
         if (!instance) {
           instance = new PDFName2(ENFORCER2, decodedValue);
@@ -49757,8 +49971,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var PDFOperator = (
     /** @class */
     (function() {
-      function PDFOperator2(name2, args) {
-        this.name = name2;
+      function PDFOperator2(name3, args) {
+        this.name = name3;
         this.args = args || [];
       }
       PDFOperator2.prototype.clone = function(context) {
@@ -49800,8 +50014,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         offset += copyStringIntoBuffer(this.name, buffer, offset);
         return offset - initialOffset;
       };
-      PDFOperator2.of = function(name2, args) {
-        return new PDFOperator2(name2, args);
+      PDFOperator2.of = function(name3, args) {
+        return new PDFOperator2(name3, args);
       };
       return PDFOperator2;
     })()
@@ -50232,11 +50446,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         var numberOrRef = this.getInheritableAttribute(PDFName_default.Rotate);
         return this.context.lookupMaybe(numberOrRef, PDFNumber_default);
       };
-      PDFPageLeaf2.prototype.getInheritableAttribute = function(name2) {
+      PDFPageLeaf2.prototype.getInheritableAttribute = function(name3) {
         var attribute;
         this.ascend(function(node2) {
           if (!attribute)
-            attribute = node2.get(name2);
+            attribute = node2.get(name3);
         });
         return attribute;
       };
@@ -50268,9 +50482,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           Annots.remove(index);
         }
       };
-      PDFPageLeaf2.prototype.setFontDictionary = function(name2, fontDictRef) {
+      PDFPageLeaf2.prototype.setFontDictionary = function(name3, fontDictRef) {
         var Font2 = this.normalizedEntries().Font;
-        Font2.set(name2, fontDictRef);
+        Font2.set(name3, fontDictRef);
       };
       PDFPageLeaf2.prototype.newFontDictionaryKey = function(tag) {
         var Font2 = this.normalizedEntries().Font;
@@ -50281,9 +50495,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         this.setFontDictionary(key, fontDictRef);
         return key;
       };
-      PDFPageLeaf2.prototype.setXObject = function(name2, xObjectRef) {
+      PDFPageLeaf2.prototype.setXObject = function(name3, xObjectRef) {
         var XObject = this.normalizedEntries().XObject;
-        XObject.set(name2, xObjectRef);
+        XObject.set(name3, xObjectRef);
       };
       PDFPageLeaf2.prototype.newXObjectKey = function(tag) {
         var XObject = this.normalizedEntries().XObject;
@@ -50294,9 +50508,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         this.setXObject(key, xObjectRef);
         return key;
       };
-      PDFPageLeaf2.prototype.setExtGState = function(name2, extGStateRef) {
+      PDFPageLeaf2.prototype.setExtGState = function(name3, extGStateRef) {
         var ExtGState = this.normalizedEntries().ExtGState;
-        ExtGState.set(name2, extGStateRef);
+        ExtGState.set(name3, extGStateRef);
       };
       PDFPageLeaf2.prototype.newExtGStateKey = function(tag) {
         var ExtGState = this.normalizedEntries().ExtGState;
@@ -55342,13 +55556,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       };
       PDFAcroField2.prototype.setFontSize = function(fontSize) {
         var _a2;
-        var name2 = (_a2 = this.getFullyQualifiedName()) !== null && _a2 !== void 0 ? _a2 : "";
+        var name3 = (_a2 = this.getFullyQualifiedName()) !== null && _a2 !== void 0 ? _a2 : "";
         var da = this.getDefaultAppearance();
         if (!da)
-          throw new MissingDAEntryError(name2);
+          throw new MissingDAEntryError(name3);
         var daMatch = findLastMatch(da, tfRegex);
         if (!daMatch.match)
-          throw new MissingTfOperatorError(name2);
+          throw new MissingTfOperatorError(name3);
         var daStart = da.slice(0, daMatch.pos - daMatch.match[0].length);
         var daEnd = daMatch.pos <= da.length ? da.slice(daMatch.pos) : "";
         var fontName = daMatch.match[1];
@@ -55380,11 +55594,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         else
           this.clearFlag(flag3);
       };
-      PDFAcroField2.prototype.getInheritableAttribute = function(name2) {
+      PDFAcroField2.prototype.getInheritableAttribute = function(name3) {
         var attribute;
         this.ascend(function(node2) {
           if (!attribute)
-            attribute = node2.dict.get(name2);
+            attribute = node2.dict.get(name3);
         });
         return attribute;
       };
@@ -56421,11 +56635,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var flagIsSet = function(flags, flag3) {
     return (flags & flag3) !== 0;
   };
-  var getInheritableAttribute = function(startNode, name2) {
+  var getInheritableAttribute = function(startNode, name3) {
     var attribute;
     ascend(startNode, function(node2) {
       if (!attribute)
-        attribute = node2.get(name2);
+        attribute = node2.get(name3);
     });
     return attribute;
   };
@@ -57080,15 +57294,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       };
       PDFObjectParser2.prototype.parseName = function() {
         this.bytes.assertNext(CharCodes_default.ForwardSlash);
-        var name2 = "";
+        var name3 = "";
         while (!this.bytes.done()) {
           var byte = this.bytes.peek();
           if (IsWhitespace[byte] || IsDelimiter[byte])
             break;
-          name2 += charFromCode(byte);
+          name3 += charFromCode(byte);
           this.bytes.next();
         }
-        return PDFName_default.of(name2);
+        return PDFName_default.of(name3);
       };
       PDFObjectParser2.prototype.parseArray = function() {
         this.bytes.assertNext(CharCodes_default.LeftSquareBracket);
@@ -57672,8 +57886,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   })(AnnotationFlags || (AnnotationFlags = {}));
 
   // node_modules/pdf-lib/es/api/objects.js
-  var asPDFName = function(name2) {
-    return name2 instanceof PDFName_default ? name2 : PDFName_default.of(name2);
+  var asPDFName = function(name3) {
+    return name3 instanceof PDFName_default ? name3 : PDFName_default.of(name3);
   };
   var asPDFNumber = function(num) {
     return num instanceof PDFNumber_default ? num : PDFNumber_default.of(num);
@@ -57866,8 +58080,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var endText = function() {
     return PDFOperator_default.of(PDFOperatorNames_default.EndText);
   };
-  var setFontAndSize = function(name2, size) {
-    return PDFOperator_default.of(PDFOperatorNames_default.SetFontAndSize, [asPDFName(name2), asPDFNumber(size)]);
+  var setFontAndSize = function(name3, size) {
+    return PDFOperator_default.of(PDFOperatorNames_default.SetFontAndSize, [asPDFName(name3), asPDFNumber(size)]);
   };
   var setLineHeight = function(lineHeight) {
     return PDFOperator_default.of(PDFOperatorNames_default.SetTextLineHeight, [asPDFNumber(lineHeight)]);
@@ -57896,8 +58110,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var rotateAndSkewTextRadiansAndTranslate = function(rotationAngle, xSkewAngle, ySkewAngle, x2, y) {
     return setTextMatrix(cos(asNumber(rotationAngle)), sin(asNumber(rotationAngle)) + tan(asNumber(xSkewAngle)), -sin(asNumber(rotationAngle)) + tan(asNumber(ySkewAngle)), cos(asNumber(rotationAngle)), x2, y);
   };
-  var drawObject = function(name2) {
-    return PDFOperator_default.of(PDFOperatorNames_default.DrawObject, [asPDFName(name2)]);
+  var drawObject = function(name3) {
+    return PDFOperator_default.of(PDFOperatorNames_default.DrawObject, [asPDFName(name3)]);
   };
   var setFillingGrayscaleColor = function(gray) {
     return PDFOperator_default.of(PDFOperatorNames_default.NonStrokingColorGray, [asPDFNumber(gray)]);
@@ -58356,7 +58570,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     operators.push(endText(), popGraphicsState());
     return operators;
   };
-  var drawImage = function(name2, options) {
+  var drawImage = function(name3, options) {
     return [
       pushGraphicsState(),
       options.graphicsState && setGraphicsState(options.graphicsState),
@@ -58364,11 +58578,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       rotateRadians(toRadians(options.rotate)),
       scale(options.width, options.height),
       skewRadians(toRadians(options.xSkew), toRadians(options.ySkew)),
-      drawObject(name2),
+      drawObject(name3),
       popGraphicsState()
     ].filter(Boolean);
   };
-  var drawPage = function(name2, options) {
+  var drawPage = function(name3, options) {
     return [
       pushGraphicsState(),
       options.graphicsState && setGraphicsState(options.graphicsState),
@@ -58376,7 +58590,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       rotateRadians(toRadians(options.rotate)),
       scale(options.xScale, options.yScale),
       skewRadians(toRadians(options.xSkew), toRadians(options.ySkew)),
-      drawObject(name2),
+      drawObject(name3),
       popGraphicsState()
     ].filter(Boolean);
   };
@@ -58822,9 +59036,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     /** @class */
     (function(_super) {
       __extends(NoSuchFieldError2, _super);
-      function NoSuchFieldError2(name2) {
+      function NoSuchFieldError2(name3) {
         var _this = this;
-        var msg = 'PDFDocument has no form field with the name "' + name2 + '"';
+        var msg = 'PDFDocument has no form field with the name "' + name3 + '"';
         _this = _super.call(this, msg) || this;
         return _this;
       }
@@ -58835,12 +59049,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     /** @class */
     (function(_super) {
       __extends(UnexpectedFieldTypeError2, _super);
-      function UnexpectedFieldTypeError2(name2, expected, actual) {
+      function UnexpectedFieldTypeError2(name3, expected, actual) {
         var _a2, _b2;
         var _this = this;
         var expectedType = expected === null || expected === void 0 ? void 0 : expected.name;
         var actualType = (_b2 = (_a2 = actual === null || actual === void 0 ? void 0 : actual.constructor) === null || _a2 === void 0 ? void 0 : _a2.name) !== null && _b2 !== void 0 ? _b2 : actual;
-        var msg = 'Expected field "' + name2 + '" to be of type ' + expectedType + ", " + ("but it is actually of type " + actualType);
+        var msg = 'Expected field "' + name3 + '" to be of type ' + expectedType + ", " + ("but it is actually of type " + actualType);
         _this = _super.call(this, msg) || this;
         return _this;
       }
@@ -58864,9 +59078,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     /** @class */
     (function(_super) {
       __extends(FieldAlreadyExistsError2, _super);
-      function FieldAlreadyExistsError2(name2) {
+      function FieldAlreadyExistsError2(name3) {
         var _this = this;
-        var msg = 'A field already exists with the specified name: "' + name2 + '"';
+        var msg = 'A field already exists with the specified name: "' + name3 + '"';
         _this = _super.call(this, msg) || this;
         return _this;
       }
@@ -58890,9 +59104,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     /** @class */
     (function(_super) {
       __extends(FieldExistsAsNonTerminalError2, _super);
-      function FieldExistsAsNonTerminalError2(name2) {
+      function FieldExistsAsNonTerminalError2(name3) {
         var _this = this;
-        var msg = 'A non-terminal field already exists with the specified name: "' + name2 + '"';
+        var msg = 'A non-terminal field already exists with the specified name: "' + name3 + '"';
         _this = _super.call(this, msg) || this;
         return _this;
       }
@@ -58929,9 +59143,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     /** @class */
     (function(_super) {
       __extends(ExceededMaxLengthError2, _super);
-      function ExceededMaxLengthError2(textLength, maxLength, name2) {
+      function ExceededMaxLengthError2(textLength, maxLength, name3) {
         var _this = this;
-        var msg = "Attempted to set text with length=" + textLength + " for TextField with maxLength=" + maxLength + " and name=" + name2;
+        var msg = "Attempted to set text with length=" + textLength + " for TextField with maxLength=" + maxLength + " and name=" + name3;
         _this = _super.call(this, msg) || this;
         return _this;
       }
@@ -58942,9 +59156,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     /** @class */
     (function(_super) {
       __extends(InvalidMaxLengthError2, _super);
-      function InvalidMaxLengthError2(textLength, maxLength, name2) {
+      function InvalidMaxLengthError2(textLength, maxLength, name3) {
         var _this = this;
-        var msg = "Attempted to set maxLength=" + maxLength + ", which is less than " + textLength + ", the length of this field's current value (name=" + name2 + ")";
+        var msg = "Attempted to set maxLength=" + maxLength + ", which is less than " + textLength + ", the length of this field's current value (name=" + name3 + ")";
         _this = _super.call(this, msg) || this;
         return _this;
       }
@@ -60888,120 +61102,120 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         }
         return fields;
       };
-      PDFForm2.prototype.getFieldMaybe = function(name2) {
-        assertIs(name2, "name", ["string"]);
+      PDFForm2.prototype.getFieldMaybe = function(name3) {
+        assertIs(name3, "name", ["string"]);
         var fields = this.getFields();
         for (var idx4 = 0, len3 = fields.length; idx4 < len3; idx4++) {
           var field = fields[idx4];
-          if (field.getName() === name2)
+          if (field.getName() === name3)
             return field;
         }
         return void 0;
       };
-      PDFForm2.prototype.getField = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var field = this.getFieldMaybe(name2);
+      PDFForm2.prototype.getField = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var field = this.getFieldMaybe(name3);
         if (field)
           return field;
-        throw new NoSuchFieldError(name2);
+        throw new NoSuchFieldError(name3);
       };
-      PDFForm2.prototype.getButton = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var field = this.getField(name2);
+      PDFForm2.prototype.getButton = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var field = this.getField(name3);
         if (field instanceof PDFButton_default)
           return field;
-        throw new UnexpectedFieldTypeError(name2, PDFButton_default, field);
+        throw new UnexpectedFieldTypeError(name3, PDFButton_default, field);
       };
-      PDFForm2.prototype.getCheckBox = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var field = this.getField(name2);
+      PDFForm2.prototype.getCheckBox = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var field = this.getField(name3);
         if (field instanceof PDFCheckBox_default)
           return field;
-        throw new UnexpectedFieldTypeError(name2, PDFCheckBox_default, field);
+        throw new UnexpectedFieldTypeError(name3, PDFCheckBox_default, field);
       };
-      PDFForm2.prototype.getDropdown = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var field = this.getField(name2);
+      PDFForm2.prototype.getDropdown = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var field = this.getField(name3);
         if (field instanceof PDFDropdown_default)
           return field;
-        throw new UnexpectedFieldTypeError(name2, PDFDropdown_default, field);
+        throw new UnexpectedFieldTypeError(name3, PDFDropdown_default, field);
       };
-      PDFForm2.prototype.getOptionList = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var field = this.getField(name2);
+      PDFForm2.prototype.getOptionList = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var field = this.getField(name3);
         if (field instanceof PDFOptionList_default)
           return field;
-        throw new UnexpectedFieldTypeError(name2, PDFOptionList_default, field);
+        throw new UnexpectedFieldTypeError(name3, PDFOptionList_default, field);
       };
-      PDFForm2.prototype.getRadioGroup = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var field = this.getField(name2);
+      PDFForm2.prototype.getRadioGroup = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var field = this.getField(name3);
         if (field instanceof PDFRadioGroup_default)
           return field;
-        throw new UnexpectedFieldTypeError(name2, PDFRadioGroup_default, field);
+        throw new UnexpectedFieldTypeError(name3, PDFRadioGroup_default, field);
       };
-      PDFForm2.prototype.getSignature = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var field = this.getField(name2);
+      PDFForm2.prototype.getSignature = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var field = this.getField(name3);
         if (field instanceof PDFSignature_default)
           return field;
-        throw new UnexpectedFieldTypeError(name2, PDFSignature_default, field);
+        throw new UnexpectedFieldTypeError(name3, PDFSignature_default, field);
       };
-      PDFForm2.prototype.getTextField = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var field = this.getField(name2);
+      PDFForm2.prototype.getTextField = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var field = this.getField(name3);
         if (field instanceof PDFTextField_default)
           return field;
-        throw new UnexpectedFieldTypeError(name2, PDFTextField_default, field);
+        throw new UnexpectedFieldTypeError(name3, PDFTextField_default, field);
       };
-      PDFForm2.prototype.createButton = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var nameParts = splitFieldName(name2);
+      PDFForm2.prototype.createButton = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var nameParts = splitFieldName(name3);
         var parent = this.findOrCreateNonTerminals(nameParts.nonTerminal);
         var button3 = PDFAcroPushButton_default.create(this.doc.context);
         button3.setPartialName(nameParts.terminal);
         addFieldToParent(parent, [button3, button3.ref], nameParts.terminal);
         return PDFButton_default.of(button3, button3.ref, this.doc);
       };
-      PDFForm2.prototype.createCheckBox = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var nameParts = splitFieldName(name2);
+      PDFForm2.prototype.createCheckBox = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var nameParts = splitFieldName(name3);
         var parent = this.findOrCreateNonTerminals(nameParts.nonTerminal);
         var checkBox = PDFAcroCheckBox_default.create(this.doc.context);
         checkBox.setPartialName(nameParts.terminal);
         addFieldToParent(parent, [checkBox, checkBox.ref], nameParts.terminal);
         return PDFCheckBox_default.of(checkBox, checkBox.ref, this.doc);
       };
-      PDFForm2.prototype.createDropdown = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var nameParts = splitFieldName(name2);
+      PDFForm2.prototype.createDropdown = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var nameParts = splitFieldName(name3);
         var parent = this.findOrCreateNonTerminals(nameParts.nonTerminal);
         var comboBox = PDFAcroComboBox_default.create(this.doc.context);
         comboBox.setPartialName(nameParts.terminal);
         addFieldToParent(parent, [comboBox, comboBox.ref], nameParts.terminal);
         return PDFDropdown_default.of(comboBox, comboBox.ref, this.doc);
       };
-      PDFForm2.prototype.createOptionList = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var nameParts = splitFieldName(name2);
+      PDFForm2.prototype.createOptionList = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var nameParts = splitFieldName(name3);
         var parent = this.findOrCreateNonTerminals(nameParts.nonTerminal);
         var listBox = PDFAcroListBox_default.create(this.doc.context);
         listBox.setPartialName(nameParts.terminal);
         addFieldToParent(parent, [listBox, listBox.ref], nameParts.terminal);
         return PDFOptionList_default.of(listBox, listBox.ref, this.doc);
       };
-      PDFForm2.prototype.createRadioGroup = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var nameParts = splitFieldName(name2);
+      PDFForm2.prototype.createRadioGroup = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var nameParts = splitFieldName(name3);
         var parent = this.findOrCreateNonTerminals(nameParts.nonTerminal);
         var radioButton = PDFAcroRadioButton_default.create(this.doc.context);
         radioButton.setPartialName(nameParts.terminal);
         addFieldToParent(parent, [radioButton, radioButton.ref], nameParts.terminal);
         return PDFRadioGroup_default.of(radioButton, radioButton.ref, this.doc);
       };
-      PDFForm2.prototype.createTextField = function(name2) {
-        assertIs(name2, "name", ["string"]);
-        var nameParts = splitFieldName(name2);
+      PDFForm2.prototype.createTextField = function(name3) {
+        assertIs(name3, "name", ["string"]);
+        var nameParts = splitFieldName(name3);
         var parent = this.findOrCreateNonTerminals(nameParts.nonTerminal);
         var text3 = PDFAcroText_default.create(this.doc.context);
         text3.setPartialName(nameParts.terminal);
@@ -61737,15 +61951,15 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           });
         });
       };
-      PDFDocument2.prototype.addJavaScript = function(name2, script2) {
-        assertIs(name2, "name", ["string"]);
+      PDFDocument2.prototype.addJavaScript = function(name3, script2) {
+        assertIs(name3, "name", ["string"]);
         assertIs(script2, "script", ["string"]);
-        var embedder = JavaScriptEmbedder_default.for(script2, name2);
+        var embedder = JavaScriptEmbedder_default.for(script2, name3);
         var ref = this.context.nextRef();
         var javaScript = PDFJavaScript_default.of(ref, this, embedder);
         this.javaScripts.push(javaScript);
       };
-      PDFDocument2.prototype.attach = function(attachment, name2, options) {
+      PDFDocument2.prototype.attach = function(attachment, name3, options) {
         if (options === void 0) {
           options = {};
         }
@@ -61753,7 +61967,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           var bytes, embedder, ref, embeddedFile;
           return __generator(this, function(_a2) {
             assertIs(attachment, "attachment", ["string", Uint8Array, ArrayBuffer]);
-            assertIs(name2, "name", ["string"]);
+            assertIs(name3, "name", ["string"]);
             assertOrUndefined(options.mimeType, "mimeType", ["string"]);
             assertOrUndefined(options.description, "description", ["string"]);
             assertOrUndefined(options.creationDate, "options.creationDate", [Date]);
@@ -61762,7 +61976,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
             ]);
             assertIsOneOfOrUndefined(options.afRelationship, "options.afRelationship", AFRelationship);
             bytes = toUint8Array(attachment);
-            embedder = FileEmbedder_default.for(bytes, name2, options);
+            embedder = FileEmbedder_default.for(bytes, name3, options);
             ref = this.context.nextRef();
             embeddedFile = PDFEmbeddedFile_default.of(ref, this, embedder);
             this.embeddedFiles.push(embeddedFile);
@@ -63913,7 +64127,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       return this.cache.mailto_validator ??= new RegExp(`${this.get_mail_name().source}@${this.get_mail_host().source}`, "iy");
     }
     get_schema_names() {
-      return this.cache.schema_names ??= new RegExp((this.opts.schema_names || []).map((name2) => this.escapeRE(name2)).join("|"));
+      return this.cache.schema_names ??= new RegExp((this.opts.schema_names || []).map((name3) => this.escapeRE(name3)).join("|"));
     }
     get_schema_search() {
       return this.cache.schema_search ??= new RegExp(`(^|(?!_)(?:[><\uFF5C]|${this.src_ZPCc}))(${this.get_schema_names().source})`, "ig");
@@ -64116,8 +64330,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           const mailNameRe = this.re.get_mail_name_validator();
           mailHostRe.lastIndex = 0;
           while ((m = mailHostRe.exec(text3)) !== null) {
-            const name2 = text3.slice(Math.max(0, m.index - 65), m.index);
-            if (mailNameRe.test(name2)) return true;
+            const name3 = text3.slice(Math.max(0, m.index - 65), m.index);
+            if (mailNameRe.test(name3)) return true;
           }
         }
       }
@@ -64176,11 +64390,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
               fuzzyEmailCandidate = void 0;
               break;
             }
-            const name2 = mailNameRe.exec(text3.slice(Math.max(0, m.index - 65), m.index));
-            if (!name2) continue;
+            const name3 = mailNameRe.exec(text3.slice(Math.max(0, m.index - 65), m.index));
+            if (!name3) continue;
             fuzzyEmailCandidate = {
               schema: "mailto:",
-              index: m.index - name2[1].length,
+              index: m.index - name3[1].length,
               lastIndex: m.index + m[0].length
             };
             if (fuzzyEmailCandidate.index >= pos) break;
@@ -64544,8 +64758,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var __defProp2 = Object.defineProperty;
   var __exportAll = (all, no_symbols) => {
     let target = {};
-    for (var name2 in all) __defProp2(target, name2, {
-      get: all[name2],
+    for (var name3 in all) __defProp2(target, name3, {
+      get: all[name3],
       enumerable: true
     });
     if (!no_symbols) __defProp2(target, Symbol.toStringTag, { value: "Module" });
@@ -64604,9 +64818,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var UNESCAPE_MD_RE = /\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g;
   var UNESCAPE_ALL_RE = new RegExp(`${UNESCAPE_MD_RE.source}|${/&([a-z#][a-z0-9]{1,31});/gi.source}`, "gi");
   var DIGITAL_ENTITY_TEST_RE = /^#((?:x[a-f0-9]{1,8}|[0-9]{1,8}))$/i;
-  function replaceEntityPattern(match, name2) {
-    if (name2.charCodeAt(0) === 35 && DIGITAL_ENTITY_TEST_RE.test(name2)) {
-      const code3 = name2[1].toLowerCase() === "x" ? parseInt(name2.slice(2), 16) : parseInt(name2.slice(1), 10);
+  function replaceEntityPattern(match, name3) {
+    if (name3.charCodeAt(0) === 35 && DIGITAL_ENTITY_TEST_RE.test(name3)) {
+      const code3 = name3[1].toLowerCase() === "x" ? parseInt(name3.slice(2), 16) : parseInt(name3.slice(1), 10);
       if (isValidEntityCode(code3)) return fromCodePoint(code3);
       return match;
     }
@@ -64975,10 +65189,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     /**
     * Search attribute index by name.
     */
-    attrIndex(name2) {
+    attrIndex(name3) {
       if (!this.attrs) return -1;
       const attrs = this.attrs;
-      for (let i5 = 0, len3 = attrs.length; i5 < len3; i5++) if (attrs[i5][0] === name2) return i5;
+      for (let i5 = 0, len3 = attrs.length; i5 < len3; i5++) if (attrs[i5][0] === name3) return i5;
       return -1;
     }
     /**
@@ -64991,17 +65205,17 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     /**
     * Set `name` attribute to `value`. Override old value if exists.
     */
-    attrSet(name2, value) {
-      const idx4 = this.attrIndex(name2);
-      const attrData = [name2, value];
+    attrSet(name3, value) {
+      const idx4 = this.attrIndex(name3);
+      const attrData = [name3, value];
       if (idx4 < 0) this.attrPush(attrData);
       else this.attrs[idx4] = attrData;
     }
     /**
     * Get the value of attribute `name`, or null if it does not exist.
     */
-    attrGet(name2) {
-      const idx4 = this.attrIndex(name2);
+    attrGet(name3) {
+      const idx4 = this.attrIndex(name3);
       let value = null;
       if (idx4 >= 0) value = this.attrs[idx4][1];
       return value;
@@ -65010,9 +65224,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     * Join value to existing attribute via space. Or create new attribute if not
     * exists. Useful to operate with token classes.
     */
-    attrJoin(name2, value) {
-      const idx4 = this.attrIndex(name2);
-      if (idx4 < 0) this.attrPush([name2, value]);
+    attrJoin(name3, value) {
+      const idx4 = this.attrIndex(name3);
+      if (idx4 < 0) this.attrPush([name3, value]);
       else this.attrs[idx4][1] = `${this.attrs[idx4][1]} ${value}`;
     }
   };
@@ -65032,8 +65246,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       );
     }
     /** @internal */
-    __find__(name2) {
-      for (let i5 = 0; i5 < this.__rules__.length; i5++) if (this.__rules__[i5].name === name2) return i5;
+    __find__(name3) {
+      for (let i5 = 0; i5 < this.__rules__.length; i5++) if (this.__rules__[i5].name === name3) return i5;
       return -1;
     }
     /** @internal */
@@ -65071,9 +65285,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     * });
     * ```
     */
-    at(name2, fn, options = {}) {
-      const index = this.__find__(name2);
-      if (index === -1) throw new Error(`Parser rule not found: ${name2}`);
+    at(name3, fn, options = {}) {
+      const index = this.__find__(name3);
+      if (index === -1) throw new Error(`Parser rule not found: ${name3}`);
       this.__rules__[index].fn = fn;
       this.__rules__[index].alt = options.alt || [];
       this.__cache__ = null;
@@ -65162,14 +65376,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     enable(list2, ignoreInvalid = false) {
       if (!Array.isArray(list2)) list2 = [list2];
       const result = [];
-      list2.forEach((name2) => {
-        const idx4 = this.__find__(name2);
+      list2.forEach((name3) => {
+        const idx4 = this.__find__(name3);
         if (idx4 < 0) {
           if (ignoreInvalid) return;
-          throw new Error(`Rules manager: invalid rule name ${name2}`);
+          throw new Error(`Rules manager: invalid rule name ${name3}`);
         }
         this.__rules__[idx4].enabled = true;
-        result.push(name2);
+        result.push(name3);
       });
       this.__cache__ = null;
       return result;
@@ -65198,14 +65412,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     disable(list2, ignoreInvalid = false) {
       if (!Array.isArray(list2)) list2 = [list2];
       const result = [];
-      list2.forEach((name2) => {
-        const idx4 = this.__find__(name2);
+      list2.forEach((name3) => {
+        const idx4 = this.__find__(name3);
         if (idx4 < 0) {
           if (ignoreInvalid) return;
-          throw new Error(`Rules manager: invalid rule name ${name2}`);
+          throw new Error(`Rules manager: invalid rule name ${name3}`);
         }
         this.__rules__[idx4].enabled = false;
-        result.push(name2);
+        result.push(name3);
       });
       this.__cache__ = null;
       return result;
@@ -65556,8 +65770,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     r: "\xAE",
     tm: "\u2122"
   };
-  function replaceFn(match, name2) {
-    return SCOPED_ABBR[name2.toLowerCase()];
+  function replaceFn(match, name3) {
+    return SCOPED_ABBR[name3.toLowerCase()];
   }
   function replace_scoped(inlineTokens) {
     let inside_autolink = 0;
@@ -68112,10 +68326,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
           "core",
           "block",
           "inline"
-        ].forEach((name2) => {
+        ].forEach((name3) => {
           var _components$name;
-          const rules = (_components$name = components[name2]) === null || _components$name === void 0 ? void 0 : _components$name.rules;
-          if (rules) this[name2].ruler.enableOnly(rules);
+          const rules = (_components$name = components[name3]) === null || _components$name === void 0 ? void 0 : _components$name.rules;
+          if (rules) this[name3].ruler.enableOnly(rules);
         });
         const rules2 = (_components$inline = components.inline) === null || _components$inline === void 0 ? void 0 : _components$inline.rules2;
         if (rules2) this.inline.ruler2.enableOnly(rules2);
@@ -68147,7 +68361,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         result = result.concat(this[chain].ruler.enable(list2, true));
       });
       result = result.concat(this.inline.ruler2.enable(list2, true));
-      const missed = list2.filter((name2) => result.indexOf(name2) < 0);
+      const missed = list2.filter((name3) => result.indexOf(name3) < 0);
       if (missed.length && !ignoreInvalid) throw new Error(`MarkdownIt. Failed to enable unknown rule(s): ${missed}`);
       return this;
     }
@@ -68165,7 +68379,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         result = result.concat(this[chain].ruler.disable(list2, true));
       });
       result = result.concat(this.inline.ruler2.disable(list2, true));
-      const missed = list2.filter((name2) => result.indexOf(name2) < 0);
+      const missed = list2.filter((name3) => result.indexOf(name3) < 0);
       if (missed.length && !ignoreInvalid) throw new Error(`MarkdownIt. Failed to disable unknown rule(s): ${missed}`);
       return this;
     }
@@ -68384,7 +68598,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       if (!isVisible(page, pages) || !isVisible(section, sections) || !notebook || notebook.deletedAt) continue;
       if (notebookId && notebook.id !== notebookId || sectionId && section.id !== sectionId) continue;
       const tags = tagNames(page);
-      if (tagFilter && !tags.some((name2) => searchKey(name2).trim().replace(/^#/, "") === tagFilter)) continue;
+      if (tagFilter && !tags.some((name3) => searchKey(name3).trim().replace(/^#/, "") === tagFilter)) continue;
       const parts = [page.text, page.ocrText, page.ocr?.text, page.background?.text, page.background?.ocrText];
       for (const block2 of page.blocks ?? []) {
         parts.push(block2.text, block2.markdown, block2.ocrText, block2.ocr?.text, block2.name, sourceLabel2(block2.source));
@@ -68424,8 +68638,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     ["audio/mpeg", "mp3"],
     ["video/mp4", "mp4"]
   ]);
-  function attachmentName(name2, mime, index) {
-    const base3 = String(name2 ?? "").split(/[\\/]/).at(-1).replace(/[^a-z0-9._-]/gi, "_").slice(0, 72).replace(/^[._-]+|[. ]+$/g, "");
+  function attachmentName(name3, mime, index) {
+    const base3 = String(name3 ?? "").split(/[\\/]/).at(-1).replace(/[^a-z0-9._-]/gi, "_").slice(0, 72).replace(/^[._-]+|[. ]+$/g, "");
     const stem = base3 || "file";
     const extension = /\.[a-z0-9]{1,12}$/i.test(stem) ? "" : `.${mimeExtensions.get(mime) ?? "bin"}`;
     return `assets/${index}-${stem}${extension}`;
@@ -68442,13 +68656,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const rows = [`# ${label2(page.title || t("\u65E0\u6807\u9898"))}`];
     const tags = tagNames(page);
     if (tags.length) rows.push(t("\u6807\u7B7E {0}", tags.map(label2).join("\u3001")));
-    function attach(dataUrl2, name2, image2) {
+    function attach(dataUrl2, name3, image2) {
       const mime = typeof dataUrl2 === "string" && /^data:([a-z0-9/+.-]+);base64,/i.exec(dataUrl2)?.[1]?.toLowerCase();
-      if (!mime) return name2 ? label2(name2) : "";
-      const path2 = attachmentName(name2, mime, attachments.length + 1);
+      if (!mime) return name3 ? label2(name3) : "";
+      const path2 = attachmentName(name3, mime, attachments.length + 1);
       attachments.push({ path: path2, dataUrl: dataUrl2 });
       const isImage = image2 && mime.startsWith("image/") && mimeExtensions.has(mime);
-      return `${isImage ? "!" : ""}[${label2(name2 || t("\u9644\u4EF6"))}](${path2})`;
+      return `${isImage ? "!" : ""}[${label2(name3 || t("\u9644\u4EF6"))}](${path2})`;
     }
     if (pageImage) rows.push(attach(pageImage, "page-preview.png", true));
     else if (page.background?.dataUrl) rows.push(attach(page.background.dataUrl, t("PDF \u9875\u5E95\u56FE"), true));
@@ -69742,8 +69956,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const root = doc.createElement("div");
     root.className = "nl-paper";
     const theme = win.getComputedStyle(sheet);
-    for (const name2 of ["--ntl-ink", "--ntl-surface", "--ntl-muted", "--ntl-rail", "--ntl-line", "--ntl-font"]) {
-      root.style.setProperty(name2, theme.getPropertyValue(name2));
+    for (const name3 of ["--ntl-ink", "--ntl-surface", "--ntl-muted", "--ntl-rail", "--ntl-line", "--ntl-font"]) {
+      root.style.setProperty(name3, theme.getPropertyValue(name3));
     }
     const style = doc.createElement("style");
     style.textContent = css;
@@ -69781,8 +69995,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     ["lasso", "\u5957\u7D22"]
   ];
   var SHAPES = [["line", "\u76F4\u7EBF"], ["rectangle", "\u77E9\u5F62"], ["ellipse", "\u692D\u5706"]];
-  function element3(doc, name2, className, label3) {
-    const node2 = doc.createElement(name2);
+  function element3(doc, name3, className, label3) {
+    const node2 = doc.createElement(name3);
     if (className) node2.className = className;
     if (label3 !== void 0) node2.textContent = label3;
     return node2;
@@ -70839,7 +71053,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     async function insert(items2, point) {
       if (!editing || destroyed) return [];
-      const version3 = editVersion;
+      const version4 = editVersion;
       const targetPageId = page.id;
       const materials = Array.isArray(items2) ? items2 : [items2];
       const last2 = page.blocks.at(-1);
@@ -70896,7 +71110,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         y = block2.y + block2.height + (block2.source ? 24 : 10) + 14;
         newBlocks.push(block2);
       }
-      if (!newBlocks.length || destroyed || version3 !== editVersion) return [];
+      if (!newBlocks.length || destroyed || version4 !== editVersion) return [];
       if (page.id !== targetPageId) throw new Error(t("\u5DF2\u5207\u6362\u7B14\u8BB0\u9875\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u5185\u5BB9\u7684\u843D\u70B9"));
       const needed = Math.max(...newBlocks.map((block2) => block2.y + block2.height)) + 40;
       const height = page.background ? page.height : Math.max(page.height, Math.min(MAX_SIDE, needed));
@@ -71615,7 +71829,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     }
     yield* visit(null, 0);
   }
-  function mountNotebook(root, { library, preview, getPending, setPending, openSource, openWeb, subscribePending, startupPageId, onPageChange, focusControl, openPadNote }) {
+  function mountNotebook(root, { library, preview, getPending, setPending, openSource, openWeb, subscribePending, startupPageId, onPageChange, focusControl, openPadNote, updatePlugin }) {
     root.classList.add("ntl-notebook");
     const view = root.ownerDocument.defaultView;
     const lifetime = new view.AbortController();
@@ -71833,9 +72047,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       startupPageId = void 0;
       if (requested) select(requested);
     }
-    function menu(name2, entries, variant = "") {
-      const label3 = element2("span", { className: "ntl-menu-label" }, name2);
-      const summary = element2("summary", { title: name2, "aria-label": name2 }, label3);
+    function menu(name3, entries, variant = "") {
+      const label3 = element2("span", { className: "ntl-menu-label" }, name3);
+      const summary = element2("summary", { title: name3, "aria-label": name3 }, label3);
       const details = element2("details", { className: `ntl-menu ${variant}`, "data-ntl-menu": "" }, summary);
       details.append(element2("div", { className: "ntl-menu-items" }, ...entries.map(([text3, action]) => button2(text3, run(() => {
         details.open = false;
@@ -72359,7 +72573,8 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         [t("\u6253\u5F00\u5728\u7EBF PDF"), importUrl],
         [t("\u5BFC\u51FA\u53EF\u7F16\u8F91\u5907\u4EFD"), exportBackup],
         [t("\u6062\u590D\u5907\u4EFD"), restoreBackup],
-        [t("\u56DE\u6536\u7AD9"), recycleBin]
+        [t("\u56DE\u6536\u7AD9"), recycleBin],
+        ...updatePlugin ? [[t("\u68C0\u67E5\u63D2\u4EF6\u66F4\u65B0"), updatePlugin]] : []
       ], "ntl-page-menu");
       more.querySelector(".ntl-menu-items").append(languagePicker);
       return more;
@@ -72568,9 +72783,9 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         throw new Error(t("\u8BF7\u5148\u5728\u5F53\u524D\u4F1A\u8BDD\u6253\u5F00\u7B14\u8BB0\u6216 PDF\u3002"));
       const center = [...frame.children].find((child) => child.contains(seat));
       const marked = [];
-      function mark(node2, name2) {
-        node2.setAttribute(name2, "");
-        marked.push([node2, name2]);
+      function mark(node2, name3) {
+        node2.setAttribute(name3, "");
+        marked.push([node2, name3]);
       }
       const restore = readingAnchor(surface);
       const chatScroll = seat.closest("[data-conversation-scroll]");
@@ -72597,7 +72812,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         observer.disconnect();
         mutation.disconnect();
         off?.();
-        for (const [node2, name2] of marked) node2.removeAttribute(name2);
+        for (const [node2, name3] of marked) node2.removeAttribute(name3);
         frame.style.removeProperty("--ntl-dock-height");
         if (chatScroll?.isConnected) chatScroll.scrollTop = atBottom ? chatScroll.scrollHeight : chatTop;
       };
@@ -72745,7 +72960,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var client_default = ':is(.ntl-notebook, .ntl-dialog, .ntl-toast, .nl-paper-export) {\n  --ntl-surface: var(--dsw-alias-bg-layer-1, #fff);\n  --ntl-ink: var(--dsw-alias-label-primary, #1b2433);\n  --ntl-muted: var(--dsw-alias-label-secondary, #526174);\n  --ntl-line: var(--dsw-alias-border-l2, #dfe4ec);\n  --ntl-accent: var(--dsw-alias-state-business-primary, #315fb4);\n  --ntl-on-accent: var(--dsw-alias-label-primary-foreground, #fff);\n  --ntl-fill: var(--dsw-alias-button-primary-fill, #315fb4);\n  --ntl-fill-hover: var(--dsw-alias-button-primary-hover, #254b93);\n  --ntl-hover: var(--dsw-alias-interactive-bg-hover, #edf0f5);\n  --ntl-tint: color-mix(in srgb, var(--ntl-accent) 11%, var(--ntl-surface));\n  --ntl-rail: color-mix(in srgb, var(--ntl-ink) 3%, var(--ntl-surface));\n  --ntl-mat: color-mix(in srgb, var(--ntl-ink) 5%, var(--ntl-surface));\n  --ntl-error: var(--dsw-alias-state-error, #bb3043);\n  --ntl-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;\n}\n\n.ntl-host, .ntl-notebook {\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  box-sizing: border-box;\n}\n\n.ntl-notebook {\n  display: flex;\n  flex-direction: column;\n  container-type: inline-size;\n  color: var(--ntl-ink);\n  background: var(--ntl-surface);\n  font: 13px/1.45 var(--ntl-font);\n}\n\n.ntl-notebook *, .ntl-notebook *::before, .ntl-notebook *::after {\n  box-sizing: border-box;\n}\n\n.ntl-notebook [hidden] { display: none; }\n\n.ntl-workspace-bar, .ntl-workspace-identity, .ntl-workspace-actions,\n.ntl-pagebar, .ntl-bookpick, .ntl-placement, .ntl-workspace-footer {\n  display: flex;\n  align-items: center;\n}\n\n.ntl-workspace-bar {\n  position: relative;\n  z-index: 14;\n  flex: none;\n  gap: 7px;\n  min-height: 40px;\n  padding: 4px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n}\n\n.ntl-workspace-identity { gap: 8px; }\n.ntl-workspace-identity strong { font-size: 14px; font-weight: 650; white-space: nowrap; }\n.ntl-workspace-actions { gap: 6px; flex-wrap: wrap; }\n\n.ntl-workspace-bar button, .ntl-mode-toggle, .ntl-menu summary, .ntl-menu-items button,\n.ntl-placement button, .ntl-status button, .ntl-dialog button, .ntl-launch {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-height: 30px;\n  padding: 4px 8px;\n  border: 1px solid transparent;\n  border-radius: 6px;\n  background: transparent;\n  color: inherit;\n  cursor: pointer;\n  font: inherit;\n  white-space: nowrap;\n}\n\n.ntl-workspace-bar button:hover, .ntl-mode-toggle:hover, .ntl-menu summary:hover, .ntl-menu[open] > summary,\n.ntl-menu-items button:hover, .ntl-placement button:hover, .ntl-status button:hover,\n.ntl-dialog button:hover, .ntl-tree:hover, .ntl-launch:hover {\n  background: var(--ntl-hover, var(--dsw-alias-interactive-bg-hover, #edf0f5));\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary {\n  border-color: var(--ntl-fill);\n  background: var(--ntl-fill);\n  color: var(--ntl-on-accent);\n  font-weight: 600;\n}\n\n:is(.ntl-workspace-bar, .ntl-placement, .ntl-dialog) button.ntl-primary:hover {\n  background: var(--ntl-fill-hover);\n  border-color: var(--ntl-fill-hover);\n}\n\n.ntl-dialog button:not(.ntl-primary), .ntl-placement button:not(.ntl-primary) {\n  border-color: var(--ntl-line);\n}\n\n.ntl-dialog button:disabled { opacity: .48; cursor: default; }\n\n.ntl-new-label { display: inline-flex; align-items: center; gap: 5px; }\n.ntl-new-label [aria-hidden] { font-size: 16px; line-height: 1; }\n.ntl-launch { margin-inline: 6px; }\n\n.ntl-workspace-bar .ntl-icon-button, .ntl-menu-icon > summary {\n  width: 30px;\n  min-width: 30px;\n  padding: 0;\n}\n\n.ntl-icon-button[aria-expanded="true"] {\n  background: var(--ntl-tint);\n  color: var(--ntl-accent);\n}\n\n.ntl-icon-library {\n  position: relative;\n  display: block;\n  width: 16px;\n  height: 13px;\n  border: 1.5px solid currentColor;\n  border-radius: 3px;\n}\n\n.ntl-icon-library::after {\n  position: absolute;\n  inset: 0 auto 0 4px;\n  width: 1.5px;\n  background: currentColor;\n  content: "";\n}\n\n:is(.ntl-notebook, .ntl-dialog) :is(button, summary, select, input, textarea):focus-visible,\n.ntl-pagebar h2:focus-visible {\n  outline: 2px solid var(--ntl-accent);\n  outline-offset: 2px;\n}\n\n.ntl-language, .ntl-bookpick select, .ntl-search input,\n.ntl-dialog :is(input, select, textarea) {\n  min-width: 0;\n  max-width: 100%;\n  min-height: 30px;\n  padding: 4px 7px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  font: inherit;\n}\n\n.ntl-language { cursor: pointer; color: var(--ntl-muted); background: var(--ntl-rail); }\n.ntl-language:disabled { opacity: .5; cursor: default; }\n\n.ntl-workspace-grid {\n  flex: 1;\n  display: grid;\n  grid-template-columns: clamp(160px, 25%, 220px) minmax(0, 1fr);\n  min-height: 0;\n}\n\n.ntl-notebook:is([data-library="closed"], [data-layout="compact"]) .ntl-workspace-grid {\n  grid-template-columns: minmax(0, 1fr);\n}\n\n.ntl-library {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  border-inline-end: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-nav-head {\n  position: relative;\n  z-index: 10;\n  display: grid;\n  gap: 8px;\n  padding: 12px 10px 8px;\n}\n\n.ntl-bookpick { gap: 4px; }\n.ntl-bookpick select {\n  flex: 1;\n  width: 100%;\n  font-weight: 600;\n}\n\n.ntl-search { position: relative; color: var(--ntl-muted); }\n\n.ntl-search::before, .ntl-search::after {\n  position: absolute;\n  inset-inline-start: 10px;\n  pointer-events: none;\n  content: "";\n}\n\n.ntl-search::before {\n  top: 10px;\n  width: 8px;\n  height: 8px;\n  border: 1.4px solid currentColor;\n  border-radius: 50%;\n}\n\n.ntl-search::after {\n  top: 17px;\n  inset-inline-start: 17px;\n  width: 4px;\n  height: 1.4px;\n  transform: rotate(45deg);\n  transform-origin: left;\n  background: currentColor;\n}\n\n.ntl-search input { width: 100%; padding-inline-start: 27px; }\n.ntl-search input::placeholder { color: var(--ntl-muted); }\n\n.ntl-nav-scroll {\n  flex: 1;\n  min-height: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n  padding: 0 10px 12px;\n}\n\n.ntl-nav-label {\n  padding: 9px 8px 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  font-weight: 650;\n}\n\n.ntl-sections-wrap { margin-bottom: 8px; }\n\n.ntl-sections, .ntl-pages { display: grid; gap: 2px; }\n\n.ntl-tree {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  min-height: 32px;\n  padding: 5px 7px;\n  padding-inline-start: calc(7px + var(--ntl-indent, 0px));\n  border: 0;\n  border-inline-start: 2px solid transparent;\n  border-radius: 5px;\n  background: transparent;\n  color: var(--ntl-ink);\n  cursor: pointer;\n  text-align: start;\n  font: inherit;\n}\n\n.ntl-tree[aria-current] {\n  border-inline-start-color: var(--ntl-accent);\n  background: var(--ntl-tint);\n  color: var(--ntl-ink);\n  font-weight: 650;\n}\n\n.ntl-tree:is(.ntl-section-row, .ntl-page-row)::before {\n  width: 10px;\n  height: 12px;\n  flex: 0 0 10px;\n  border: 1px solid currentColor;\n  border-radius: 2px;\n  opacity: .65;\n  content: "";\n}\n\n.ntl-tree.ntl-section-row::before { height: 10px; border-inline-start-width: 3px; }\n.ntl-tree[data-kind="group"]::before { border-top-width: 3px; }\n\n.ntl-row-title, .ntl-result-path, .ntl-page-section {\n  display: block;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-result { display: grid; min-width: 0; }\n.ntl-result-path { color: var(--ntl-muted); font-size: 11px; font-weight: 400; }\n.ntl-muted { margin: 6px 8px; color: var(--ntl-muted); }\n\n.ntl-document {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n}\n\n.ntl-pagebar {\n  position: relative;\n  z-index: 7;\n  align-items: center;\n  flex: 1;\n  justify-content: space-between;\n  gap: 8px;\n  min-width: 0;\n  padding: 0;\n}\n\n.ntl-pagebar:empty { display: none; }\n.ntl-page-heading { display: grid; gap: 2px; min-width: 0; }\n.ntl-page-section { color: var(--ntl-muted); font-size: 11px; }\n.ntl-page-actions { display: flex; align-items: center; gap: 4px; flex: none; }\n.ntl-mode-toggle { border-color: var(--ntl-line); font-weight: 600; }\n.ntl-mode-toggle[data-editing] { color: var(--ntl-accent); background: var(--ntl-tint); }\n\n.ntl-pagebar h2 {\n  display: block;\n  min-width: 0;\n  overflow: hidden;\n  margin: 0;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  font-size: 14px;\n  font-weight: 600;\n  line-height: 1.45;\n}\n\n.ntl-library-title { display: none; }\n.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-library-title { display: block; white-space: nowrap; }\n.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-pagebar { justify-content: flex-end; }\n.ntl-notebook[data-layout="compact"][data-library="open"] .ntl-pagebar :is(h2, .ntl-reading-tools, .ntl-mode-toggle) { display: none; }\n.ntl-reading-tools .nl-paper-toolbar {\n  gap: 2px;\n  padding: 0;\n  flex-wrap: nowrap;\n  border: 0;\n  background: transparent;\n}\n.ntl-reading-tools:empty { display: none; }\n.ntl-page-meta { display: grid; gap: 4px; padding: 4px 8px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--ntl-line); }\n.ntl-menu-items .ntl-language { width: 100%; margin-top: 4px; }\n\n.ntl-page-tags {\n  display: flex;\n  gap: 4px;\n  flex-wrap: wrap;\n  min-width: 0;\n  margin-top: 3px;\n}\n\n.ntl-tag {\n  max-width: 100%;\n  overflow: hidden;\n  padding: 1px 6px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 4px;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ntl-paper-root { flex: 1; min-width: 0; min-height: 0; overflow: hidden; }\n\n.ntl-placement {\n  gap: 6px;\n  flex-wrap: wrap;\n  padding: 6px 10px;\n  border-bottom: 1px solid var(--ntl-line);\n  background: var(--ntl-tint);\n}\n\n.ntl-placement-hint { margin-inline-end: auto; }\n\n.ntl-empty {\n  display: grid;\n  justify-items: center;\n  gap: 8px;\n  padding: 40px 18px;\n  color: var(--ntl-muted);\n  text-align: center;\n}\n\n.ntl-empty h2 { margin: 0; color: var(--ntl-ink); font-size: 17px; }\n.ntl-empty p { margin: 0; }\n\n.ntl-empty-sheet {\n  width: 25px;\n  height: 31px;\n  border: 1px solid currentColor;\n  border-radius: 4px;\n}\n\n.ntl-page-turns {\n  display: flex;\n  gap: 2px;\n}\n\n.ntl-page-turn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 26px;\n  min-height: 26px;\n  padding: 2px 6px;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: var(--ntl-muted);\n  font: inherit;\n  font-size: 12px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.ntl-page-turn:enabled:hover { background: var(--ntl-hover); color: var(--ntl-ink); }\n.ntl-page-turn:disabled { opacity: .45; cursor: default; }\n.ntl-page-turn-label {\n  display: flex;\n  align-items: center;\n  gap: 3px;\n}\n.ntl-page-turn[data-direction="next"] .ntl-page-turn-label { flex-direction: row-reverse; }\n.ntl-page-turn-arrow { font-size: 16px; line-height: 1; }\n\n.ntl-workspace-footer {\n  justify-content: space-between;\n  gap: 2px 8px;\n  flex-wrap: wrap;\n  min-height: 34px;\n  padding: 1px 8px 1px 13px;\n  border-top: 1px solid var(--ntl-line);\n  background: var(--ntl-rail);\n}\n\n.ntl-status {\n  display: flex;\n  align-items: center;\n  gap: 4px 6px;\n  flex-wrap: wrap;\n  min-width: 0;\n  color: var(--ntl-muted);\n  font-size: 11px;\n  overflow-wrap: anywhere;\n}\n\n.ntl-status::before {\n  display: block;\n  width: 6px;\n  height: 6px;\n  flex: 0 0 6px;\n  border-radius: 50%;\n  background: currentColor;\n  content: "";\n}\n\n.ntl-status[data-state="saved"]::before { background: #479276; }\n.ntl-status[data-state="pending"]::before { background: #ba842c; }\n.ntl-status[data-state="error"]::before, .ntl-error { color: var(--ntl-error); }\n.ntl-status button { border-color: var(--ntl-line); }\n.ntl-footer-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-inline-start: auto;\n}\n.ntl-paper-controls:empty { display: none; }\n\n@container (max-width: 400px) {\n  .ntl-page-turn-text { display: none; }\n}\n\n.ntl-menu { position: relative; min-width: 0; }\n\n.ntl-menu > summary {\n  gap: 6px;\n  color: var(--ntl-muted);\n  list-style: none;\n}\n\n.ntl-menu > summary::-webkit-details-marker { display: none; }\n\n.ntl-menu > summary::after {\n  width: 6px;\n  height: 6px;\n  margin-block: -3px 0;\n  border: solid currentColor;\n  border-width: 0 1px 1px 0;\n  transform: rotate(45deg);\n  content: "";\n}\n\n.ntl-menu-items {\n  position: absolute;\n  inset-block-start: calc(100% + 4px);\n  inset-inline-end: 0;\n  z-index: 19;\n  display: grid;\n  min-width: max(100%, 128px);\n  max-height: min(55vh, 420px);\n  overflow: auto;\n  padding: 4px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  box-shadow: 0 6px 20px #121e342b;\n}\n\n.ntl-menu-items button { justify-content: flex-start; text-align: start; }\n\n.ntl-menu-icon .ntl-menu-label { display: none; }\n\n.ntl-menu-icon > summary::after {\n  width: auto;\n  height: auto;\n  margin: 0;\n  border: 0;\n  transform: none;\n  font-weight: 700;\n  letter-spacing: .08em;\n  content: "\xB7\xB7\xB7";\n}\n\n.ntl-dialog {\n  width: min(560px, calc(100vw - 28px));\n  max-height: min(80vh, 820px);\n  overflow: auto;\n  margin: auto;\n  padding: 18px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 10px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 14px 42px #2030473d;\n  font: 14px/1.47 var(--ntl-font);\n}\n\n.ntl-dialog::backdrop { background: #101d3560; }\n.ntl-dialog h2 { margin: 0 0 12px; font-size: 18px; }\n.ntl-dialog-content, .ntl-dialog-content label { display: grid; gap: 8px; }\n.ntl-dialog-content p { margin: 3px 0; }\n.ntl-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; }\n.ntl-dialog-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow-wrap: anywhere; }\n.ntl-padnote-qr { display: grid; place-items: center; padding: 12px; background: #fff; border-radius: 12px; }\n.ntl-padnote-qr svg { width: min(72vw, 320px); height: auto; shape-rendering: crispEdges; }\n.ntl-padnote-payload { overflow-wrap: anywhere; user-select: all; }\n\n.ntl-materials, .ntl-material { display: grid; gap: 8px; min-width: 0; }\n\n.ntl-material {\n  padding: 8px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 6px;\n  background: var(--ntl-rail);\n}\n\n.ntl-material img {\n  width: auto;\n  max-width: 100%;\n  max-height: 35vh;\n  object-fit: contain;\n  object-position: left center;\n}\n\n.ntl-material textarea { resize: vertical; }\n\n.ntl-toast {\n  position: fixed;\n  z-index: 2147483647;\n  inset: auto 18px 18px auto;\n  max-width: min(470px, calc(100vw - 40px));\n  box-sizing: border-box;\n  padding: 10px 14px;\n  border: 1px solid var(--ntl-line);\n  border-radius: 8px;\n  background: var(--ntl-surface);\n  color: var(--ntl-ink);\n  box-shadow: 0 5px 18px #20304738;\n  font: 14px/1.4 var(--ntl-font);\n}\n\n.ntl-toast-error { color: var(--ntl-error); }\n\n[data-composer-input].ntl-composer-ghost:not([data-composer-composing]) p:last-child::after {\n  content: var(--dsh-composer-hint, var(--ntl-composer-ghost));\n  color: var(--dsw-alias-label-caption, GrayText);\n  pointer-events: none;\n  user-select: none;\n}\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child { position: relative; }\n\n[data-composer-input].ntl-composer-ghost[data-ntl-ghost-blank-line] p:last-child::after {\n  position: absolute;\n  inset: 0 auto auto 0;\n  width: 100%;\n}\n\n.ntl-composer-ghost + [data-composer-placeholder] { visibility: hidden; }\n\n@container (max-width: 450px) {\n  .ntl-workspace-bar { padding-inline: 8px; }\n  .ntl-workspace-identity { gap: 5px; }\n  .ntl-resource-menu .ntl-menu-label, .ntl-page-menu .ntl-menu-label { display: none; }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary {\n    width: 30px;\n    padding: 0;\n  }\n\n  :is(.ntl-resource-menu, .ntl-page-menu) > summary::after {\n    width: auto;\n    height: auto;\n    margin: 0;\n    border: 0;\n    transform: none;\n    font-weight: 700;\n    letter-spacing: .08em;\n    content: "\xB7\xB7\xB7";\n  }\n}\n';
 
   // lib/client.js
-  var name = "dsh-note-to-learn";
+  var name2 = "dsh-note-to-learn";
   function prepareAssistantClip(material) {
     if (material.kind !== "text" || material.source?.role !== "assistant") return material;
     const markdown2 = material.markdown || material.text;
@@ -72807,6 +73022,10 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     const reader = createFocusReader(document, ctx.sidebarRight.mounted);
     const bridge = createDraftBridge(ctx, { React, document, getSessionId });
     const padnote = createPadNoteControls(bridge, ctx.sidebarRight.mounted);
+    async function prepareUpdate() {
+      if (await padnote.hasPendingTasks()) throw new Error(t("\u8BF7\u7B49\u5F85 PadNote \u4EFB\u52A1\u7ED3\u675F\u6216\u53D6\u6D88\u4EFB\u52A1\u540E\u518D\u66F4\u65B0\u3002"));
+      await Promise.all([...libraries.values()].map((library) => library.save()));
+    }
     const report = (message) => toast(message?.message ?? String(message), true);
     const needActive = (sessionId) => {
       if (!sessionId || getSessionId() !== sessionId) throw new Error(t("\u5F53\u524D\u4F1A\u8BDD\u5DF2\u5207\u6362\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u6750\u6599\u3002"));
@@ -72841,7 +73060,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         toast(t("\u8BF7\u5148\u6253\u5F00\u4E00\u4E2A DSH \u4F1A\u8BDD\u3002"), true);
         return;
       }
-      ctx.sidebarRight.openTab(name);
+      ctx.sidebarRight.openTab(name2);
     }
     function focusButton(surface, sessionId) {
       const control = button2("", () => {
@@ -73030,6 +73249,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
             needActive(sessionId);
             return padnote.show(workspace, sessionId);
           },
+          updatePlugin: () => showPluginUpdate(ctx, prepareUpdate),
           openSource(source) {
             needActive(sessionId);
             return source.path ? openPdfSource(ctx.sidebarRight, document, sessionId, source) : openWeb(source.url);
@@ -73069,14 +73289,14 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       };
     });
     ctx.effect(() => ctx.sidebarRightTabs.register({
-      id: name,
-      kind: name,
+      id: name2,
+      kind: name2,
       title: () => t("\u5B66\u4E60\u7B14\u8BB0"),
       guide: []
     }));
-    ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({ name: "sidebar.right.pane.tab", key: name }, Tab));
-    ctx.slots.inject("sidebar.right.tab.document.actions", () => ctx.slots.register({ name: "sidebar.right.tab.document.actions", id: name }, PdfFocus));
-    ctx.slots.inject("conversation.input.dock", () => ctx.slots.register({ name: "conversation.input.dock", id: name }, AnswerDock));
+    ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({ name: "sidebar.right.pane.tab", key: name2 }, Tab));
+    ctx.slots.inject("sidebar.right.tab.document.actions", () => ctx.slots.register({ name: "sidebar.right.tab.document.actions", id: name2 }, PdfFocus));
+    ctx.slots.inject("conversation.input.dock", () => ctx.slots.register({ name: "conversation.input.dock", id: name2 }, AnswerDock));
     function Launcher({ children, wide }) {
       React.useSyncExternalStore(subscribeLanguage, getLanguage);
       return h(React.Fragment, null, children, h(
@@ -73092,13 +73312,13 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         wide && h("span", {}, t("\u5B66\u4E60\u7B14\u8BB0"))
       ));
     }
-    ctx.slots.inject("sidebar.session.action", () => ctx.slots.register({ name: "sidebar.session.action", id: name, order: 48 }, Launcher));
+    ctx.slots.inject("sidebar.session.action", () => ctx.slots.register({ name: "sidebar.session.action", id: name2, order: 48 }, Launcher));
   }
   window.__ModuleLoader__.load({
-    id: name,
+    id: name2,
     factory(require2) {
       const React = require2("react");
-      return { name, inject: ["slots", "layout", "sidebarRight", "sidebarRightTabs"], apply: (ctx) => mountPlugin(ctx, React) };
+      return { name: name2, inject: ["slots", "layout", "sidebarRight", "sidebarRightTabs"], apply: (ctx) => mountPlugin(ctx, React) };
     }
   });
 })();

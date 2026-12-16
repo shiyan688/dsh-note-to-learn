@@ -8,22 +8,22 @@
 
 ## Install on Windows
 
-### Install v0.1.11 from GitHub
+### Install from npm and update in one click
 
-The plug-in targets DSH Desktop 0.2.2 release candidates. Open Desktop once to initialize its profile, then add the downloaded package in the plug-in manager. [Download the v0.1.11 package](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.1.11/dsh-note-to-learn-0.1.11.tgz)
-
-If Desktop has registered the `dsh` command, you can also close Desktop and run this command from the download directory in PowerShell.
-
-```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.1.11.tgz'
-```
-
-### Install from npm
-
-In the plug-in manager, choose the official npm registry and search for `dsh-note-to-learn`. This command installs the version tagged `latest` on npm. [View npm versions](https://www.npmjs.com/package/dsh-note-to-learn)
+Version 0.2.0 has been tested on DSH 0.3.0-rc.2 and 0.3.0-rc.3. Open Desktop once to initialize its profile. Choose the official npm registry in the plug-in manager and install [dsh-note-to-learn](https://www.npmjs.com/package/dsh-note-to-learn). If Desktop has registered the `dsh` command, you can also close Desktop and run this in PowerShell.
 
 ```powershell
 dsh plugin --profile desktop add dsh-note-to-learn@latest
+```
+
+Open **Learn Notes → Page actions (···) → Check for updates**. When a compatible stable release is available, select **Update now**. The plug-in saves open notes before DSH installs the update. If saving fails or PadNote tasks are pending, resolve those first. Restart DSH if prompted.
+
+### Install v0.2.0 from GitHub
+
+[Download v0.2.0](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.2.0/dsh-note-to-learn-0.2.0.tgz) and add it in the plug-in manager, or close Desktop and run the following command from the download directory. Manage local archives and Git installations in DSH. To switch to one-click updates, save your notes, remove the old plug-in while keeping its data, and install it from npm once.
+
+```powershell
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.2.0.tgz'
 ```
 
 Reopen Desktop, open a workspace session, and select **学习笔记** (Learn Notes) near the top of the left sidebar. This opens notes alongside the current conversation. Choose **English** under **Page actions (···) → 语言 / Language**. Menus, dialogs, and new suggested questions follow that setting.
@@ -46,7 +46,7 @@ The **Page actions (···)** menu imports local PDF and Markdown files. An onli
 
 ## Local notebook and agent tools
 
-**PadNote on Windows x64.** The preview plugin can pair a tablet in **Page actions → Connect PadNote**. Approve that device for drafts or direct experiments in the selected session. DSH retains its normal tool approval flow. The tablet can preview the resulting text and PNG in the source note. [Desktop integration and test cases](docs/padnote.md)
+**Optional PadNote pairing on Windows x64.** Both npm and GitHub release packages support pairing a tablet in **Page actions → Connect PadNote**. Approve that device for drafts or direct experiments in the selected session. DSH retains its normal tool approval flow. The tablet can preview the resulting text and PNG in the source note. [Desktop integration and test cases](docs/padnote.md)
 
 Single-column notes reflow as you resize the sidebar. The reading toolbar holds navigation, lasso, Ask AI, Edit and page actions. Page turns and zoom sit in the footer. Wide equations scroll locally. PDF pages and ink retain their paper coordinates.
 
@@ -80,7 +80,7 @@ npm test
 npm pack
 ```
 
-Set `DSH_NOTE_TEST_BROWSER` to the Chrome or Edge executable before running `npm test` to exercise real measurements at both zoom levels and the rendered image round trip. Set `DSH_NOTE_TEST_RUNTIME` to a separate npm directory with DSH `0.2.3-alpha.2` installed to exercise reloads against its tool registry.
+Set `DSH_NOTE_TEST_BROWSER` to the Chrome or Edge executable before running `npm test` to exercise real measurements at both zoom levels and the rendered image round trip. Set `DSH_NOTE_TEST_RUNTIME` to a separate npm directory with DSH `0.3.0-rc.3` installed to exercise the native tool registry and inbox. To include the optional Windows pairing helper, follow the [packaging instructions](docs/padnote.md#打包扫码组件) before packing.
 
 The browser bundle is built with esbuild. The client talks to the host through DSH's authenticated connection. PDF.js resources and OCR language data are installed as dependencies. See [LICENSE](LICENSE) for the plug-in license. Dependencies carry their own licenses.
 

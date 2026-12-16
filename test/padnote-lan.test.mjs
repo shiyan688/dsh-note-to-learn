@@ -62,7 +62,7 @@ test('PadNote LAN host starts with packaged paths and correlates JSON-line contr
   const pair = await host.control('pair', { address: '192.168.1.20' })
   assert.equal(pair.payload, 'PAIR')
   assert.equal(host.isRunning(), true)
-  assert.deepEqual(invocation.args.slice(1, 7), ['--state-dir', '/data/plugin/padnote/lan/' + instanceId,
+  assert.deepEqual(invocation.args.slice(1, 7), ['--state-dir', join('/data/plugin', 'padnote', 'lan', instanceId),
     '--instance-id', instanceId, '--descriptor', '/data/plugin/padnote/active/desc.json'])
   assert.equal(invocation.options.shell, false)
   assert.equal(requests[0].action, 'status')
@@ -80,7 +80,10 @@ test('PadNote LAN host times out pending operations and dispose closes the proce
     spawnProcess: () => (child = new FakeChild(() => undefined)),
   })
   await assert.rejects(host.control('status'), /timed out/u)
-  host.dispose()
+  let released = false
+  child.once('close', () => { released = true })
+  await host.dispose()
+  assert.equal(released, true)
   assert.equal(child.killed, true)
   assert.equal(host.isRunning(), false)
 })
