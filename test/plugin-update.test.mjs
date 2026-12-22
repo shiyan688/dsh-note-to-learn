@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { checkUpdate, installUpdate } from '../lib/plugin-update.js'
+
+test('the checked-in update dialog uses the release version for local and Git installations', async () => {
+  const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8')
+  const { name, version } = JSON.parse(await read('package.json'))
+  const client = await read('dist/client.js')
+  const manifest = client.match(/\/\/ package\.json\s+var \w+ = \{\s*name: "([^"]+)",\s*version: "([^"]+)"/)
+  assert.ok(manifest, 'Build the client before testing the release')
+  assert.deepEqual(manifest.slice(1), [name, version], 'Run npm run build after a version bump')
+})
 
 test('one-click updates use the host registry and save notes before replacing the bundle', async () => {
   const calls = []

@@ -290,11 +290,18 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     await tab.route(origin + '/', route => route.fulfill({
       contentType: 'text/html', body: '<!doctype html><body style="margin:0"><main style="height:100vh"></main></body>',
     }))
-    await tab.exposeFunction('noteRequest', (workspace, route, { query, json } = {}) => {
+    let beforeWrite
+    await tab.exposeFunction('noteRequest', async (workspace, route, { query, json } = {}) => {
       assert.equal(workspace, cwd)
       if (route === 'state') return notes.read(cwd, query)
       assert.equal(route, 'write')
-      return notes.write(cwd, json)
+      const hook = beforeWrite
+      beforeWrite = undefined
+      await hook?.()
+      try { return await notes.write(cwd, json) } catch (error) {
+        if (error.code === 'revision_conflict') return { status: 409 }
+        throw error
+      }
     })
     await tab.goto(origin)
     for (const css of ['client.css', 'paper.css', 'focus-reading.css']) {
@@ -308,7 +315,11 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     await tab.addScriptTag({ content: bundle.outputFiles[0].text })
     await tab.evaluate(({ cwd, pageId }) => {
       TestNotes.setLanguage('en')
-      const library = TestNotes.createLibrary(cwd, window.noteRequest)
+      const library = TestNotes.createLibrary(cwd, async (...args) => {
+        const reply = await window.noteRequest(...args)
+        if (reply.status === 409) throw Object.assign(new Error('Concurrent write'), { status: 409 })
+        return reply
+      })
       const subscribers = new Set()
       let pending = []
       window.modeTest = { library, clips: [], queue(text) {
@@ -433,6 +444,10 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     assert.ok(await previous.isDisabled())
     const beforeNavigation = (await notes.read(cwd)).revision
     const viewport = tab.locator('.nl-paper-viewport')
+    await tab.waitForFunction(() => {
+      const viewport = document.querySelector('.nl-paper-viewport')
+      return viewport.scrollHeight > viewport.clientHeight
+    }, null, { timeout: 3000 })
     await viewport.evaluate(element => { element.scrollTop = element.scrollHeight })
     assert.ok(await viewport.evaluate(element => element.scrollTop > 0))
     for (const target of ['Child page', 'Next page', 'Related work', 'Last page']) {
@@ -458,7 +473,7 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     assert.ok(await edit.isVisible())
     assert.equal(await tab.locator('.nl-paper[data-mode="read"]').count(), 1)
 
-    await t.test('an empty section and the narrow reading toolbar both import local files', async () => {
+    await t.test('an empty section and the narrow reading toolbar both import local files', async imports => {
       tab.setDefaultTimeout(4000)
       const toolbar = tab.locator('.ntl-workspace-bar')
       const importFile = toolbar.getByRole('button', { name: 'Import file', exact: true })
@@ -580,6 +595,19 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
       await done.click()
       await tab.locator('.ntl-status[data-state="saved"]').waitFor()
       assert.equal((await notes.read(cwd)).state.pages.length, dropped.state.pages.length)
+
+      await imports.test('a concurrent Agent page and the imported file are saved without a manual retry', async () => {
+        const previous = await notes.read(cwd)
+        const incoming = await pick(importFile)
+        beforeWrite = () => tools.get('note_create').execute({ title: 'Agent page', markdown: 'New research', preview: false }, exec)
+        await incoming.setFiles({ name: 'Local.txt', mimeType: 'text/plain', buffer: Buffer.from('Local work') })
+        await tab.locator('.ntl-pagebar').getByRole('heading', { name: 'Local', exact: true }).waitFor()
+        await tab.locator('.ntl-status[data-state="saved"]').waitFor({ timeout: 2500 })
+        assert.equal(await tab.getByText('Concurrent write').count(), 0)
+        const latest = await notes.read(cwd)
+        assert.equal(latest.revision, previous.revision + 2)
+        assert.deepEqual(latest.state.pages.slice(-2).map(p => p.title), ['Agent page', 'Local'])
+      })
     })
   })
 
@@ -594,7 +622,7 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
     const create = tools.get('note_create')
     const examples = [...create.parameters.properties.markdown.description.matchAll(/```note-figure\n[\s\S]*?\n```/g)]
       .map(match => match[0])
-    assert.equal(examples.length, 4)
+    assert.equal(examples.length, 5)
     assert.match(create.description, /plan visuals before writing/)
     const markdown = [
       '## Why the sampling rule matters',
@@ -635,23 +663,32 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
     assert.equal(await tab.locator('.katex-error').count(), 0)
     assert.equal(await tab.locator('td math').count(), 1)
     assert.equal(await tab.locator('math[display="block"] mtable').count(), 1)
-    const diagram = tab.getByRole('region', { name: 'Review a result', exact: true })
+    const diagram = tab.getByRole('figure', { name: 'Review a result', exact: true })
     assert.equal(await diagram.locator('.nl-diagram-level').count(), 3)
     const check = diagram.getByRole('button', { name: 'Check the evidence' })
     await check.click()
+    assert.equal(await diagram.locator('.nl-diagram-connections').isVisible(), true)
     assert.match(await diagram.locator('.nl-diagram-connections').textContent(), /Pass → Save the result.*Revise → Revise the draft/)
     assert.equal(await check.getAttribute('aria-pressed'), 'true')
-    const plot = tab.getByRole('region', { name: 'Response over time' })
+    const plot = tab.getByRole('figure', { name: 'Response over time' })
     await plot.getByRole('slider').fill('1')
     assert.match(await plot.locator('output').textContent(), /Time 1 s.*Response 38%.*31%–45%/)
     await plot.getByRole('button', { name: 'Condition B' }).press('Space')
     assert.match(await plot.locator('output').textContent(), /Condition B.*Response 22%/)
     await plot.getByRole('button', { name: 'Condition A' }).press('Space')
+    const story = tab.getByRole('figure', { name: /同一信号，两种读法/ })
+    assert.equal(await story.locator('.nl-plot-panel').count(), 2)
+    assert.equal(await story.locator('.nl-plot-stat').count(), 2)
+    await story.getByRole('button', { name: '差值' }).press('Space')
+    assert.equal(await story.getByRole('button', { name: '差值' }).getAttribute('aria-pressed'), 'true')
+    await story.locator('summary').click()
+    assert.equal(await story.getByRole('slider').getAttribute('max'), '4')
+    assert.match(await story.locator('output').textContent(), /差值 · 时间 0 s · 响应 0/)
     const painted = await tab.locator('canvas.nl-figure-canvas').evaluateAll(drawings => drawings.map(canvas => {
       const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
       return pixels.some((channel, index) => index % 4 === 3 && channel > 0)
     }))
-    assert.equal(painted.length, 8)
+    assert.equal(painted.length, 10)
     assert.ok(painted.every(Boolean), 'The diagram, plot and six step branches must each draw real strokes')
     const review = await tab.evaluate(async css => {
       const { blob, review } = await window.paper.reviewPage({ css })
@@ -664,15 +701,15 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
       image.close()
       const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data
       const plotted = data.some((color, offset) =>
-        offset % 4 === 0 && color === 37 && data[offset + 1] === 116 && data[offset + 2] === 120)
+        offset % 4 === 0 && color === 63 && data[offset + 1] === 116 && data[offset + 2] === 218)
       return { ...review, plotted }
     }, css)
-    assert.equal(review.figures, 4)
+    assert.equal(review.figures, 5)
     assert.equal(review.issueCount, 0)
     assert.equal(review.plotted, true)
     assert.equal(review.figureSuggestions[0].heading, 'Training trajectory')
     assert.equal(review.figureSuggestions[0].type, 'plot')
-    const flow = tab.getByRole('region', { name: 'Two draws', exact: true })
+    const flow = tab.getByRole('figure', { name: 'Two draws', exact: true })
     assert.equal(await flow.getByRole('img').count(), 2)
     assert.equal(await flow.locator('.nl-figure-detail').isVisible(), false)
     const second = flow.getByRole('button', { name: 'Second draw' })
@@ -683,7 +720,7 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
     assert.equal(await flow.locator('.nl-figure-detail').isVisible(), true)
     assert.match(await flow.locator('.nl-figure-detail').textContent(), /does not change these probabilities/)
 
-    const chart = tab.getByRole('region', { name: 'Probability of AA and AB' })
+    const chart = tab.getByRole('figure', { name: 'Probability of AA and AB' })
     const barValues = chart.locator('.nl-figure-value')
     assert.deepEqual(await barValues.allTextContents(), ['0%', '50%'])
     const independent = chart.getByRole('button', { name: 'Independent draws' })
@@ -714,10 +751,10 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
         if (data[offset] === red && data[offset + 1] === green && data[offset + 2] === blue) {
           paintedBar = true
         }
-        if (data[offset] === 37 && data[offset + 1] === 116 && data[offset + 2] === 120) {
+        if (data[offset] === 63 && data[offset + 1] === 116 && data[offset + 2] === 218) {
           paintedPlot = true
         }
-        if (data[offset] === 44 && data[offset + 1] === 101 && data[offset + 2] === 88) paintedStep = true
+        if (data[offset] === 30 && data[offset + 1] === 154 && data[offset + 2] === 136) paintedStep = true
       }
       return { markdown: imported.blocks[0].markdown, paintedBar, paintedPlot, paintedStep }
     }, page)
@@ -748,7 +785,7 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
     await toggle.click()
     await editor.fill(['```note-figure', JSON.stringify(legacy), '```'].join('\n'))
     await toggle.click()
-    const restored = tab.getByRole('region', { name: 'Legacy route' })
+    const restored = tab.getByRole('figure', { name: 'Legacy route' })
     assert.equal(await restored.getByRole('img').count(), 2)
     await restored.getByRole('button', { name: 'Check', exact: true }).click()
     assert.equal(await restored.locator('.is-current .nl-flow-visual').getAttribute('aria-label'), 'Collect → Check')
