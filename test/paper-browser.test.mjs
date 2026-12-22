@@ -639,6 +639,7 @@ test('Agent note figures work alongside LaTeX and tables, and appear in exported
     assert.equal(await diagram.locator('.nl-diagram-level').count(), 3)
     const check = diagram.getByRole('button', { name: 'Check the evidence' })
     await check.click()
+    assert.equal(await diagram.locator('.nl-diagram-connections').isVisible(), true)
     assert.match(await diagram.locator('.nl-diagram-connections').textContent(), /Pass → Save the result.*Revise → Revise the draft/)
     assert.equal(await check.getAttribute('aria-pressed'), 'true')
     const plot = tab.getByRole('figure', { name: 'Response over time' })

@@ -20,20 +20,20 @@
 
 ### 通过 npm 安装与一键更新
 
-v0.2.1 已在 DSH 0.3.0-rc.2 和 0.3.0-rc.3 验证。先启动一次 Desktop 完成初始化，在插件管理中选择官方 npm 注册表，输入 [dsh-note-to-learn@0.2.1](https://www.npmjs.com/package/dsh-note-to-learn/v/0.2.1) 安装。刚发布时，`@latest` 可能因 pnpm 的新版本等待期选中旧版。如果已经注册 `dsh` 命令，也可以退出 Desktop 后用 PowerShell 安装。
+v0.3.0 已在 DSH 0.3.0-rc.2 和 0.3.0-rc.3 验证。先启动一次 Desktop 完成初始化，在插件管理中选择官方 npm 注册表，输入 [dsh-note-to-learn@0.3.0](https://www.npmjs.com/package/dsh-note-to-learn/v/0.3.0) 安装。刚发布时，`@latest` 可能因 pnpm 的新版本等待期选中旧版。如果已经注册 `dsh` 命令，也可以退出 Desktop 后用 PowerShell 安装。
 
 ```powershell
-dsh plugin --profile desktop add dsh-note-to-learn@0.2.1
+dsh plugin --profile desktop add dsh-note-to-learn@0.3.0
 ```
 
 以后打开 **学习笔记 → 页面操作（···）→ 检查插件更新**，有兼容的正式版时点击 **一键更新**。插件先保存已打开的笔记，再交给 DSH 安装。保存失败或 PadNote 还有未完成的任务时会暂停更新。若提示重启，请重新打开 DSH。
 
-### 从 GitHub 安装 v0.2.1
+### 从 GitHub 安装 v0.3.0
 
-[下载 v0.2.1 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.2.1/dsh-note-to-learn-0.2.1.tgz) 后在插件管理中添加，或退出 Desktop，在下载目录执行以下命令。`.tgz` 和 Git 安装由插件管理维护。要改用一键更新，请先保存笔记，在插件管理中移除旧插件并保留数据，再从 npm 安装一次。
+[下载 v0.3.0 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.3.0/dsh-note-to-learn-0.3.0.tgz) 后在插件管理中添加，或退出 Desktop，在下载目录执行以下命令。`.tgz` 和 Git 安装由插件管理维护。要改用一键更新，请先保存笔记，在插件管理中移除旧插件并保留数据，再从 npm 安装一次。
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.2.1.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.3.0.tgz'
 ```
 
 重新打开 Desktop，进入一个有工作区的会话，点击左侧上方的 **学习笔记**。当前对话继续显示，笔记在右侧打开。
@@ -72,7 +72,7 @@ Agent 使用 `note_read` 的 `preview: true` 可以按当前阅读栏宽检查�
 
 在编辑模式下，从 **页面操作 → 插入两张卡片** 添加概率练习。切换不放回和独立抽取，比较四种结果的概率，记下总结与疑问。阅读模式下切换抽样规则仅用于比较。**加入 DSH 草稿** 会把当前练习状态和你的疑问放进可编辑草稿。
 
-**页面操作**里还可以插入可点击流程图、叙事科研图和交互条形图。流程图可以分支、汇合或回到前一步，点节点查看解释和后续关系。科研图支持共享坐标轴的多面板叙事图、平滑曲线与面积、直接标注、引导线、标记和误差棒；点击图例可聚焦某一条曲线，展开「探索数据」可移动滑块逐点读数。用 **编辑 Markdown** 修改 `note-figure` 代码块里的数据。Markdown 导出保留数据，Agent 预览和 PDF 导出显示默认状态。
+**页面操作**里还可以插入可点击流程图、叙事科研图和交互条形图。流程图可以分支、汇合或回到前一步，点节点查看解释和后续关系。科研图支持共享坐标轴的多面板叙事图、平滑曲线与面积、直接标注、引导线、标记和误差棒；点击图例可聚焦某一条曲线，展开「探索数据」可移动滑块逐点读数。同名曲线按横坐标对齐，未测量的位置显示「未采样」。用 **编辑 Markdown** 修改 `note-figure` 代码块里的数据。Markdown 导出保留数据，Agent 预览和 PDF 导出显示默认状态。
 
 逐步讲解会在每一步标题下画出该步的示意图，点标题可选中步骤，展开「说明」可读补充文字。Agent 可以在每一步写入 `visual.groups`。例如 `{"operator":"+","groups":[{"from":["12","14"],"to":"26"}]}` 会把两个加数连到它们的和。旧笔记会根据原有步骤名称画出相邻步骤的关系。
 

@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { apply } from '../lib/index.js'
-import { DIAGRAM_EXAMPLE, PLOT_EXAMPLE } from '../lib/note-figures.js'
+import { DIAGRAM_EXAMPLE, FIGURE_JSON_LIMIT, PLOT_EXAMPLE, readNoteFigure } from '../lib/note-figures.js'
 import { registerNoteTools } from '../lib/note-tools.js'
 import { createStore } from '../lib/store.js'
 
@@ -39,6 +39,49 @@ test('agent-created pages appear in the same local store and may become subpages
   const read = await call('note_read', { pageId: page.pageId })
   assert.equal(read.blocks[0].blockId, page.blockId)
   assert.match(read.blocks[0].text, /Euler equation/)
+})
+
+test('flowing pages accept 40,000 characters on create, append and replace but protect fixed paper', async t => {
+  const { call, store, cwd } = await setup(t)
+  const markdown = '字'.repeat(40_000)
+  const { pageId, blockId } = await call('note_create', { title: 'Long note', markdown })
+  const read = id => call('note_read', { pageId, blockId: id, limit: 40_000 }).then(r => r.blocks[0])
+  assert.equal((await read(blockId)).text, markdown)
+  const appended = await call('note_edit', { pageId, mode: 'append', markdown })
+  const second = await read(appended.blockId)
+  assert.equal(second.text, markdown)
+  const replacement = '行\n'.repeat(20_000)
+  await call('note_edit', { pageId, mode: 'replace_text', blockId: appended.blockId,
+    expectedBlockVersion: second.blockVersion, markdown: replacement })
+  assert.equal((await read(appended.blockId)).text, replacement)
+  await assert.rejects(call('note_edit', { pageId, mode: 'append', markdown: markdown + 'x' }), /40000/)
+  const { state, revision } = await store.read(cwd)
+  state.pages[0].strokes = [{ points: [{ x: 1, y: 1 }] }]
+  await store.write(cwd, { expectedRevision: revision, state })
+  await assert.rejects(call('note_edit', { pageId, mode: 'append', markdown }), /空间不足/)
+})
+
+test('large plots fit on a blank page and a validated 30,000-character spec stays readable', async t => {
+  const { call } = await setup(t)
+  const { pageId } = await call('note_create', { title: 'Large plots' })
+  const spec = JSON.stringify({ type: 'plot', title: 'Trajectory', x: { label: 'x' }, y: { label: 'y' },
+    panels: [1, 2, 3].map(k => ({ title: 'Trial ' + k, series: [{ label: 'Response',
+      points: Array.from({ length: 310 }, (_, i) => [i, Math.sin(i * k)]) }] })) })
+  assert.ok(spec.length > 20_000)
+  const { blockId } = await call('note_figure', { pageId, spec })
+  const read = () => call('note_read', { pageId, blockId, limit: 40_000 }).then(r => r.blocks[0])
+  const original = await read()
+  assert.equal(readNoteFigure(original.text.split('\n')[1]).figure.panels.length, 3)
+  const dense = JSON.stringify({ type: 'plot', title: 'Dense', x: { label: 'x' }, y: { label: 'y' },
+    panels: [1, 2].map(k => ({ title: 'Trial ' + k, series: Array.from({ length: 4 }, (_, j) =>
+      ({ label: 'Response ' + j, points: Array.from({ length: 320 }, (_, i) => [i, 0.000001]) })) })) })
+  assert.ok(dense.length > FIGURE_JSON_LIMIT)
+  const compact = dense.replaceAll('0.000001', '1e-6').padEnd(FIGURE_JSON_LIMIT)
+  assert.equal(compact.length, FIGURE_JSON_LIMIT)
+  await call('note_figure', { pageId, blockId, expectedBlockVersion: original.blockVersion, spec: compact })
+  const saved = readNoteFigure((await read()).text.split('\n')[1])
+  assert.equal(saved.figure.panels[1].series[3].points[319][1], 1e-6)
+  await assert.rejects(call('note_figure', { pageId, spec: compact + ' ' }), /30,000/)
 })
 
 test('agent boundaries exclude foreign workspaces, trashed ancestors, and image payloads', async t => {

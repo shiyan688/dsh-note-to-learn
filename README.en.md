@@ -20,20 +20,20 @@
 
 ### Install from npm and update in one click
 
-Version 0.2.1 has been tested on DSH 0.3.0-rc.2 and 0.3.0-rc.3. Open Desktop once to initialize its profile. Choose the official npm registry in the plug-in manager and install [dsh-note-to-learn@0.2.1](https://www.npmjs.com/package/dsh-note-to-learn/v/0.2.1). Right after release, pnpm’s minimum release age can cause `@latest` to select an older version. If Desktop has registered the `dsh` command, you can also close Desktop and run this in PowerShell.
+Version 0.3.0 has been tested on DSH 0.3.0-rc.2 and 0.3.0-rc.3. Open Desktop once to initialize its profile. Choose the official npm registry in the plug-in manager and install [dsh-note-to-learn@0.3.0](https://www.npmjs.com/package/dsh-note-to-learn/v/0.3.0). Right after release, pnpm’s minimum release age can cause `@latest` to select an older version. If Desktop has registered the `dsh` command, you can also close Desktop and run this in PowerShell.
 
 ```powershell
-dsh plugin --profile desktop add dsh-note-to-learn@0.2.1
+dsh plugin --profile desktop add dsh-note-to-learn@0.3.0
 ```
 
 Open **Learn Notes → Page actions (···) → Check for updates**. When a compatible stable release is available, select **Update now**. The plug-in saves open notes before DSH installs the update. If saving fails or PadNote tasks are pending, resolve those first. Restart DSH if prompted.
 
-### Install v0.2.1 from GitHub
+### Install v0.3.0 from GitHub
 
-[Download v0.2.1](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.2.1/dsh-note-to-learn-0.2.1.tgz) and add it in the plug-in manager, or close Desktop and run the following command from the download directory. Manage local archives and Git installations in DSH. To switch to one-click updates, save your notes, remove the old plug-in while keeping its data, and install it from npm once.
+[Download v0.3.0](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.3.0/dsh-note-to-learn-0.3.0.tgz) and add it in the plug-in manager, or close Desktop and run the following command from the download directory. Manage local archives and Git installations in DSH. To switch to one-click updates, save your notes, remove the old plug-in while keeping its data, and install it from npm once.
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.2.1.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.3.0.tgz'
 ```
 
 Reopen Desktop, open a workspace session, and select **学习笔记** (Learn Notes) near the top of the left sidebar. This opens notes alongside the current conversation. Choose **English** under **Page actions (···) → 语言 / Language**. Menus, dialogs, and new suggested questions follow that setting.
@@ -72,7 +72,7 @@ Use **Insert image or file attachment** on the paper toolbar or drop a local ima
 
 In edit mode, choose **Page actions → Insert Two Cards** to add a probability exercise. Switch between drawing without replacement and independent draws to compare the four outcomes. In reading mode, the switch is a temporary comparison. **Add to DSH draft** puts the current exercise state and your question into the editable composer.
 
-**Page actions** also has clickable diagrams, narrative scientific plots and interactive bar charts. Diagrams support branches, joins, feedback and node/edge emphasis. Plots support shared-axis storyboards, smooth curves and filled areas, annotations, guides and arrows, markers, scatter points and uncertainty intervals. Select a legend entry to focus a series, or open **Explore data** to move the point slider. Use **Edit Markdown** to change the `note-figure` data. Markdown exports retain the figure data. Agent previews and exported PDFs show the default state.
+**Page actions** also has clickable diagrams, narrative scientific plots and interactive bar charts. Diagrams support branches, joins, feedback and node/edge emphasis. Plots support shared-axis storyboards, smooth curves and filled areas, annotations, guides and arrows, markers, scatter points and uncertainty intervals. Select a legend entry to focus a series, or open **Explore data** to move the point slider. Series with the same label share the x coordinate across panels. A missing observation appears as **No sample**. Use **Edit Markdown** to change the `note-figure` data. Markdown exports retain the figure data. Agent previews and exported PDFs show the default state.
 
 Step-by-step flows draw a separate illustration below each step title. Select a step and expand **Description** for its optional text. Supply `visual.groups` on each step. For example, `{"operator":"+","groups":[{"from":["12","14"],"to":"26"}]}` connects two addends to their sum. Notes saved with only step labels and explanations show the adjacent steps as a diagram.
 

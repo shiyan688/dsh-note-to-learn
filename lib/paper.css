@@ -1066,6 +1066,7 @@
 :is(.nl-note-figure, .nl-paper-prose .nl-note-figure) .nl-plot-probe input { flex: 1; min-width: 0; accent-color: var(--nl-viz-blue); }
 :is(.nl-note-figure, .nl-paper-prose .nl-note-figure) .nl-plot-readout {
   display: block;
+  white-space: pre-line;
   margin-top: .28em;
   padding: 0;
   border: 0;
