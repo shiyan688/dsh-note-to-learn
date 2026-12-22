@@ -73676,7 +73676,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         renderPage(true);
       } else if (update.source && update.source !== root && selected()) paper?.setPage(selected());
       renderStatus(update);
-    }, { canRefresh: () => !applying && !importing && !paper?.isInteracting() && !navigation.contains(document.activeElement) });
+    }, {
+      // Block refresh during conversion. Once the batch is staged, allow save()
+      // to merge independent Agent edits while the import button stays disabled.
+      canRefresh: () => !applying && !currentImport && !paper?.isInteracting() && !navigation.contains(document.activeElement)
+    });
     const unsubscribePending = subscribePending(updatePlacement);
     const refresh = () => {
       if (document.visibilityState !== "visible" || !root.getClientRects().length) return;

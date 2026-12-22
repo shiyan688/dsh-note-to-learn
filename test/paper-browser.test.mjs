@@ -290,11 +290,18 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     await tab.route(origin + '/', route => route.fulfill({
       contentType: 'text/html', body: '<!doctype html><body style="margin:0"><main style="height:100vh"></main></body>',
     }))
-    await tab.exposeFunction('noteRequest', (workspace, route, { query, json } = {}) => {
+    let beforeWrite
+    await tab.exposeFunction('noteRequest', async (workspace, route, { query, json } = {}) => {
       assert.equal(workspace, cwd)
       if (route === 'state') return notes.read(cwd, query)
       assert.equal(route, 'write')
-      return notes.write(cwd, json)
+      const hook = beforeWrite
+      beforeWrite = undefined
+      await hook?.()
+      try { return await notes.write(cwd, json) } catch (error) {
+        if (error.code === 'revision_conflict') return { status: 409 }
+        throw error
+      }
     })
     await tab.goto(origin)
     for (const css of ['client.css', 'paper.css', 'focus-reading.css']) {
@@ -308,7 +315,11 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     await tab.addScriptTag({ content: bundle.outputFiles[0].text })
     await tab.evaluate(({ cwd, pageId }) => {
       TestNotes.setLanguage('en')
-      const library = TestNotes.createLibrary(cwd, window.noteRequest)
+      const library = TestNotes.createLibrary(cwd, async (...args) => {
+        const reply = await window.noteRequest(...args)
+        if (reply.status === 409) throw Object.assign(new Error('Concurrent write'), { status: 409 })
+        return reply
+      })
       const subscribers = new Set()
       let pending = []
       window.modeTest = { library, clips: [], queue(text) {
@@ -433,6 +444,10 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     assert.ok(await previous.isDisabled())
     const beforeNavigation = (await notes.read(cwd)).revision
     const viewport = tab.locator('.nl-paper-viewport')
+    await tab.waitForFunction(() => {
+      const viewport = document.querySelector('.nl-paper-viewport')
+      return viewport.scrollHeight > viewport.clientHeight
+    }, null, { timeout: 3000 })
     await viewport.evaluate(element => { element.scrollTop = element.scrollHeight })
     assert.ok(await viewport.evaluate(element => element.scrollTop > 0))
     for (const target of ['Child page', 'Next page', 'Related work', 'Last page']) {
@@ -458,7 +473,7 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
     assert.ok(await edit.isVisible())
     assert.equal(await tab.locator('.nl-paper[data-mode="read"]').count(), 1)
 
-    await t.test('an empty section and the narrow reading toolbar both import local files', async () => {
+    await t.test('an empty section and the narrow reading toolbar both import local files', async imports => {
       tab.setDefaultTimeout(4000)
       const toolbar = tab.locator('.ntl-workspace-bar')
       const importFile = toolbar.getByRole('button', { name: 'Import file', exact: true })
@@ -580,6 +595,19 @@ test('the notebook opens read-only, sends selections to AI, and saves only expli
       await done.click()
       await tab.locator('.ntl-status[data-state="saved"]').waitFor()
       assert.equal((await notes.read(cwd)).state.pages.length, dropped.state.pages.length)
+
+      await imports.test('a concurrent Agent page and the imported file are saved without a manual retry', async () => {
+        const previous = await notes.read(cwd)
+        const incoming = await pick(importFile)
+        beforeWrite = () => tools.get('note_create').execute({ title: 'Agent page', markdown: 'New research', preview: false }, exec)
+        await incoming.setFiles({ name: 'Local.txt', mimeType: 'text/plain', buffer: Buffer.from('Local work') })
+        await tab.locator('.ntl-pagebar').getByRole('heading', { name: 'Local', exact: true }).waitFor()
+        await tab.locator('.ntl-status[data-state="saved"]').waitFor({ timeout: 2500 })
+        assert.equal(await tab.getByText('Concurrent write').count(), 0)
+        const latest = await notes.read(cwd)
+        assert.equal(latest.revision, previous.revision + 2)
+        assert.deepEqual(latest.state.pages.slice(-2).map(p => p.title), ['Agent page', 'Local'])
+      })
     })
   })
 
