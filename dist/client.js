@@ -19961,6 +19961,12 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   var PNG2 = "image/png";
   var GHOST_CLASS = "ntl-composer-ghost";
   var GHOST_CONTENT = "--ntl-composer-ghost";
+  function noteDirectory(session, sessionId, workspaces) {
+    if (!session || !sessionId) return;
+    if (session.cwd) return session.cwd;
+    if (workspaces?.phase !== "ready") return;
+    return workspaces.items.find((row) => row.sessionIds.includes(sessionId))?.path;
+  }
   function composerEditor(binding) {
     return binding.marker.current.closest("[data-composer-card]")?.querySelector(FILE_TARGET);
   }
@@ -20744,7 +20750,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   // package.json
   var package_default = {
     name: "dsh-note-to-learn",
-    version: "0.3.0",
+    version: "0.3.1",
     description: "Capture web and PDF excerpts, ask AI about selections, and save replies in editable DeepSeek Harness notes.",
     repository: {
       type: "git",
@@ -20790,7 +20796,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
     ],
     engines: {
       node: ">=22.19.0",
-      dsh: ">=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.2 <0.4.0-0"
+      dsh: ">=0.2.2-rc.1 <0.3.0-0 || >=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.4.1-0 || 0.4.1-alpha.1"
     },
     dsh: {
       bundle: {
@@ -20864,8 +20870,11 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       throw new Error(t("\u66F4\u65B0\u5931\u8D25\uFF0CDSH \u5DF2\u6062\u590D\u539F\u7248\u672C\u3002"));
     throw new Error(result.error?.message || result.error?.diagnostic || t("\u66F4\u65B0\u672A\u5B8C\u6210\uFF0C\u8BF7\u5728 DSH \u63D2\u4EF6\u7BA1\u7406\u4E2D\u67E5\u770B\u8BE6\u60C5\u3002"));
   }
+  function pluginManagerFor(ctx) {
+    return ctx.get("remote:pluginManager") ?? ctx.get("remote.pluginManager");
+  }
   function showPluginUpdate(ctx, save) {
-    const manager = ctx.get("remote.pluginManager");
+    const manager = pluginManagerFor(ctx);
     const navigation = ctx.get("pluginNavigation");
     return openDialog(t("\u5B66\u4E60\u7B14\u8BB0\u66F4\u65B0"), ({ body, actions, leave }) => {
       const status = element2("p", { role: "status" }, t("\u6B63\u5728\u68C0\u67E5 v{0} \u7684\u53EF\u7528\u66F4\u65B0\u2026", version2));
@@ -73972,6 +73981,33 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
   }
 
   // lib/reading-answer.js
+  function readingChat(view) {
+    if (view?.legacy) return view.legacy;
+    if (!Array.isArray(view?.order) || !view.nodes?.get) return;
+    let answer, partial, source;
+    for (let i5 = view.order.length - 1; i5 >= 0; --i5) {
+      const key = view.order[i5];
+      const node2 = view.nodes.get(key);
+      if (!node2?.data || node2.visibility === "hidden") continue;
+      const data = node2.data;
+      if (node2.kind === "user" || node2.kind === "steering") {
+        if (!Number.isFinite(data.seq)) return;
+        const question = { ...data, kind: node2.kind };
+        return {
+          nodes: answer ? [question, answer] : [question],
+          partial: partial?.anchorSeq >= question.seq ? partial : void 0,
+          source
+        };
+      }
+      if (node2.kind !== "assistant-step" || answer || partial) continue;
+      if (data.status === "running") {
+        source ??= view.nodes.source?.(key);
+        partial = { ...data, anchorSeq: node2.anchorSeq, blocks: data.blocks ?? [] };
+      } else if (data.finalNode?.blocks?.some((block2) => block2.kind === "text" && block2.text.trim())) {
+        answer = data.finalNode;
+      }
+    }
+  }
   function latestReadingAnswer(chat, after) {
     const nodes = chat?.nodes ?? [];
     const question = nodes.findLast((node2) => node2.kind === "user" || node2.kind === "steering");
@@ -73986,7 +74022,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       question: question.seq,
       text: reply.blocks.filter((block2) => block2.kind === "text").map((block2) => block2.text).join("\n\n"),
       key: reply.messageId ?? [reply.turn, reply.step].join("/"),
-      complete: !partial
+      complete: !partial && !reply.interrupted
     };
   }
   function readingDestination(surface, question) {
@@ -74901,9 +74937,23 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
         }
       }, label3);
     }
+    const noSubscription = () => () => {
+    };
+    const noSnapshot = () => void 0;
+    const workspaceList = ctx.get("workspaces")?.list;
+    const subscribeWorkspaces = (listener) => workspaceList.subscribe(listener);
+    function useNoteDirectory(useSessions, sessionId) {
+      const session = useSessions((state) => state.byId[sessionId]);
+      return React.useSyncExternalStore(
+        workspaceList && session && !session.cwd ? subscribeWorkspaces : noSubscription,
+        () => noteDirectory(session, sessionId, session?.cwd ? void 0 : workspaceList?.getSnapshot())
+      );
+    }
     function ReadingAnswer({ active: active2, sessionId, useConversation, useSessions }) {
-      const chat = useConversation((state) => state.views.get("chat")?.legacy);
-      const workspace = useSessions((state) => state.byId[sessionId]?.cwd);
+      const view = useConversation((state) => state.views.get("chat"));
+      const chat = readingChat(view);
+      React.useSyncExternalStore(chat?.source?.subscribe ?? noSubscription, chat?.source?.getSnapshot ?? noSnapshot);
+      const workspace = useNoteDirectory(useSessions, sessionId);
       const question = chat?.nodes.findLast((node2) => node2.kind === "user" || node2.kind === "steering");
       const watermark = React.useRef(question?.seq ?? -1);
       const reply = latestReadingAnswer(chat, watermark.current);
@@ -75015,7 +75065,7 @@ ${[heading2, heading2.map(() => "---"), ...values2].map(rowLine).join("\n")}
       const container = React.useRef(null);
       const lastPage = React.useRef(null);
       const language2 = React.useSyncExternalStore(subscribeLanguage, getLanguage);
-      const workspace = props.useSessions((state) => state.byId[sessionId]?.cwd);
+      const workspace = useNoteDirectory(props.useSessions, sessionId);
       React.useEffect(() => {
         if (!container.current || !workspace) return void 0;
         if (!libraries.has(workspace)) libraries.set(workspace, createLibrary(workspace));

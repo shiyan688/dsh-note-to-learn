@@ -1,7 +1,18 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { guestMenuAnchor, intersectRect, nativeScreenshotBlob, readChatSelection, sourceCrop } from '../lib/capture.js'
-import { createDraftBridge, openPdfSource, pdfResourceAddress, sourceLabel } from '../lib/dsh.js'
+import { createDraftBridge, noteDirectory, openPdfSource, pdfResourceAddress, sourceLabel } from '../lib/dsh.js'
+
+test('a session without cwd can use only its own ready workspace, never the first directory in the UI', () => {
+  const list = { phase:'ready', items:[
+    { path:'/other', sessionIds:['other'] }, { path:'/main', sessionIds:['s1','s2'] },
+  ] }
+  assert.equal(noteDirectory({cwd:'/existing'}, 's1', list), '/existing')
+  assert.equal(noteDirectory({}, 's2', list), '/main')
+  assert.equal(noteDirectory({}, 'unknown', list), undefined)
+  assert.equal(noteDirectory(undefined, 's1', list), undefined)
+  assert.equal(noteDirectory({}, 's1', {...list, phase:'pending'}), undefined)
+})
 
 test('shows the PDF file name and page to the model without the local directory', () => {
   assert.equal(sourceLabel({ title: 'formula.pdf', path: 'C:\\local\\workspace\\formula.pdf', page: 2 }), 'formula.pdf，第 2 页')

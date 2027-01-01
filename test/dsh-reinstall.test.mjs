@@ -10,6 +10,21 @@ import * as notesPlugin from '../lib/index.js'
 import { createPadNoteProvider } from '../lib/padnote-provider.js'
 
 const runtime = process.env.DSH_NOTE_TEST_RUNTIME
+const toolNames = ['note_create', 'note_edit', 'note_figure', 'note_list', 'note_manage', 'note_read', 'note_search']
+
+test('DSH accepts the packaged client and refuses unsupported runtime lines without an exemption', { skip: !runtime }, async () => {
+  const require = createRequire(resolve(runtime, 'package.json'))
+  const { evaluatePluginCompatibility } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-app-boot')).href)
+  const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
+  const version = require('@deepseek-ai/dsh/package.json').version
+  for (const release of new Set([version, '0.2.2-rc.1', '0.3.0-rc.2', '0.3.0-rc.3', '0.3.0-rc.4', '0.3.0-rc.5',
+    '0.4.0-rc.1', '0.4.0-rc.2', '0.4.0', '0.4.1-alpha.1'])) {
+    assert.equal(evaluatePluginCompatibility(manifest, {}, release), undefined, release)
+  }
+  for (const release of ['0.2.0-rc.2', '0.3.0-rc.1', '0.4.0-alpha.3', '0.4.1-alpha.2', '0.5.0-rc.1']) {
+    assert.equal(evaluatePluginCompatibility(manifest, {}, release)?.exempted, false, release)
+  }
+})
 
 async function createOfflineAgent(t, suppressDriver = false) {
   const require = createRequire(resolve(runtime, 'package.json'))
@@ -127,6 +142,32 @@ test('native queue releases failed experiments and withdraws only the revoked ta
   }
 })
 
+test('DSH run_code exposes each note tool in the agent SDK and drops them on unload', { skip: !runtime }, async t => {
+  const require = createRequire(resolve(runtime, 'package.json'))
+  const load = name => import(pathToFileURL(require.resolve('@deepseek-ai/' + name)).href)
+  const { Context } = await load('cordis')
+  const { ToolsService } = await load('dsh-tools')
+  const { PtcToolRegistry } = await load('dsh-tool-registry-ptc')
+  const ctx = new Context()
+  t.after(() => ctx.fiber.dispose())
+  ctx.provide('systemPrompt', { tools() {} })
+  const mount = plugin => ctx.use ? ctx.use(plugin) : ctx.plugin(plugin)
+  await mount(ToolsService)
+  const ptc = new PtcToolRegistry(ctx, { name: 'run_code', runtime: { language: 'typescript' } })
+  ctx.tools.setRoot(ptc)
+  const bundle = mount(notesPlugin)
+  await bundle
+  const agent = { id: 'programmatic' }
+  const declarations = ctx.tools.getAll(agent)
+  assert.deepEqual(declarations.map(tool => tool.name), ['run_code'])
+  assert.deepEqual(ptc.bindings(agent).map(tool => tool.name).sort(), toolNames)
+  const sdk = ptc.renderSdk({ agent, declarations })
+  for (const name of toolNames) assert.ok(sdk.includes(name + ':'), name)
+  await bundle.dispose()
+  assert.deepEqual(ptc.bindings(agent), [])
+  assert.doesNotMatch(ptc.renderSdk({ agent, declarations }), /note_read:/)
+})
+
 test('DSH admits all note tool schemas after the bundle reloads', { skip: !runtime }, async t => {
   const require = createRequire(resolve(runtime, 'package.json'))
   const version = require('@deepseek-ai/dsh-tools/package.json').version
@@ -146,27 +187,27 @@ test('DSH admits all note tool schemas after the bundle reloads', { skip: !runti
   const ctx = new Context()
   t.after(() => ctx.fiber.dispose())
   ctx.provide('systemPrompt', { tools() {} })
-  await ctx.plugin(ToolsService)
+  const mount = plugin => ctx.use ? ctx.use(plugin) : ctx.plugin(plugin)
+  await mount(ToolsService)
   if (ctx.tools.setRoot) {
     const registry = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-tool-registry-native')).href)
-    await ctx.plugin(registry)
+    await mount(registry)
   }
   const getTool = (name, agent) => ctx.tools.getAll ? ctx.tools.get(name, agent) : ctx.tools.executable(name, agent)
   const oldAgent = { id: 'open-session' }
-  const names = ['note_create', 'note_edit', 'note_figure', 'note_list', 'note_manage', 'note_read', 'note_search']
   async function schemas(agent) {
     if (ctx.tools.getAll) return ctx.tools.getAll(agent).map(({ name, description, parameters }) => ({ name, description, parameters }))
     const toolSet = await ctx.tools.resolve({ agent, modelSelection: {}, signal: new AbortController().signal })
     try { return ctx.tools.schemas(agent, toolSet) } finally { toolSet.dispose() }
   }
 
-  const bundle = ctx.plugin(notesPlugin)
+  const bundle = mount(notesPlugin)
   await bundle
   const initial = await schemas(oldAgent)
-  assert.deepEqual(initial.map(({ name }) => name).sort(), names)
+  assert.deepEqual(initial.map(({ name }) => name).sort(), toolNames)
   await bundle.dispose()
   assert.deepEqual(await schemas(oldAgent), [])
-  await ctx.plugin(notesPlugin)
+  await mount(notesPlugin)
   for (const agent of [oldAgent, { id: 'fresh-session', session: { header: {} } }]) {
     const current = await schemas(agent)
     assert.deepEqual(current, initial)

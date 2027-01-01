@@ -6,6 +6,12 @@
 
 ![Right-clicking a web excerpt to add it to the chat draft](docs/images/capture-web.jpg)
 
+## DSH 0.4 support in 0.3.1
+
+Focus mode shows replies to questions you ask after entering the reader. Follow the reply as it streams, then select **Save to notes** once it finishes. In a multi-folder workspace, the sidebar and agent keep using the session’s existing working directory. If the session has no directory, both look up the main directory of the workspace that owns the session. Existing notes stay in place.
+
+We tested isolated DSH web clients on 0.3.0-rc.2 through rc.5, 0.4.0-rc.1 and rc.2. Support for 0.4.1-alpha.1 is experimental. You can check for plug-in updates from Page actions on both DSH release lines.
+
 ## New in 0.3.0: narrative scientific plots and editorial reading
 
 - **Multi-panel story plots**: `plot` accepts 2–5 shared-axis panels with a `kicker`, subtitle, numbered titles, compact `stats` readouts, one shared legend and a caption. Each panel carries one step of the explanation instead of squeezing another line into a crowded axis.
@@ -20,20 +26,20 @@
 
 ### Install from npm and update in one click
 
-Version 0.3.0 has been tested on DSH 0.3.0-rc.2 and 0.3.0-rc.3. Open Desktop once to initialize its profile. Choose the official npm registry in the plug-in manager and install [dsh-note-to-learn@0.3.0](https://www.npmjs.com/package/dsh-note-to-learn/v/0.3.0). Right after release, pnpm’s minimum release age can cause `@latest` to select an older version. If Desktop has registered the `dsh` command, you can also close Desktop and run this in PowerShell.
+Open Desktop once to initialize its profile. Choose the official npm registry in the plug-in manager and look up [dsh-note-to-learn](https://www.npmjs.com/package/dsh-note-to-learn). DSH 0.4 requires plug-in version 0.3.1 or newer. If the registry or `@latest` still offers 0.3.0, use the local archive below. If Desktop has registered the `dsh` command, you can also close Desktop and run this in PowerShell.
 
 ```powershell
-dsh plugin --profile desktop add dsh-note-to-learn@0.3.0
+dsh plugin --profile desktop add dsh-note-to-learn@latest
 ```
 
 Open **Learn Notes → Page actions (···) → Check for updates**. When a compatible stable release is available, select **Update now**. The plug-in saves open notes before DSH installs the update. If saving fails or PadNote tasks are pending, resolve those first. Restart DSH if prompted.
 
-### Install v0.3.0 from GitHub
+### Install a local archive
 
-[Download v0.3.0](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.3.0/dsh-note-to-learn-0.3.0.tgz) and add it in the plug-in manager, or close Desktop and run the following command from the download directory. Manage local archives and Git installations in DSH. To switch to one-click updates, save your notes, remove the old plug-in while keeping its data, and install it from npm once.
+Select `dsh-note-to-learn-0.3.1.tgz` in the plug-in manager, or close Desktop and run this command in the directory containing the archive. See [GitHub Releases](https://github.com/shiyan688/dsh-note-to-learn/releases) for published versions. Manage local archives and Git installations in DSH. To switch to one-click updates, save your notes, remove the old plug-in while keeping its data, and install it from npm once.
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.3.0.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.3.1.tgz'
 ```
 
 Reopen Desktop, open a workspace session, and select **学习笔记** (Learn Notes) near the top of the left sidebar. This opens notes alongside the current conversation. Choose **English** under **Page actions (···) → 语言 / Language**. Menus, dialogs, and new suggested questions follow that setting.
@@ -94,7 +100,7 @@ npm test
 npm pack
 ```
 
-Set `DSH_NOTE_TEST_BROWSER` to the Chrome or Edge executable before running `npm test` to exercise real measurements at both zoom levels and the rendered image round trip. Set `DSH_NOTE_TEST_RUNTIME` to a separate npm directory with DSH `0.3.0-rc.3` installed to exercise the native tool registry and inbox. To include the optional Windows pairing helper, follow the [packaging instructions](docs/padnote.md#打包扫码组件) before packing.
+Set `DSH_NOTE_TEST_BROWSER` to the Chrome or Edge executable before running `npm test` to exercise real measurements at both zoom levels and the rendered image round trip. Set `DSH_NOTE_TEST_RUNTIME` to a separate npm directory with DSH `0.4.0-rc.2` installed to exercise the native tool registry and inbox. To include the optional Windows pairing helper, follow the [packaging instructions](docs/padnote.md#打包扫码组件) before packing.
 
 The browser bundle is built with esbuild. The client talks to the host through DSH's authenticated connection. PDF.js resources and OCR language data are installed as dependencies. See [LICENSE](LICENSE) for the plug-in license. Dependencies carry their own licenses.
 

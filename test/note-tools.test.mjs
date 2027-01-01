@@ -25,6 +25,22 @@ async function setup(t) {
   return { store, cwd, other, call, registered }
 }
 
+test('workspaces with multiple folders preserve the original cwd or fall back to the owning environment', async t => {
+  const { store, cwd, other } = await setup(t)
+  const registry = {
+    resolveBySession(id) { if (id === 'attached') return { defaultEnvironmentId:'env' } },
+    environments: { mainDirectory(id) { assert.equal(id, 'env'); return cwd } },
+  }
+  const tools = new Map()
+  registerNoteTools({register(tool) { tools.set(tool.name, tool) }}, store, undefined, () => registry)
+  const create = header => tools.get('note_create').execute({title:'Experiment', preview:false}, {agent:{session:{header}}})
+  const existing = await create({id:'attached', cwd:other})
+  const fallback = await create({id:'attached'})
+  assert.deepEqual((await store.read(other)).state.pages.map(p => p.id), [existing.pageId])
+  assert.deepEqual((await store.read(cwd)).state.pages.map(p => p.id), [fallback.pageId])
+  await assert.rejects(create({id:'unknown'}), /真实工作区/)
+})
+
 test('agent-created pages appear in the same local store and may become subpages', async t => {
   const { store, cwd, call } = await setup(t)
   const page = await call('note_create', { title: 'Physics', markdown: 'Euler equation $e^{iπ}=-1$' })

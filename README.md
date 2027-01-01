@@ -6,6 +6,12 @@
 
 ![网页文字右键加入对话草稿](docs/images/capture-web.jpg)
 
+## 0.3.1 适配 DSH 0.4
+
+专注模式会显示进入后新提问的回答。可以边生成边读，等回答完成后再点 **写入笔记**。多目录工作区里，侧栏和 Agent 都优先使用会话原有的工作目录。会话未提供目录时，插件会查找该会话所属工作区的主目录。已有的笔记无需迁移。
+
+已用独立的 DSH 网页客户端验证 0.3.0-rc.2 至 rc.5、0.4.0-rc.1 和 rc.2，另对 0.4.1-alpha.1 做了实验性验证。新版和旧版均可在页面操作菜单中检查插件更新。
+
 ## 0.3.0 新增：叙事科研图与编辑式阅读
 
 - **多面板叙事图**：`plot` 支持 2–5 个共享坐标轴的面板，带 `kicker`、副标题、编号标题、统计读头 `stats`、全图共享的图例和图注。每个面板是一段论证，而不是另一条挤在坐标轴里的曲线。
@@ -20,20 +26,20 @@
 
 ### 通过 npm 安装与一键更新
 
-v0.3.0 已在 DSH 0.3.0-rc.2 和 0.3.0-rc.3 验证。先启动一次 Desktop 完成初始化，在插件管理中选择官方 npm 注册表，输入 [dsh-note-to-learn@0.3.0](https://www.npmjs.com/package/dsh-note-to-learn/v/0.3.0) 安装。刚发布时，`@latest` 可能因 pnpm 的新版本等待期选中旧版。如果已经注册 `dsh` 命令，也可以退出 Desktop 后用 PowerShell 安装。
+先启动一次 Desktop 完成初始化，再在插件管理中选择官方 npm 注册表，查找 [dsh-note-to-learn](https://www.npmjs.com/package/dsh-note-to-learn)。DSH 0.4 需要插件 0.3.1 或更高版本。如果注册表或 `@latest` 仍显示 0.3.0，请使用下方本地包。已注册 `dsh` 命令的用户也可以退出 Desktop 后用 PowerShell 安装。
 
 ```powershell
-dsh plugin --profile desktop add dsh-note-to-learn@0.3.0
+dsh plugin --profile desktop add dsh-note-to-learn@latest
 ```
 
 以后打开 **学习笔记 → 页面操作（···）→ 检查插件更新**，有兼容的正式版时点击 **一键更新**。插件先保存已打开的笔记，再交给 DSH 安装。保存失败或 PadNote 还有未完成的任务时会暂停更新。若提示重启，请重新打开 DSH。
 
-### 从 GitHub 安装 v0.3.0
+### 安装本地包
 
-[下载 v0.3.0 安装包](https://github.com/shiyan688/dsh-note-to-learn/releases/download/v0.3.0/dsh-note-to-learn-0.3.0.tgz) 后在插件管理中添加，或退出 Desktop，在下载目录执行以下命令。`.tgz` 和 Git 安装由插件管理维护。要改用一键更新，请先保存笔记，在插件管理中移除旧插件并保留数据，再从 npm 安装一次。
+在插件管理中选择 `dsh-note-to-learn-0.3.1.tgz`，或退出 Desktop，在包所在目录执行以下命令。[GitHub 发布页](https://github.com/shiyan688/dsh-note-to-learn/releases)列出了已发布的版本。通过本地包或 Git 安装的插件由 DSH 插件管理维护。要改用一键更新，请先保存笔记，在插件管理中移除旧插件并保留数据，再从 npm 安装一次。
 
 ```powershell
-dsh plugin --profile desktop add '.\dsh-note-to-learn-0.3.0.tgz'
+dsh plugin --profile desktop add '.\dsh-note-to-learn-0.3.1.tgz'
 ```
 
 重新打开 Desktop，进入一个有工作区的会话，点击左侧上方的 **学习笔记**。当前对话继续显示，笔记在右侧打开。
@@ -92,7 +98,7 @@ npm test
 npm pack
 ```
 
-设置 `DSH_NOTE_TEST_BROWSER` 为本机 Chrome 或 Edge 的可执行文件路径后运行 `npm test`，可验证两种缩放下的真实高度和截图回传。将 `DSH_NOTE_TEST_RUNTIME` 指向安装了官方 DSH `0.3.0-rc.3` 的独立 npm 目录，可同时运行实际工具注册表和队列测试。要构建含扫码组件的发布包，先按 [PadNote 打包说明](docs/padnote.md#打包扫码组件) 准备组件。
+设置 `DSH_NOTE_TEST_BROWSER` 为本机 Chrome 或 Edge 的可执行文件路径后运行 `npm test`，可验证两种缩放下的真实高度和截图回传。将 `DSH_NOTE_TEST_RUNTIME` 指向安装了官方 DSH `0.4.0-rc.2` 的独立 npm 目录，可同时运行实际工具注册表和队列测试。要构建含扫码组件的发布包，先按 [PadNote 打包说明](docs/padnote.md#打包扫码组件) 准备组件。
 
 浏览器入口由 esbuild 构建。前端通过 DSH 认证连接读写笔记，PDF.js 资源和 OCR 语言数据随依赖分发。项目遵循 MIT。PDF.js、Tesseract 及其他依赖由各自的分发包提供许可。
 

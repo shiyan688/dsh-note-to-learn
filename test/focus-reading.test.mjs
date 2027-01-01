@@ -1,8 +1,48 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { latestReadingAnswer, readingDestination, storeReadingAnswer } from '../lib/reading-answer.js'
+import { latestReadingAnswer, readingChat, readingDestination, storeReadingAnswer } from '../lib/reading-answer.js'
 
 const text = value => [{kind:'text', text:value}]
+test('focus follows the live DSH 0.4 answer and writes back only the settled text to its quoted block', () => {
+  const user = { seq: 3, time: 700, content: [{ type: 'text', text: 'Note page ID: p\nNote block ID: b' }] }
+  const live = { status: 'running', turn: 2, step: 1, blocks: [{ kind:'reasoning', text:'private' }, ...text('draft')] }
+  const source = {}
+  const nodes = new Map([
+    ['question', { kind: 'user', data: user }],
+    ['answer', { kind: 'assistant-step', anchorSeq: 4, data: live }],
+    ['hidden', { kind: 'user', visibility: 'hidden', data: {seq: 7} }],
+    ['tool', { kind: 'tool', data: { text: 'internal' } }],
+  ])
+  nodes.source = key => key === 'answer' ? source : undefined
+  const view = { order: [...nodes.keys()], nodes }
+  const chat = readingChat(view)
+  assert.equal(chat.source, source)
+  assert.equal(latestReadingAnswer(chat, 3), undefined)
+  assert.deepEqual(latestReadingAnswer(chat, 1), {question:3, text:'draft', key:'2/1', complete:false})
+  const surface = { querySelector: () => ({ dataset: { ntlPage:'p' } }) }
+  assert.deepEqual(readingDestination(surface, chat.nodes[0]), {pageId:'p',blockId:'b'})
+  const finalNode = { kind:'assistant', turn:2, step:1, messageId:'m', seq:5, blocks:text('final') }
+  nodes.get('answer').data = { status:'settled', finalNode }
+  assert.deepEqual(latestReadingAnswer(readingChat(view), 1), {question:3, text:'final', key:'m', complete:true})
+  nodes.get('answer').data = { status:'interrupted', finalNode: {...finalNode, interrupted:true} }
+  assert.equal(latestReadingAnswer(readingChat(view), 1).complete, false)
+  nodes.set('next', { kind:'steering', data:{seq:6} })
+  view.order.push('next')
+  assert.equal(latestReadingAnswer(readingChat(view), 1), undefined)
+  const old = { nodes:[{kind:'user', ...user}, finalNode] }
+  assert.equal(readingChat({legacy:old}), old)
+  assert.equal(readingChat(undefined), undefined)
+})
+
+test('focus ignores a stream started before the latest question and never reads beyond that question', () => {
+  const nodes = new Map([
+    ['question', {kind:'user', data:{seq:6}}],
+    ['previous', {kind:'assistant-step',anchorSeq:5,data:{status:'running',blocks:text('older')}}],
+  ])
+  const view = { order:['missing', ...nodes.keys()], nodes }
+  assert.equal(latestReadingAnswer(readingChat(view), 1), undefined)
+})
+
 test('focus shows only the answer to a question sent after entry, through streaming and settlement', () => {
   const nodes = [{kind:'user',seq:1}, {kind:'assistant',turn:1,step:0,seq:2,blocks:text('old')}]
   assert.equal(latestReadingAnswer({nodes},1),undefined)

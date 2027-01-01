@@ -1,12 +1,22 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { checkUpdate, installUpdate } from '../lib/plugin-update.js'
+import { checkUpdate, installUpdate, pluginManagerFor } from '../lib/plugin-update.js'
+
+test('uses the current Cordis service key and falls back on older DSH clients', () => {
+  const current = {}, legacy = {}
+  const context = services => ({ get: key => services[key] })
+  assert.equal(pluginManagerFor(context({ 'remote:pluginManager': current, 'remote.pluginManager': legacy })), current)
+  assert.equal(pluginManagerFor(context({ 'remote.pluginManager': legacy })), legacy)
+  assert.equal(pluginManagerFor(context({})), undefined)
+})
 
 test('the checked-in update dialog uses the release version for local and Git installations', async () => {
   const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8')
-  const { name, version } = JSON.parse(await read('package.json'))
+  const { name, version, engines } = JSON.parse(await read('package.json'))
+  assert.deepEqual(JSON.parse(await read('package-lock.json')).packages[''].engines, engines)
   const client = await read('dist/client.js')
+  assert.ok(client.includes(engines.dsh), 'Build the client after changing the DSH compatibility range')
   const manifest = client.match(/\/\/ package\.json\s+var \w+ = \{\s*name: "([^"]+)",\s*version: "([^"]+)"/)
   assert.ok(manifest, 'Build the client before testing the release')
   assert.deepEqual(manifest.slice(1), [name, version], 'Run npm run build after a version bump')
